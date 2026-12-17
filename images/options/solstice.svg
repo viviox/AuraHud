@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512">
+  <title>AuraHud · Solstice</title>
+  <defs>
+    <linearGradient id="bezel" x2=".32" y2="1">
+      <stop stop-color="#adc2d6"/><stop offset=".28" stop-color="#47617b"/><stop offset=".64" stop-color="#23344b"/><stop offset="1" stop-color="#627793"/>
+    </linearGradient>
+    <linearGradient id="slate" x2=".3" y2="1">
+      <stop stop-color="#313044"/><stop offset=".5" stop-color="#131624"/><stop offset="1" stop-color="#060c19"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#ef8c31" stop-opacity=".62"/><stop offset=".63" stop-color="#ef8c31" stop-opacity=".17"/><stop offset="1" stop-color="#ef8c31" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x2=".46" y2="1">
+      <stop stop-color="#fff9ce"/><stop offset=".43" stop-color="#ffdb7c"/><stop offset="1" stop-color="#df7522"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2=".88" y2="1">
+      <stop stop-color="#f0ffff"/><stop offset=".36" stop-color="#60faff"/><stop offset=".78" stop-color="#16bbff"/><stop offset="1" stop-color="#2974fc"/>
+    </linearGradient>
+    <filter id="halo" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="6"/></filter>
+    <path id="wing" d="M29 92L91 116L111 149L58 132Z M53 143L100 160L114 184L74 171Z"/>
+    <path id="sun" d="M128 35L144 93L170 112L143 129L128 182L113 129L86 112L112 93Z"/>
+  </defs>
+  <rect x="3" y="3" width="250" height="250" rx="54" fill="#030811"/>
+  <rect x="5" y="5" width="246" height="246" rx="52" fill="url(#slate)" stroke="url(#bezel)" stroke-width="3"/>
+  <rect x="10" y="10" width="236" height="236" rx="47" fill="none" stroke="#b5dfff" stroke-opacity=".15"/>
+  <path d="M13 68Q10 13 65 13H194Q217 13 232 35Q115 22 13 126Z" fill="white" opacity=".034"/>
+  <circle cx="128" cy="128" r="107" fill="url(#bloom)"/>
+  <circle cx="128" cy="112" r="72" fill="none" stroke="#db8a36" stroke-width="3" opacity=".47"/>
+  <path d="M47 85A86 86 0 0 1 111 28M145 28A86 86 0 0 1 209 85" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M73 96A58 58 0 0 1 183 96" fill="none" stroke="#ffd68b" stroke-width="2.5"/>
+  <use href="#sun" fill="#ff9418" filter="url(#halo)"/>
+  <use href="#wing" fill="url(#gold)"/>
+  <use href="#wing" transform="translate(256 0) scale(-1 1)" fill="url(#gold)"/>
+  <path d="M29 92L90 116L110 149L75 119Z M227 92L166 116L146 149L181 119Z" fill="#fff7bd"/>
+  <use href="#sun" fill="url(#gold)" stroke="#fff3ad" stroke-width="2"/>
+  <path d="M128 35V112H86L112 93Z M128 182V112H170L143 129Z" fill="#fffbcd"/>
+  <path d="M128 78L148 112L128 146L108 112Z" fill="#122338"/>
+  <path d="M128 91L138 112L128 133L118 112Z" fill="#b6ffff"/>
+  <path d="M81 191L128 207L175 191L128 232Z" fill="url(#ice)"/>
+  <path d="M81 191L128 207V232Z" fill="#b5ffff"/>
+  <path d="M104 184L128 193L152 184" fill="none" stroke="#60d9f4" stroke-width="3"/>
+</svg>

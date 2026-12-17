@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512">
+  <title>AuraHud · Prism</title>
+  <defs>
+    <linearGradient id="bezel" x2=".32" y2="1">
+      <stop stop-color="#adc2d6"/><stop offset=".28" stop-color="#47617b"/><stop offset=".64" stop-color="#23344b"/><stop offset="1" stop-color="#627793"/>
+    </linearGradient>
+    <linearGradient id="slate" x2=".3" y2="1">
+      <stop stop-color="#203752"/><stop offset=".5" stop-color="#09182d"/><stop offset="1" stop-color="#060c19"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#0097e4" stop-opacity=".62"/><stop offset=".63" stop-color="#0097e4" stop-opacity=".17"/><stop offset="1" stop-color="#0097e4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x2=".46" y2="1">
+      <stop stop-color="#fff9ce"/><stop offset=".43" stop-color="#ffdb7c"/><stop offset="1" stop-color="#df7522"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2=".88" y2="1">
+      <stop stop-color="#f0ffff"/><stop offset=".36" stop-color="#60faff"/><stop offset=".78" stop-color="#16bbff"/><stop offset="1" stop-color="#2974fc"/>
+    </linearGradient>
+    <filter id="halo" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="6"/></filter>
+    <path id="arc" d="M129 39A89 89 0 1 0 217 127" fill="none" stroke-width="15" stroke-linecap="round"/>
+    <path id="spark" d="M190 33Q194 59 221 65Q195 69 190 97Q185 70 159 65Q184 60 190 33Z"/>
+  </defs>
+  <rect x="3" y="3" width="250" height="250" rx="54" fill="#030811"/>
+  <rect x="5" y="5" width="246" height="246" rx="52" fill="url(#slate)" stroke="url(#bezel)" stroke-width="3"/>
+  <rect x="10" y="10" width="236" height="236" rx="47" fill="none" stroke="#b5dfff" stroke-opacity=".15"/>
+  <path d="M13 68Q10 13 65 13H194Q217 13 232 35Q115 22 13 126Z" fill="white" opacity=".034"/>
+  <circle cx="128" cy="128" r="107" fill="url(#bloom)"/>
+  <circle cx="128" cy="128" r="89" fill="none" stroke="#678eb3" stroke-opacity=".29" stroke-width="5"/>
+  <circle cx="128" cy="128" r="69" fill="none" stroke="#67ccff" stroke-opacity=".36" stroke-width="2"/>
+  <use href="#arc" stroke="#04baff" filter="url(#halo)" opacity=".83"/>
+  <use href="#arc" stroke="url(#ice)"/>
+  <path d="M125 34A94 94 0 0 0 37 104" fill="none" stroke="#f2ffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M128 197V220M58 128H36M198 128H218M128 58V37" stroke="#051832" stroke-width="5"/>
+  <path d="M49 128H66M190 128H207" stroke="#baffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 61L177 128L128 195L79 128Z" fill="#1261b4" stroke="#021a3c" stroke-width="8"/>
+  <path d="M128 61L177 128L128 195L79 128Z" fill="url(#ice)"/>
+  <path d="M128 61L128 128L79 128Z" fill="#d9ffff"/>
+  <path d="M79 128L128 128V195Z" fill="#2985ec"/>
+  <path d="M177 128H128V195Z" fill="#1956b0"/>
+  <path d="M128 82L158 128L128 174L98 128Z" fill="#042c61"/>
+  <path d="M128 94Q132 121 151 128Q132 134 128 162Q124 134 105 128Q124 121 128 94Z" fill="#e8ffff"/>
+  <path d="M128 61L177 128L128 195L79 128Z" fill="none" stroke="#89f9ff" stroke-width="2.4"/>
+  <use href="#spark" fill="#ff9d17" filter="url(#halo)"/>
+  <use href="#spark" fill="url(#gold)" stroke="#ffe7a6" stroke-width="1.5"/>
+  <path d="M190 52L197 65L190 78L183 65Z" fill="#fffde5"/>
+</svg>

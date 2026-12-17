@@ -1,0 +1,266 @@
+# AuraHud: Technical Overview
+
+A WeakAuras-inspired visual alert / HUD overlay plugin for Final Fantasy XIV, built on the Dalamud plugin framework.
+
+| | |
+|---|---|
+| Target | Dalamud **API 15** (`"DalamudApiLevel": 15`), `Dalamud.NET.Sdk/15.0.0`, `net10.0-windows` (selected by the SDK) |
+| Language | C# (nullable + implicit usings enabled, `AllowUnsafeBlocks` for ClientStructs) |
+| UI | `Dalamud.Bindings.ImGui` |
+| Game interop | `FFXIVClientStructs` (`ActionManager`, `UIGlobals`), Dalamud service wrappers (`IBattleChara`, `IStatus`, `IJobGauges`, …) |
+| Game data | `Lumina.Excel.Sheets` (`Action`, `Status`, `ClassJob`, `ClassJobCategory`) |
+| Languages | `en-US`, `zh-CN` (UI), CJK font merge |
+
+> **Verification.** The .NET 10 build uses Dalamud API 15. The registry was checked against Dalamud 15.0.4.3 metadata. Live timing, status variants and the local client build still require in-game verification.
+
+---
+
+## 1. High-level architecture and data flow
+
+### 1.1 Separation of concerns
+
+| Stage | Thread / entry point | Responsibility | Touches game memory? |
+|---|---|---|---|
+| **Evaluation** | main thread, `IFramework.Update` → `TriggerEngine.OnUpdate` | Evaluate every aura once per tick into an `AuraState` snapshot; detect ready/trigger edges; fire sounds | **Yes** (only place that does) |
+| **Rendering** | main thread, `UiBuilder.Draw` → `OverlayRenderer.Draw` | Draw icons/bars/effects from snapshots; edit-mode drag/resize | No |
+| **Config UI** | main thread, `UiBuilder.Draw` → `WindowSystem.Draw` → `ConfigWindow.Draw` | Edit `Configuration`, pickers, presets, import/export | No (reads gauge values via engine for a readout) |
+| **Lumina indexing** | worker thread (`Task.Run` in `GameData.BeginIndexing`) | Build search indices, category→job map, client-language ID maps | No (reads Lumina sheets only) |
+| **Icon loading** | Dalamud texture provider (async), polled in `GameData.GetIcon` | `ISharedImmediateTexture` references; null until loaded | No |
+
+Evaluation and rendering are decoupled through `AuraState` objects stored in `TriggerEngine`'s dictionary. Both run on the main thread, so no locking is needed. Background indexing publishes its result through volatile writes to `GameData.ActionIndex` / `StatusIndex` (written last, so any reader that sees a non-null index also sees everything built before it).
+
+### 1.2 Directory tree
+
+```
+AuraHud/
+├── AuraHud.csproj          SDK project (Dalamud.NET.Sdk/15.0.0)
+├── AuraHud.json            Plugin manifest (DalamudApiLevel 15)
+├── PROJECT_OVERVIEW.md     This document
+├── Plugin.cs               Composition root, commands, draw hookup
+├── Configuration.cs        Enums, data models, root config, import/export
+├── Localization.cs         Loc (en-US / zh-CN) + FontManager (CJK merge)
+├── JobData.cs              Combat job roster (roles, bilingual names) + curated preset ID arrays
+├── GameData.cs             Lumina caches, job/category index, preset resolution, icons
+├── TriggerEngine.cs        AuraState, gauge registry, evaluation, edge detection
+├── SoundService.cs         Game UI sound + WAV playback
+├── OverlayRenderer.cs      Live drawing, edit canvas, effects
+└── ConfigWindow.cs         Settings UI, picker, presets drawer
+```
+
+### 1.3 Data flow
+
+```
+                         ┌──────────────────────────────────────────────────────────┐
+   Game state            │  IFramework.Update (main thread, every tick)             │
+ ActionManager ─────────▶│                                                          │
+ IBattleChara (target)──▶│   TriggerEngine.Evaluate()                               │
+ IStatus lists ─────────▶│     for each Aura:                                       │
+ IJobGauges (reflection)▶│       LoadOk? ─▶ Eval{Cooldown|TargetHp|TargetCast|      │
+ ICondition ────────────▶│                    Status|Gauge} ─▶ ShowWhen ─▶ Highlight│
+                         │       CheckTriggerEdge ──▶ TriggerTime + SoundService    │
+                         │       (edit mode: FillDummy instead of real evaluation)  │
+                         └───────────────┬──────────────────────────────────────────┘
+                                         │ AuraState snapshots (Dictionary<Guid, AuraState>)
+                                         ▼
+   Lumina (worker thread) ┌──────────────────────────────────────────────────────────┐
+   GameData indices ─────▶│  UiBuilder.Draw (main thread, every frame)               │
+   icons (async) ────────▶│   OverlayRenderer.Draw()                                 │
+                          │     live:  background draw list (click-through)          │
+                          │     edit:  full-viewport canvas + InvisibleButtons       │
+                          │   WindowSystem.Draw() → ConfigWindow.Draw()              │
+                          └───────────────┬──────────────────────────────────────────┘
+                                          │ mutate
+                                          ▼
+                          Configuration (auras, groups, selection, snap)
+                                          │ debounced Save() on mouse release
+                                          ▼
+                                   plugin config JSON
+
+   Background:  ConfigWindow.OnOpen / picker / presets ──▶ GameData.BeginIndexing() ──▶ Task.Run(BuildIndex)
+```
+
+**Draw order matters.** `Plugin.Draw` calls `overlay.Draw()` *before* `windows.Draw()` so the full-screen edit canvas is created beneath the config window in ImGui's z-order; `ConfigWindow.PreDraw` additionally calls `SetNextWindowFocus()` on the frame edit mode is entered.
+
+---
+
+## 2. File-by-file breakdown
+
+### `AuraHud.csproj`
+`Dalamud.NET.Sdk/15.0.0` project. The SDK picks the target framework, references Dalamud/ImGui/Lumina/ClientStructs and wires up the packager. Enables nullable, implicit usings and unsafe code. If SDK 15.x is unavailable to you, the manifest's `DalamudApiLevel` is what Dalamud checks, but confirm the generated manifest next to the built DLL.
+
+### `AuraHud.json`
+The manifest identifies himarabit as the author, links to the [repository](https://github.com/viviox/AuraHud) and declares API 15. Keep the generated manifest beside the DLL.
+
+### `Plugin.cs`
+- `Plugin : IDalamudPlugin`, the composition root. `[PluginService]` static properties (injected before the constructor body runs) supply the Dalamud services; everything else receives its dependencies through constructors.
+- Constructs, in order: `Configuration` (loaded) → `Loc.Apply` → `FontManager` → `GameData` → `SoundService` → `TriggerEngine` → `OverlayRenderer` → `ConfigWindow`.
+- Hooks `UiBuilder.Draw`, `OpenConfigUi`, `OpenMainUi`; registers `/aurahud` (`unlock`, `lock`, `toggle`, default = config window).
+- `Dispose` unhooks everything, disposes windows/engine/fonts and saves the config.
+
+### `Configuration.cs`
+- **Enums:** `LanguageSetting`, `TriggerType`, `ShowWhen`, `Comparison`, `DisplayMode`, `SweepStyle`, `GroupDirection`, `CombatRequirement`, `DutyRequirement`, `PvpRequirement`, `GroupSort`, `GlowStyle`, `SoundSource`, `HighlightKind`.
+- **Models (public fields, so ImGui can `ref` them and Newtonsoft serializes them without attributes):** `TriggerConfig`, `HighlightCondition`, `HighlightConfig`, `SoundConfig`, `DisplayConfig`, `LoadConditions`, `AuraGroup`, `Aura`.
+- **`Configuration : IPluginConfiguration`:** `Enabled`, `Language`, `SnapToGrid`, `GridSize`, `Auras`, `Groups` (persisted); `Unlocked`, `SelectedAura`, `SelectedGroup`, `RequestedTab` (`[JsonIgnore]`, runtime only). `Save()` via `IDalamudPluginInterface`.
+- **`AuraIO`:** export/import (`"AH1:"` + Base64(Deflate(JSON))), `Clone`. See [3.5](#35-config-picker-presets-and-localization).
+- `HighlightConfig.LegacyGlow` is a write-only private property that maps an old `Glow: false` to `GlowStyle.None` on load and is never written back.
+
+### `Localization.cs`
+- **`Loc`:** `Apply(setting, clientLanguage)`, `T(key)`, `TF(key, args)`, `Enum<T>(value)` (key = `TypeName.Value`). ~180 keys in one in-code table of `(en, zh)` tuples; missing keys return the key itself.
+- **`FontManager`:** builds an `IFontHandle` that merges CJK glyph ranges into Dalamud's default font from the first available system font (`msyh.ttc`, `msyh.ttf`, `simhei.ttf`, `simsun.ttc`, `msjh.ttc`); otherwise keeps the default font. `Push()` returns a scope (no-op if the handle is unavailable). Used by both `ConfigWindow` and `OverlayRenderer`.
+
+### `JobData.cs`
+- `JobRole` enum, `JobInfo` record (`Id`, `Abbr`, `Role`, English/Chinese names, localized `Name`).
+- `JobData.Roster`: 21 combat jobs + BLU, grouped by role. `Find(id)`, `FindAbbr(abbr)`.
+- `PresetSet` stores three arrays of row IDs for each role and job. These reference cooldown actions, self statuses and target statuses respectively. Names in comments are for review only.
+
+### `GameData.cs`
+- `GameEntry(Id, Name, Icon, Category)`, `PresetKind`, `ResolvedPreset`.
+- Constructor (main thread): reads `ClassJob` for abbreviations and parent classes.
+- `BuildIndex()` reads client-language sheets on a worker. It links GeneralAction to Action, includes PvP follow-ups, and allows verified PvE transformations with no hotbar assignment. Sprint uses Action 3 in PvE and 29057 in PvP.
+- `MatchesJob(category, job)` (base-class aware; categories covering > 24 jobs are ignored as non-job-specific), `GetPresets(job)`, `PresetStatusIds(job)`, fallback preset builder, per-id `Action()/Status()` caches, `GetIcon(iconId)`.
+
+### `TriggerEngine.cs`
+- **`AuraState`:** per-aura snapshot (visibility, active, highlight, timers, stacks, charges, icon, label) plus edge-detection/effect-timing fields that survive `Reset()` (`Primed`, `PrevCharges`, `PrevActive`, `TriggerTime`, `LastSoundTime`, `DummyCycle`).
+- **Gauge system:** `GaugeKind`, `GaugeDef` record, `TriggerEngine.Gauges` registry (90 metrics, 21 jobs), `FindGauge`, reflection-based `TryReadGauge`.
+- **Evaluation:** `Evaluate` → `EvalCooldown` / `EvalTargetHp` / `EvalTargetCast` / `EvalStatus` / `EvalGauge`, `EvalHighlight`, `LoadOk`, `CheckTriggerEdge`, `FillDummy` (edit-mode previews), `Now` (engine clock shared with the renderer).
+- Dependencies: `GameData`, `SoundService`, Dalamud services, `ActionManager`.
+
+### `SoundService.cs`
+`Play(SoundConfig)`, `PlayGame(id)` (`UIGlobals.PlaySoundEffect`, try/catch, disables itself after one failure), `PlayFile(path)` (WinMM `PlaySoundW`, `SND_ASYNC`), `IsValidWav(path)`.
+
+### `OverlayRenderer.cs`
+- **Live mode:** `DrawLive` + `BuildLayout` (group layout) → `DrawAura` → `DrawIcon` / `DrawBar` + effects (`DrawRadialSweep`, `DrawMarchingAnts`, `DrawSparks`, `DrawHalo`, `DrawFlash`).
+- **Edit mode:** `DrawEditMode` (canvas window) → interaction pass (`InteractAura`, `InteractGroup`, `HandleHits`) and draw pass (`DrawEditAura`, `DrawEditGroup`, `DrawChrome`, `DrawBanner`). Drag state machine, snapping, aspect locks, selection sync.
+
+### `ConfigWindow.cs`
+`Window` subclass. Top bar (edit toggle, snap/grid), manual tab strip (Auras / Groups / Settings), aura list + editor (Trigger, Display, Highlight, Load, Sound tabs), group editor, settings, import/export via clipboard, modal Action/Status **picker** (job filter) and modal **presets drawer**.
+
+---
+
+## 3. Feature inventory
+
+### 3.1 Trigger engine
+
+| Trigger | Behaviour |
+|---|---|
+| **Action cooldown** | `ActionManager`: adjusted action id (follows combos/upgrades), `IsRecastTimerActive`, `GetRecastTime` (full cycle for all charges), `GetRecastTimeElapsed`, `GetMaxCharges(id, 0)`. Per-charge time = `total / maxCharges`; `Charges = floor(elapsed / per)`; remaining = `per − elapsed % per`. `Usable` = `GetActionStatus(...) == 0` evaluated against the current target (so it includes range, and is false while on cooldown). Multi-charge actions show a charge badge. |
+| **Target HP threshold** | `IBattleChara.CurrentHp / MaxHp`; active when `% < threshold`; label `"NN%"`; icon from a user-chosen action. |
+| **Target cast** | `IsCasting`, `CastActionId` (0 = any), remaining from `TotalCastTime − CurrentCastTime`; icon of the cast action. |
+| **Target debuff** | Status on target by id; optional "only mine" (`SourceId == player.EntityId`); optional `Param` filter (full `Param` compared). |
+| **Player status** | Status on local player; remaining time (0 = permanent/no timer); stack count = `Param & 0xFF`; `Param` filter for mechanic markers. Progress uses a per-aura peak-remaining tracker. |
+| **Job gauge** | 90 metrics across PLD WAR DRK GNB, WHM SCH AST SGE, MNK DRG NIN SAM RPR VPR, BRD MCH DNC, BLM SMN RDM PCT (BLU has none). Kinds: `Value`, `Timer` (ms→s), `Flag`, `BitCount`. Compared with at-least / at-most threshold. BLM Polyglot max = 3. |
+| **Show when** | Always / while active / while inactive / near-ready alert. |
+| **Highlight conditions** | remaining below, charges at max (overcap), target HP below, action usable, target casting (id or any), stacks/gauge at least; combined with AND or OR. |
+| **Load conditions** | ClassJob list (empty = all), area, combat state, duty state (`BoundByDuty`, `BoundByDuty56`, `BoundByDuty95`). |
+
+### 3.2 Visual display and effects
+
+- **Icon mode:** square icon (frame-cropped UVs), radial or vertical cooldown sweep, centered timer, stack/charge badge, border.
+- **Bar mode:** optional icon, fill bar with custom color, name left, timer right.
+- **Text scaling:** `TextScale` × per-element `TimerTextScale` / `StackTextScale`, also scaled by element size.
+- **Glow styles** (`GlowStyle`): *None*; *Marching Ants* (dashes over a faint secondary border); *Orbiting Sparks* (8 AutoCast-style sparks with tails, alternating primary/secondary); *Soft Halo* (6 layered rounded rects, breathing); *Flash Burst* (interior flash + two expanding rings on the ready edge, independent of highlight conditions). Parameters: primary/secondary color, thickness, speed (style-specific), flash duration.
+- **Ready Pop:** damped scale bounce on the ready edge (scale, duration).
+- **Pulse** (continuous scale while highlighted) and **Tint** (colored overlay / bar color blend while highlighted).
+- **Inactive dimming:** brightness multiplier + a gray veil approximating desaturation (no shader is available). "Inactive" = cooldown with no charge available, or any other trigger that is not active.
+
+### 3.3 Audio alerts
+
+- `CheckTriggerEdge` recognizes natural charge gains and inactive-to-active transitions. The first sample primes history without a sound or burst. `VisibleOnly` gates playback after visibility is known. Automatic WAV and game alerts are throttled separately at 250 ms and 100 ms.
+- **Game UI sounds:** `UIGlobals.PlaySoundEffect(id)`, dropdown 1–16 plus a custom id box; wrapped in try/catch, disabled for the session after one failure.
+- **WAV files:** absolute `.wav` path validated for existence, played with WinMM `SND_ASYNC` (never blocks the game thread). WinMM plays one async sound at a time and offers no volume control.
+- **Test button** in the Sound tab always plays.
+
+### 3.4 Layout and edit mode
+
+- **Unlock / Edit Layout:** big toggle in the config window, `/aurahud unlock|lock`, and an on-screen Lock banner. All auras (even disabled ones, bypassing load conditions) are shown with animated dummy timers, charges and periodic ready/flash previews.
+- **Canvas:** one transparent full-viewport window with two `InvisibleButton`s per element.
+- **Hit-test priority:** ImGui gives hover to the *first submitted* item under the mouse, so (a) the **resize grip is submitted before the body**, (b) the **selected element is submitted before others**, and (c) the banner button is submitted first of all. Because submit order and paint order differ, edit mode runs an *interaction pass* (selected first) and a *draw pass* (selected last / on top).
+- **Grip:** 16×16 hit square centered on the bottom-right corner (extends outside the box), visible corner handle, `ResizeNwse` cursor; body shows `ResizeAll`. While the grip is hovered or active, move logic is skipped entirely.
+- **Mechanics:** movement and resize accumulate `io.MouseDelta` into raw values; snapping (1 px, or the grid size) is applied to the result, so no sub-pixel drift is lost. Positions are clamped to keep ≥ 24 px on screen.
+- **Aspect:** icons stay square; bars resize freely, **Shift** locks the starting aspect ratio.
+- **Groups:** dragging the group box moves its anchor; dragging its grip scales every member's icon/bar size by one factor computed from the members' *starting* sizes (no compounding). Empty groups show a small grabbable box.
+- **Selection sync:** clicking an element selects it in `ConfigWindow` (shared `Configuration.SelectedAura/SelectedGroup`) and requests the matching tab; clicking a member inside a group selects both. Numeric fields (X/Y, sizes) read the same fields and stay live.
+- **Dynamic groups** support fixed, FIFO and remaining-time order. Only visible members take space. Hiding clears `ShownAt`. Live movement interpolates over 0.12 s by default. Editing shows every member in fixed order. Managed groups supply rules and appearance at runtime, with optional sound overrides.
+- **Persistence:** saved once the mouse is released.
+
+### 3.5 Config, picker, presets and localization
+
+- **Load tab:** toggle buttons for every combat job grouped by role (Tank, Healer, Melee DPS, Physical Ranged DPS, Magical Ranged DPS) with localized names, "Add current job", "Clear", plus area, combat and duty combos.
+- **Picker** searches by localized name or ID, with 80 results per page. Filter by job, include shared actions and choose PvE, PvP or both. In PvP-only scope, an empty action slot defaults to setting the aura to PvP only. Status filtering combines categories with validated `PresetStatusIds`.
+- **Presets drawer:** job list by role → entries grouped as cooldowns / self buffs & procs / target DoTs & debuffs, plus the job's gauges. One click creates an aura loaded only on that job; "Add all" per group. Gauges become small bars.
+  - The PvE-only checkbox also applies to gauge presets. Rows resolve by ID on the current client. Missing names, missing IDs, PvP actions and placeholder icons are skipped with a warning once per sheet and ID.
+  - An incomplete index or missing job set activates the fallback. It retains validated entries and adds up to 20 longer PvE actions (at least 25 s, cooldown group other than 58) with matching self-status names where available.
+- **Localization:** `en-US` / `zh-CN`, Auto uses `IClientState.ClientLanguage` (`ChineseSimplified` → zh-CN, otherwise en-US), manual override in Settings. Plugin UI labels are bilingual; **game data names follow the client's data language** (a global client has no Chinese names). CJK glyphs via `FontManager`.
+- **Import/export:** `"AH1:" + Base64(Deflate(JSON))` of a `Bundle { Auras, Groups }` (groups referenced by exported auras are included). Copy to clipboard / paste from clipboard.
+  - Safety: Newtonsoft default `TypeNameHandling.None`; 4 MB decompression cap; all aura/group ids regenerated; group links remapped; **sound file paths cleared** and `File` sources reset on import.
+- **Persistence:** config saved debounced on mouse release (`ConfigWindow`, `OverlayRenderer`) and on dispose.
+
+---
+
+## 4. Design decisions, constraints and known quirks
+
+### 4.1 Targets and conventions
+- Dalamud API 15, `Dalamud.Bindings.ImGui` (not `ImGuiNET`), ClientStructs for `ActionManager`/`UIGlobals`, Lumina `Sheets` row structs.
+- Public **fields** in config models (rather than properties) so `ref aura.Display.IconSize` works in ImGui code; Newtonsoft serializes them directly. `System.Numerics` vectors are serialized as `{X,Y(,Z,W)}`; System.Text.Json is deliberately not used (it ignores fields by default).
+- ImGui id hygiene: every localized label gets an explicit `##id` suffix, because labels change with language.
+- Tabs in the config window are a manual button strip (so on-screen clicks can switch tabs); the editor's inner tabs use the native tab bar.
+- `Unlocked` and selection are never persisted; edit mode always starts locked.
+
+### 4.2 Performance
+- Lumina lookups, icons and filtered picker results are cached; indices are built once off-thread.
+- Evaluation samples all eligible auras before emitting alerts so multiple simultaneous resets can suppress the entire frame.
+- Reflection gauge reads (`MethodInfo.Invoke` + `PropertyInfo.GetValue`) happen per tick only for auras that use a gauge trigger; boxing allocations are small but non-zero.
+- Edit mode allocates a little per frame (dictionary clear, list rebuilds); acceptable for a configuration mode.
+
+### 4.3 Area rules, data provenance and limits
+
+`LoadConditions.Area` and `AuraGroup.Area` default to `Any` (0). An explicit group area wins even when group management is off. An unrestricted group inherits the member filter. Other load conditions still apply. The API 15 implementation of `IsPvPExcludingDen` excludes territory 250 from `IsPvP`. AuraHud uses `IsPvP` to include Wolves' Den Pier. Player, job, territory, duty, PvP and edit-mode changes reset snapshots. A rejected load condition clears that aura's edge history.
+
+`NearReadyAlert` admits a charging skill inside its lead window or immediately after a natural recharge for the configured hold. The first sample can display an already approaching cooldown without a burst. A fully charged baseline cannot start a hold. By default only the first usable charge triggers an alert. Abrupt restores suppress alerts for 0.8 s, with group-wide suppression on multiple distinct restores in one frame.
+
+**Data sources.** The [Chinese tables](https://github.com/thewakingsands/ffxiv-datamining-cn) and [international tables](https://github.com/xivapi/ffxiv-datamining) were cross-checked for row identity and icon validity. The 21 job and five role sets contain 293 distinct actions, 274 self statuses and 42 target statuses. No English sheet is required at runtime. Level and traits can change which row applies. A valid sheet entry does not prove the live status ID.
+
+| Deferred status variants | What to verify before adding |
+|---|---|
+| DRG Nastrond Ready, SMN Crimson Strike Ready | Observe the actual proc ID among same-name rows. |
+| RPR Crest of Time Borrowed, DNC Flourishing Fan Dance | Check the shield and proc variants. DNC already includes Threefold Fan Dance. |
+| WHM Asylum, SCH Sacred Soil, AST Collective Unconscious, DRK Salted Earth | Distinguish field, caster and recipient statuses. |
+| BRD songs and NIN Suiton | Separate historical status rows from current mechanics. Use the song gauge for timing. |
+
+**Gauge registry.** Settings checks reflected getters, return types, enum values and bit masks without reading inactive jobs. The [API](https://dalamud.dev/api/Dalamud.Game.ClientState.JobGauge.Types/Classes/ASTGauge/) defines properties and types. Durations and resource caps depend on game actions and traits. Timers convert milliseconds to seconds. The caps below are display scales, which can exceed the current limit at lower levels or outside a specific buff.
+
+| Job | Metrics | API 15 notes |
+|---|---:|---|
+| PLD / WAR | 1 / 1 | Oath and Beast use byte values up to 100. |
+| DRK | 5 | Darkside uses a 60 s timer for both time and activity. Added Dark Arts. Shadow uses 22 s. |
+| GNB | 2 | Ammo caps at 3. The [raw combo state](https://github.com/awgil/ffxiv_bossmod/blob/master/BossMod/Autorotation/Standard/akechi/Tank/AkechiGNB.cs#L440-L446) uses 1 / 2 for Gnashing Fang and 3 / 4 for Reign of Beasts. |
+| WHM / SCH / SGE | 3 / 3 / 4 | Signed timers for lily, Seraph and Addersgall use 20 / 22 / 20 s. Addersgall counts up. |
+| AST | 14 | Three card slots and crown occupancy, eight individual cards, Astral and Umbral draw states. Astral is zero. |
+| MNK / SAM | 3 / 3 | Count the two Nadi and three Sen flags. Chakra can reach 10 during Brotherhood. |
+| DRG | 4 | `LOTDTimer` uses 20 s. `EyeCount` is retained for compatibility. |
+| NIN / RPR / VPR | 2 / 5 / 3 | Verified Ninki and Kazematoi, shroud resources and 30 s Enshroud, coils and offerings. |
+| BRD / MCH / DNC | 3 / 6 / 4 | Repertoire reaches 4 in Army's Paeon. Queen uses 12 s. Robot activity is available. Dancer includes completed steps. |
+| BLM | 10 | Polyglot caps at 3. Added fire, ice and Enochian flags. Retired `BLM.Element` has no matching timer. Reselect the metric on old auras. |
+| SMN / RDM / PCT | 4 / 3 / 7 | Uses `AttunementTimerRemaining`, byte mana and stacks, and the API spelling `PalleteGauge`. |
+
+**Other limits.** Status stacks use the low byte of `Param`, while filtering compares the full value. Status bar duration is estimated from the highest remaining time observed and pruned on removal. WinMM plays one async WAV at a time with no volume control. Verify game SE numbering locally. Dimming uses a gray overlay. Editing captures the viewport. Chinese glyph coverage depends on installed fonts.
+
+### 4.4 Extension points
+
+| To add… | Touch these places |
+|---|---|
+| **A trigger type** | `TriggerType` enum + `Loc` enum key → `TriggerConfig` fields → `TriggerEngine.Evaluate` switch + a new `Eval…` method (set `Active`, timers, `IconId`, `Label`, charges if relevant) → `TriggerEngine.FillDummy` icon switch → `ConfigWindow.DrawTriggerTab` case → (edge detection works automatically via `Active`). |
+| **A glow style** | `GlowStyle` enum + `Loc` key → a `Draw…` method in `OverlayRenderer` → case in `DrawAura`'s `switch (h.Style)` (or an age-based call like `DrawFlash` for event effects) → parameters in `HighlightConfig` + `ConfigWindow.DrawHighlightTab`. |
+| **A sound option** | `SoundSource` enum + `Loc` key → `SoundConfig` fields → `SoundService.Play` switch → `ConfigWindow.DrawSoundTab` case. |
+| **A gauge metric / job** | Register the key, exact API type and property, unit, maximum and both display names in `TriggerEngine.Gauges`. Run the gauge check in Settings. |
+| **Job presets** | Verify both client sheets, then update ID arrays in `JobData.ByAbbr` or `RolePresets`. Check status targets and the local action variant. |
+| **A highlight condition** | `HighlightKind` enum + `Loc` key → `TriggerEngine.EvalHighlight` switch → `ConfigWindow.DrawHighlightTab` switch. |
+| **A language** | `UiLanguage` enum, `Loc.Apply`, and a third element in each `Table` tuple (or move the table to resource files; the `Loc.T`/`Loc.Enum` call sites would not change). |
+
+### 4.5 Suggested first checks after a rebuild
+1. Drag a small icon by its outside-corner grip: it must resize without moving; overlapping auras must give the click to the selected one.
+2. A cooldown aura with a sound: plays once as the cooldown finishes, not at login, never in edit mode.
+3. Each glow style, Ready Pop and dimming in edit-mode previews (they cycle every 4 s).
+4. Presets drawer and gauge readout for the job you play; `/xllog` for "Gauge metric … unavailable" warnings.
+5. zh-CN labels and CJK rendering in the config window and on bar-mode auras.
+6. Switch between a town, Wolves’ Den Pier and a PvP match with paired groups. Check visibility, no entry sounds and both groups in edit mode.

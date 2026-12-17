@@ -1,0 +1,378 @@
+using System.Text.Unicode;
+using Dalamud.Game;
+using Dalamud.Interface;
+using Dalamud.Interface.ManagedFontAtlas;
+using Dalamud.Interface.Utility;
+using Dalamud.Plugin;
+using Dalamud.Plugin.Services;
+
+namespace AuraHud;
+
+public enum UiLanguage { EnUS, ZhCN }
+
+/// <summary>
+/// Tiny in-code localisation table (en-US / zh-CN). Swap for .resx/JSON later if the table grows;
+/// the call sites (<c>Loc.T("key")</c>, <c>Loc.Enum(value)</c>) would not change.
+/// </summary>
+public static class Loc
+{
+    public static UiLanguage Current { get; private set; } = UiLanguage.EnUS;
+
+    /// <summary>Resolve the effective UI language from the user setting and the game client language.</summary>
+    public static void Apply(LanguageSetting setting, ClientLanguage client)
+    {
+        Current = setting switch
+        {
+            LanguageSetting.English => UiLanguage.EnUS,
+            LanguageSetting.ChineseSimplified => UiLanguage.ZhCN,
+            // Auto: Simplified Chinese client -> zh-CN, everything else -> en-US.
+            // (Compared by name so this also compiles on builds where the enum member differs.)
+            _ => client.ToString() == "ChineseSimplified" ? UiLanguage.ZhCN : UiLanguage.EnUS,
+        };
+    }
+
+    public static string T(string key)
+    {
+        if (!Table.TryGetValue(key, out var e)) return key;
+        return Current == UiLanguage.ZhCN && e.zh.Length > 0 ? e.zh : e.en;
+    }
+
+    /// <summary>Localised enum value, key format: <c>TypeName.Value</c>.</summary>
+    public static string Enum<TEnum>(TEnum value) where TEnum : struct, Enum
+    {
+        var key = $"{typeof(TEnum).Name}.{value}";
+        return Table.ContainsKey(key) ? T(key) : value.ToString();
+    }
+
+    public static string TF(string key, params object[] args) => string.Format(T(key), args);
+
+    private static readonly Dictionary<string, (string en, string zh)> Table = new()
+    {
+        // Tabs & buttons
+        ["tab.auras"] = ("Auras", "光环"),
+        ["tab.groups"] = ("Groups", "分组"),
+        ["tab.settings"] = ("Settings", "设置"),
+        ["btn.new"] = ("New", "新建"),
+        ["btn.import"] = ("Import", "导入"),
+        ["btn.duplicate"] = ("Duplicate", "复制"),
+        ["btn.delete"] = ("Delete", "删除"),
+        ["btn.export"] = ("Export to clipboard", "导出到剪贴板"),
+        ["btn.add"] = ("Add", "添加"),
+        ["btn.remove"] = ("Remove", "移除"),
+        ["btn.search"] = ("Search...", "搜索..."),
+        ["btn.close"] = ("Close", "关闭"),
+
+        // Edit mode
+        ["edit.unlock"] = ("Unlock / Edit Layout", "解锁 / 编辑布局"),
+        ["edit.lock"] = ("Editing layout - click to lock", "正在编辑布局 - 点击锁定"),
+        ["edit.lockbtn"] = ("Lock layout", "锁定布局"),
+        ["edit.hint"] = ("Drag to move  |  drag the corner grip to resize  |  Shift = keep aspect ratio (bars)",
+                         "拖动移动  |  拖动右下角缩放  |  按住 Shift 保持比例（进度条）"),
+        ["edit.snap"] = ("Snap to grid", "吸附网格"),
+
+        // Aura
+        ["aura.new"] = ("New Aura", "新光环"),
+        ["aura.name"] = ("Name", "名称"),
+        ["aura.enabled"] = ("Enabled", "启用"),
+        ["aura.none"] = ("Select or create an aura on the left.", "请在左侧选择或新建一个光环。"),
+        ["ed.trigger"] = ("Trigger", "触发器"),
+        ["ed.display"] = ("Display", "显示"),
+        ["ed.highlight"] = ("Highlight", "高亮"),
+        ["ed.load"] = ("Load", "加载条件"),
+
+        // Trigger
+        ["trig.type"] = ("Trigger type", "触发类型"),
+        ["trig.action"] = ("Action", "技能"),
+        ["trig.status"] = ("Status", "状态"),
+        ["trig.castaction"] = ("Cast action (0 = any)", "咏唱技能（0 = 任意）"),
+        ["trig.iconaction"] = ("Icon from action", "图标来源技能"),
+        ["trig.hp"] = ("Target HP below (%)", "目标 HP 低于 (%)"),
+        ["trig.own"] = ("Only my own", "仅限自己施加"),
+        ["trig.param"] = ("Param filter (-1 = any)", "参数过滤（-1 = 任意）"),
+        ["trig.showwhen"] = ("Show when", "显示时机"),
+        ["alert.early"] = ("Highlight before ready", "即将就绪时提前高亮"),
+        ["alert.ready"] = ("Ready", "就绪"),
+        ["alert.lead"] = ("Advance warning (s)", "提前提醒秒数"),
+        ["alert.hold"] = ("Keep highlighted after ready (s)", "就绪后停留秒数"),
+        ["alert.every"] = ("Alert on each charge", "每恢复一层都提醒"),
+        ["alert.charges"] = ("Off tracks only recovery from zero to one charge. On tracks each recharge.", "关闭时仅提醒从 0 层恢复至第 1 层，开启后每层充能均提醒。"),
+        ["alert.hint"] = ("Flashes once on entry. Choose a glow style or Ready Pop in Highlight. Sound plays on recharge.", "进入提醒时闪光一次。可在高亮页设置发光样式和就绪弹跳，音效在充能恢复时播放。"),
+        ["alert.defaults"] = ("Cooldown alert defaults for new auras", "新建冷却光环的提醒默认值"),
+        ["alert.apply"] = ("Enable and apply to all cooldown auras", "启用并应用到所有冷却光环"),
+        ["alert.applyhint"] = ("Replaces individual alert settings and keeps visibility modes unchanged.", "覆盖各冷却光环的提醒设置，保留原有显示时机。"),
+        ["alert.applied"] = ("Updated {0} cooldown aura(s).", "已更新 {0} 个冷却光环。"),
+        ["trig.gauge"] = ("Gauge", "量谱"),
+        ["trig.comparison"] = ("Comparison", "比较"),
+        ["trig.threshold"] = ("Threshold", "阈值"),
+        ["trig.id"] = ("ID", "ID"),
+        ["trig.unknown"] = ("(unknown)", "（未知）"),
+
+        // Display
+        ["disp.mode"] = ("Display mode", "显示模式"),
+        ["disp.group"] = ("Group", "分组"),
+        ["disp.none"] = ("(none)", "（无）"),
+        ["disp.size"] = ("Icon size", "图标大小"),
+        ["disp.sweep"] = ("Cooldown sweep", "冷却扫描"),
+        ["disp.timer"] = ("Show timer", "显示计时"),
+        ["disp.stacks"] = ("Show stacks", "显示层数"),
+        ["disp.border"] = ("Border", "边框"),
+        ["disp.text"] = ("Text scale", "文字缩放"),
+        ["disp.barw"] = ("Bar width", "条宽度"),
+        ["disp.barh"] = ("Bar height", "条高度"),
+        ["disp.barcolor"] = ("Bar color", "条颜色"),
+        ["disp.icon"] = ("Show icon", "显示图标"),
+        ["disp.name"] = ("Show name", "显示名称"),
+        ["disp.pos"] = ("Position (X, Y)", "位置 (X, Y)"),
+
+        // Highlight
+        ["hl.enabled"] = ("Enable highlight", "启用高亮"),
+        ["hl.matchall"] = ("All conditions must match", "需满足全部条件"),
+        ["hl.addcond"] = ("Add condition", "添加条件"),
+        ["hl.value"] = ("Value", "数值"),
+        ["hl.spell"] = ("Action ID", "技能 ID"),
+        ["hl.glow"] = ("Marching-ants glow", "蚂蚁线发光"),
+        ["hl.color"] = ("Color", "颜色"),
+        ["hl.thick"] = ("Thickness", "粗细"),
+        ["hl.speed"] = ("Speed", "速度"),
+        ["hl.pulse"] = ("Pulse scale", "脉冲缩放"),
+        ["hl.amount"] = ("Amount", "幅度"),
+        ["hl.tint"] = ("Color tint", "颜色覆盖"),
+
+        // Load
+        ["load.jobs"] = ("Jobs (empty = all)", "职业（留空 = 全部）"),
+        ["load.addjob"] = ("Add job...", "添加职业..."),
+        ["load.combat"] = ("Combat", "战斗状态"),
+        ["load.duty"] = ("Duty", "副本状态"),
+
+        // Groups
+        ["grp.new"] = ("New group", "新建分组"),
+        ["grp.manage"] = ("Override member appearance and alerts", "统一接管成员样式与提醒规则"),
+        ["grp.queue"] = ("Set up a near-ready queue", "一键设为即将就绪提醒组"),
+        ["grp.always"] = ("Always-visible members stay in the queue. Use the queue preset above.", "有成员设为始终显示，会常驻队列。可使用上方一键设置。"),
+        ["grp.noncd"] = ("Near-ready groups hide non-cooldown members outside edit mode.", "即将就绪提醒组中的非冷却光环仅在编辑模式下显示。"),
+        ["grp.controlled"] = ("Group “{0}” controls appearance and alerts. Removing this aura restores its settings.", "当前由所属分组「{0}」统一接管样式与提醒，移出分组后恢复原设置。"),
+        ["grp.jump"] = ("Edit this group", "前往所属分组"),
+        ["grp.slide"] = ("Slide duration (s, 0 = instant)", "补位过渡时长（秒，0 为瞬移）"),
+        ["grp.rules"] = ("Alerts", "提醒规则"),
+        ["grp.sound"] = ("Override member sounds", "统一接管成员音效"),
+        ["grp.drop"] = ("Drop “{0}” on a group to move it there.", "将「{0}」拖放到下方分组即可加入。"),
+        ["grp.draghint"] = ("Drag from the aura list to the right pane to assign a group.", "在光环页从左侧列表拖向右侧即可加入分组。"),
+        ["grp.name"] = ("Group name", "分组名称"),
+        ["grp.dir"] = ("Direction", "方向"),
+        ["grp.sort"] = ("Sort order", "排列顺序"),
+        ["grp.spacing"] = ("Spacing", "间距"),
+        ["grp.reverse"] = ("Reverse order", "反向排列"),
+        ["grp.empty"] = ("No groups yet.", "暂无分组。"),
+
+        // Settings
+        ["set.enabled"] = ("Enable overlay", "启用覆盖层"),
+        ["set.language"] = ("Language", "语言"),
+        ["set.unlock"] = ("Unlock / test mode", "解锁 / 测试模式"),
+        ["set.unlock.tip"] = ("Shows every aura with dummy timers. Drag to move, drag the corner to resize.",
+                              "使用模拟计时显示所有光环。拖动移动，拖动角落缩放。"),
+        ["set.exportall"] = ("Export all auras to clipboard", "导出全部光环到剪贴板"),
+        ["set.importclip"] = ("Import from clipboard", "从剪贴板导入"),
+        ["set.cmdhint"] = ("Commands: /aurahud (settings), /aurahud unlock, /aurahud toggle",
+                           "命令：/aurahud（设置）、/aurahud unlock、/aurahud toggle"),
+        ["status.copied"] = ("Copied to clipboard.", "已复制到剪贴板。"),
+        ["status.imported"] = ("Imported {0} aura(s).", "已导入 {0} 个光环。"),
+        ["status.importfail"] = ("Import failed: {0}", "导入失败：{0}"),
+
+        // Picker
+        ["picker.title"] = ("Search", "搜索"),
+        ["picker.search"] = ("Name or ID", "名称或 ID"),
+        ["picker.loading"] = ("Loading game data...", "正在加载游戏数据..."),
+        ["picker.none"] = ("No results.", "无结果。"),
+
+        // Presets, job filter, gauges
+        ["preset.btn"] = ("Presets...", "预设..."),
+        ["preset.title"] = ("PvE job presets", "PvE 职业预设"),
+        ["preset.pve"] = ("Set new auras to PvE only", "添加时自动设为仅 PvE"),
+        ["picker.autoPvp"] = ("Set this aura to PvP only when selecting an action", "选取技能时将此光环设为仅 PvP"),
+        ["load.area"] = ("Area", "区域类型"),
+        ["load.den"] = ("PvP includes the Wolves' Den Pier.", "PvP 区域包含狼狱停船场。"),
+        ["load.overridden"] = ("The group overrides this area setting with {0}.", "所属群组已覆盖此设置，当前生效范围为「{0}」。"),
+        ["grp.areaHint"] = ("Any keeps each member's area filter. A specific area overrides it even without group management. PvP includes the Wolves' Den Pier.",
+                            "不限时沿用成员自身的区域条件。指定区域后，即使未开启统一接管也会覆盖成员设置。PvP 包含狼狱停船场。"),
+        ["set.check"] = ("Check job gauge members", "自检职业量谱成员"),
+        ["set.report"] = ("Checked {0} metrics. Missing or incompatible: {1}. Details in /xllog.", "已检查 {0} 个指标，缺失或不匹配 {1} 个。详情见 /xllog。"),
+        ["trig.missingGauge"] = ("Metric {0} is unavailable. Select a different metric.", "量谱指标 {0} 已不可用，请重新选择。"),
+        ["preset.loading"] = ("Loading game data...", "正在加载游戏数据..."),
+        ["preset.none"] = ("No presets found for this job.", "此职业没有可用预设。"),
+        ["preset.addall"] = ("Add all", "全部添加"),
+        ["preset.added"] = ("Added: {0}", "已添加：{0}"),
+        ["preset.click"] = ("Click an entry to add it as a new aura (loaded for this job only).", "点击条目即可添加为新光环（仅在该职业加载）。"),
+        ["preset.fallback"] = ("Some preset data is unavailable. Showing available presets and automatically selected longer cooldowns.",
+                               "部分预设数据不可用，已保留有效条目并尝试自动补充长冷却技能。"),
+        ["preset.gauges"] = ("Job gauge", "职业量谱"),
+        ["load.addcurrent"] = ("Add current job", "添加当前职业"),
+        ["load.clear"] = ("Clear (all jobs)", "清空（所有职业）"),
+        ["picker.currentjob"] = ("Current job only", "仅当前职业"),
+        ["picker.shared"] = ("Include general and cross-job actions", "包含通用及跨职业技能"),
+        ["picker.scope"] = ("Action type", "技能范围"),
+        ["picker.prev"] = ("Previous", "上一页"),
+        ["picker.next"] = ("Next", "下一页"),
+        ["picker.pages"] = ("{0} / {1}  ({2} results)", "{0} / {1}（共 {2} 项）"),
+        ["ActionScope.PvE"] = ("PvE only", "仅 PvE"),
+        ["ActionScope.PvP"] = ("PvP only", "仅 PvP"),
+        ["ActionScope.Both"] = ("PvE and PvP", "全部（PvE 和 PvP）"),
+        ["picker.general"] = ("General", "通用"),
+        ["picker.cross"] = ("Shared", "跨职业"),
+        ["picker.special"] = ("Special", "特殊"),
+        ["picker.job"] = ("Job", "职业"),
+        ["picker.invalid"] = ("Invalid or missing icon. Check the ID in Search.", "图标无效或缺失，请通过搜索核对 ID。"),
+        ["picker.alljobs"] = ("All jobs", "所有职业"),
+        ["picker.jobhint"] = ("Job filter uses the game's job categories; status results also include this job's presets.",
+                              "职业过滤基于游戏的职业分类；状态结果同时包含该职业的预设。"),
+        ["trig.gaugeall"] = ("Show gauges of all jobs", "显示所有职业的量谱"),
+        ["trig.gaugecur"] = ("Current value: {0}", "当前值：{0}"),
+        ["trig.gaugeoff"] = ("Current value: n/a (not on this job, or this metric is unavailable)", "当前值：无（不在此职业，或该项不可用）"),
+
+        // Sound
+        ["ed.sound"] = ("Sound", "声音"),
+        ["snd.hint"] = ("Plays once when the aura becomes ready (cooldown gains a charge) or triggers (becomes active). It never loops, and is silent in edit mode.",
+                        "当光环就绪（冷却恢复一层）或触发（变为激活）时播放一次，不会循环，编辑模式下不会自动播放。"),
+        ["snd.source"] = ("Sound source", "声音来源"),
+        ["snd.visible"] = ("Only play while visible", "仅在光环当前可见或提醒期间播放音效"),
+        ["snd.game"] = ("Game UI sound", "游戏界面音效"),
+        ["snd.gamese"] = ("UI sound effect {0}", "界面音效 {0}"),
+        ["snd.custom"] = ("Custom sound ID", "自定义音效 ID"),
+        ["snd.path"] = ("WAV file path", "WAV 文件路径"),
+        ["snd.valid"] = ("File found.", "已找到文件。"),
+        ["snd.invalid"] = ("Needs an existing, absolute path ending in .wav", "需要存在的绝对路径，且以 .wav 结尾"),
+        ["snd.interval"] = ("Minimum interval (s)", "最小间隔（秒）"),
+        ["snd.test"] = ("Test sound", "试听"),
+
+        // Effects
+        ["hl.needenable"] = ("Cooldown alerts, flash and Ready Pop also work without highlight conditions.",
+                             "冷却提醒、闪光和就绪弹跳无需启用高亮条件。"),
+        ["hl.effects"] = ("Visual effects", "视觉效果"),
+        ["hl.style"] = ("Glow style", "发光样式"),
+        ["hl.color2"] = ("Secondary color", "次要颜色"),
+        ["hl.flashdur"] = ("Flash duration (s)", "闪光时长（秒）"),
+        ["hl.flashhint"] = ("Flashes once on alert, or on trigger if there is no advance warning.", "提前提醒时闪光一次，未提前提醒时在触发瞬间闪光。"),
+        ["hl.pop"] = ("Ready pop (scale bounce)", "就绪弹跳（缩放）"),
+        ["hl.popscale"] = ("Pop scale", "弹跳缩放"),
+        ["hl.popdur"] = ("Pop duration (s)", "弹跳时长（秒）"),
+        ["hl.pulsespeed"] = ("Pulse speed (Hz)", "脉冲速度 (Hz)"),
+        ["disp.timerscale"] = ("Countdown text scale", "倒计时文字缩放"),
+        ["disp.stackscale"] = ("Stack / charge text scale", "层数 / 充能文字缩放"),
+        ["disp.dim"] = ("Dim when inactive / on cooldown", "未激活 / 冷却中时变暗"),
+        ["disp.dimbright"] = ("Dimmed brightness", "变暗亮度"),
+        ["disp.dimgray"] = ("Desaturation", "去色程度"),
+
+        // Enums
+        ["JobRole.Tank"] = ("Tank", "防护"),
+        ["JobRole.Healer"] = ("Healer", "治疗"),
+        ["JobRole.Melee"] = ("Melee DPS", "近战 DPS"),
+        ["JobRole.PhysicalRanged"] = ("Physical Ranged DPS", "远程物理 DPS"),
+        ["JobRole.MagicalRanged"] = ("Magical Ranged DPS", "远程魔法 DPS"),
+        ["PresetKind.Cooldown"] = ("Cooldowns (defensive / burst)", "冷却技能（减伤 / 爆发）"),
+        ["PresetKind.SelfBuff"] = ("Self buffs & procs", "自身增益与触发"),
+        ["PresetKind.TargetDebuff"] = ("Target DoTs & debuffs", "目标持续伤害与减益"),
+        ["GlowStyle.None"] = ("None", "无"),
+        ["GlowStyle.MarchingAnts"] = ("Marching ants / pixel border", "蚂蚁线 / 像素边框"),
+        ["GlowStyle.OrbitingSparks"] = ("Orbiting sparks (AutoCast)", "环绕火花（自动施法样式）"),
+        ["GlowStyle.SoftHalo"] = ("Soft layered halo", "柔和分层光晕"),
+        ["GlowStyle.FlashBurst"] = ("Trigger flash burst", "触发闪光爆发"),
+        ["SoundSource.None"] = ("None", "无"),
+        ["SoundSource.Game"] = ("Game UI sound", "游戏界面音效"),
+        ["SoundSource.File"] = ("Custom .wav file", "自定义 .wav 文件"),
+        ["TriggerType.ActionCooldown"] = ("Action cooldown / charges", "技能冷却 / 充能"),
+        ["TriggerType.TargetHp"] = ("Target HP threshold", "目标 HP 阈值"),
+        ["TriggerType.TargetCast"] = ("Target cast", "目标咏唱"),
+        ["TriggerType.TargetDebuff"] = ("Debuff on target", "目标身上的状态"),
+        ["TriggerType.PlayerStatus"] = ("Status on me", "自身状态"),
+        ["TriggerType.JobGauge"] = ("Job gauge", "职业量谱"),
+        ["ShowWhen.Always"] = ("Always", "始终"),
+        ["ShowWhen.WhenActive"] = ("While active", "激活时"),
+        ["ShowWhen.WhenInactive"] = ("While inactive", "未激活时"),
+        ["ShowWhen.NearReadyAlert"] = ("Only near ready and during hold", "仅在即将就绪及停留期间显示"),
+        ["Comparison.AtLeast"] = ("At least", "至少"),
+        ["Comparison.AtMost"] = ("At most", "至多"),
+        ["DisplayMode.Icon"] = ("Icon", "图标"),
+        ["DisplayMode.Bar"] = ("Progress bar", "进度条"),
+        ["SweepStyle.None"] = ("None", "无"),
+        ["SweepStyle.Radial"] = ("Radial", "径向"),
+        ["SweepStyle.Vertical"] = ("Vertical", "纵向"),
+        ["GroupDirection.Horizontal"] = ("Horizontal", "水平"),
+        ["GroupDirection.Vertical"] = ("Vertical", "垂直"),
+        ["GroupSort.Fixed"] = ("Fixed list order", "固定列表顺序"),
+        ["GroupSort.FirstShown"] = ("First shown first (FIFO)", "按出现顺序（先进先出）"),
+        ["GroupSort.Remaining"] = ("Shortest remaining time first", "按剩余时间升序"),
+        ["CombatRequirement.Any"] = ("Any", "不限"),
+        ["CombatRequirement.InCombat"] = ("In combat", "战斗中"),
+        ["CombatRequirement.OutOfCombat"] = ("Out of combat", "非战斗"),
+        ["DutyRequirement.Any"] = ("Any", "不限"),
+        ["DutyRequirement.InDuty"] = ("In duty", "副本中"),
+        ["DutyRequirement.OutOfDuty"] = ("Outside duty", "非副本"),
+        ["PvpRequirement.Any"] = ("Any", "不限"),
+        ["PvpRequirement.PvEOnly"] = ("PvE only", "仅 PvE"),
+        ["PvpRequirement.PvPOnly"] = ("PvP only", "仅 PvP"),
+        ["HighlightKind.RemainingBelow"] = ("Remaining time below (s)", "剩余时间低于 (秒)"),
+        ["HighlightKind.ChargesAtMax"] = ("Charges full (overcap)", "充能已满（溢出）"),
+        ["HighlightKind.TargetHpBelow"] = ("Target HP below (%)", "目标 HP 低于 (%)"),
+        ["HighlightKind.ActionUsable"] = ("Action usable", "技能可用"),
+        ["HighlightKind.TargetCasting"] = ("Target casting", "目标正在咏唱"),
+        ["HighlightKind.StacksAtLeast"] = ("Stacks / gauge at least", "层数 / 量谱至少"),
+        ["LanguageSetting.Auto"] = ("Auto (client language)", "自动（客户端语言）"),
+        ["LanguageSetting.English"] = ("English", "English"),
+        ["LanguageSetting.ChineseSimplified"] = ("简体中文", "简体中文"),
+    };
+}
+
+/// <summary>
+/// Builds a font handle that merges CJK glyphs (Simplified Chinese ideographs, punctuation, full-width forms)
+/// into Dalamud's default font so config text never renders as '?' / boxes, whatever the client language.
+/// Falls back silently to the default font if anything fails.
+/// </summary>
+public sealed class FontManager : IDisposable
+{
+    private readonly IFontHandle? handle;
+
+    public FontManager(IDalamudPluginInterface pi, IPluginLog log)
+    {
+        try
+        {
+            // Latin stays on Dalamud's default font; only CJK ranges are merged in.
+            var ranges = ImGuiHelpers.CreateImGuiRangesFrom(
+                UnicodeRanges.CjkUnifiedIdeographs,
+                UnicodeRanges.CjkSymbolsandPunctuation,
+                UnicodeRanges.HalfwidthandFullwidthForms);
+
+            handle = pi.UiBuilder.FontAtlas.NewDelegateFontHandle(e => e.OnPreBuild(tk =>
+            {
+                var size = UiBuilder.DefaultFontSizePx;
+                var baseFont = tk.AddDalamudDefaultFont(size);
+                var cfg = new SafeFontConfig { SizePx = size, MergeFont = baseFont, GlyphRanges = ranges };
+
+                // Merge the first available system CJK font (Microsoft YaHei preferred for Simplified
+                // Chinese). If none exists we simply keep Dalamud's default font, which already covers
+                // most CJK glyphs, so the fallback is clean.
+                var fontsDir = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+                foreach (var name in new[] { "msyh.ttc", "msyh.ttf", "simhei.ttf", "simsun.ttc", "msjh.ttc" })
+                {
+                    var path = Path.Combine(fontsDir, name);
+                    if (!File.Exists(path)) continue;
+                    tk.AddFontFromFile(path, cfg);
+                    return;
+                }
+            }));
+        }
+        catch (Exception ex)
+        {
+            log.Warning(ex, "CJK font handle could not be created; using default font.");
+        }
+    }
+
+    /// <summary>Push the CJK-capable font for the lifetime of the returned scope.</summary>
+    public IDisposable Push() => handle is { Available: true } ? handle.Push() : NullScope.Instance;
+
+    public void Dispose() => handle?.Dispose();
+
+    private sealed class NullScope : IDisposable
+    {
+        public static readonly NullScope Instance = new();
+        public void Dispose() { }
+    }
+}

@@ -1,0 +1,49 @@
+# .NET, Dalamud builds and archives
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Tt]est[Rr]esults/
+[Dd]ebug/
+[Rr]elease/
+[Pp]ackages/
+*.dll
+*.pdb
+*.nupkg
+*.zip
+*.log
+*.binlog
+
+# IDEs and local project settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.csproj.local
+*.pubxml
+*.pubxml.user
+
+# Keep the repository manifest AuraHud.json. Ignore local configuration and caches.
+pluginConfigs/
+DalamudConfig/
+.cache/
+*.cache
+config.json
+DalamudConfig.json
+*.config.json
+*.local.json
+AuraHud.config*.json
+AuraHud*.json.bak
+.env
+.env.*
+*.pfx
+*.snk
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,97 @@
+namespace AuraHud;
+
+// Icon IDs cross-checked in both client sheets. See GAUGE_ICONS.md for the source rows.
+internal static class GaugeIcons
+{
+    public static uint Lookup(string key) => key switch
+    {
+        "PLD.Oath" => 2950, // Action 25746 圣盾阵
+        "WAR.Beast" => 2557, // Action 3549 裂石飞环
+        "DRK.Blood" => 3080, // Action 7392 血溅
+        "DRK.Darkside" => 213106, // Status 751 暗黑
+        "DRK.HasDarkside" => 213106, // Status 751 暗黑
+        "DRK.HasDarkArts" => 213107, // Status 752 暗技
+        "DRK.LivingShadow" => 3088, // Action 16472 掠影示现
+        "GNB.Ammo" => 3428, // Action 16164 血壤
+        "GNB.ComboStep" => 3410, // Action 16146 烈牙
+        "WHM.Lily" => 2640, // Action 16531 安慰之心
+        "WHM.LilyTimer" => 2643, // Action 16534 狂喜之心
+        "WHM.BloodLily" => 2644, // Action 16535 苦难之心
+        "SCH.Aetherflow" => 510, // Action 166 以太超流
+        "SCH.Fairy" => 2816, // Action 7437 以太契约
+        "SCH.Seraph" => 2850, // Action 16545 炽天召唤
+        "AST.Card1" => 3116, // Action 37019 出卡I
+        "AST.Card2" => 3117, // Action 37020 出卡II
+        "AST.Card3" => 3118, // Action 37021 出卡III
+        "AST.CrownCard" => 3119, // Action 37022 小奥秘卡
+        "AST.Balance" => 3110, // Action 37023 太阳神之衡
+        "AST.Spear" => 3113, // Action 37026 战争神之枪
+        "AST.Arrow" => 3112, // Action 37024 放浪神之箭
+        "AST.Bole" => 3111, // Action 37027 世界树之干
+        "AST.Spire" => 3115, // Action 37025 建筑神之塔
+        "AST.Ewer" => 3114, // Action 37028 河流神之瓶
+        "AST.Lord" => 3147, // Action 7444 王冠之领主
+        "AST.Lady" => 3146, // Action 7445 王冠之贵妇
+        "AST.Astral" => 3564, // Action 37017 星极抽卡
+        "AST.Umbral" => 3565, // Action 37018 灵极抽卡
+        "SGE.Addersgall" => 3664, // Action 24296 灵橡清汁
+        "SGE.Addersting" => 3672, // Action 24304 箭毒
+        "SGE.AddersgallTimer" => 3677, // Action 24309 根素
+        "SGE.Eukrasia" => 3658, // Action 24290 均衡
+        "MNK.Chakra" => 2535, // Action 3547 阴阳斗气斩
+        "MNK.Blitz" => 2976, // Action 25764 必杀技
+        "DRG.Eyes" => 212581, // Status 1183 巨龙右眼
+        "DRG.Focus" => 2597, // Action 25773 天龙点睛
+        "DRG.LOTD" => 2583, // Action 3555 武神枪
+        "DRG.LOTDActive" => 2583, // Action 3555 武神枪
+        "NIN.Ninki" => 2921, // Action 7402 六道轮回
+        "NIN.Kazematoi" => 2915, // Action 3563 强甲破点突
+        "SAM.Kenki" => 3173, // Action 7490 必杀剑·震天
+        "SAM.Meditation" => 3184, // Action 16487 照破
+        "SAM.Sen" => 3159, // Action 7867 居合术
+        "RPR.Soul" => 3608, // Action 24380 灵魂切割
+        "RPR.Shroud" => 3622, // Action 24394 夜游魂衣
+        "RPR.Lemure" => 3623, // Action 24395 虚无收割
+        "RPR.Void" => 3627, // Action 24399 夜游魂切割
+        "RPR.Enshroud" => 3622, // Action 24394 夜游魂衣
+        "VPR.Coil" => 3728, // Action 34633 飞蛇之尾
+        "VPR.Offering" => 3721, // Action 34626 祖灵降临
+        "VPR.Anguine" => 3726, // Action 34631 祖灵大蛇牙
+        "BRD.Soul" => 2619, // Action 16496 绝峰箭
+        "BRD.Repertoire" => 2611, // Action 7404 完美音调
+        "MCH.Heat" => 3034, // Action 7414 枪管加热
+        "MCH.Battery" => 3026, // Action 2864 车式浮空炮塔
+        "MCH.Overheat" => 3041, // Action 17209 超荷
+        "MCH.Queen" => 3501, // Action 16501 后式自走人偶
+        "MCH.Robot" => 3501, // Action 16501 后式自走人偶
+        "MCH.Overheated" => 218385, // Status 2688 过热
+        "DNC.Feathers" => 3462, // Action 16007 扇舞·序
+        "DNC.Esprit" => 3476, // Action 16005 剑舞
+        "DNC.Steps" => 3454, // Action 15997 标准舞步
+        "DNC.Dancing" => 3473, // Action 15998 技巧舞步
+        "BLM.Polyglot" => 2667, // Action 16507 异言
+        "BLM.UmbralHearts" => 2659, // Action 3576 冰澈
+        "BLM.AstralFire" => 210463, // Status 173 星极火
+        "BLM.UmbralIce" => 210466, // Status 176 灵极冰
+        "BLM.InAstralFire" => 210463, // Status 173 星极火
+        "BLM.InUmbralIce" => 210466, // Status 176 灵极冰
+        "BLM.EnochianActive" => 212656, // Status 868 天语
+        "BLM.Enochian" => 212656, // Status 868 天语
+        "BLM.Paradox" => 2672, // Action 25797 悖论
+        "BLM.AstralSoul" => 2151, // Action 36989 耀星
+        "SMN.Aetherflow" => 514, // Action 16508 能量吸收
+        "SMN.Summon" => 2691, // Action 7427 龙神召唤
+        "SMN.Attunement" => 2777, // Action 25883 宝石耀
+        "RDM.White" => 3205, // Action 7507 赤疾风
+        "RDM.Black" => 3203, // Action 7505 赤闪雷
+        "RDM.Stacks" => 3223, // Action 7525 赤核爆
+        "PCT.Palette" => 3833, // Action 34683 减色混合
+        "PCT.Paint" => 3813, // Action 34662 神圣之白
+        "PCT.Creature" => 3839, // Action 34689 动物彩绘
+        "PCT.Weapon" => 3840, // Action 34690 武器彩绘
+        "PCT.Landscape" => 3841, // Action 34691 风景彩绘
+        "PCT.Moogle" => 3827, // Action 34676 莫古力激流
+        "PCT.Madeen" => 3828, // Action 34677 马蒂恩惩罚
+        _ => 0,
+    };
+}

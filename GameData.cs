@@ -340,12 +340,62 @@ public sealed class GameData
         var icon = id == 0 ? 0u : Action(id).Icon;
         return ValidActionIcon(icon) ? icon : 0;
     }
-    public uint StatusIcon(uint id) => id == 0 ? 0 : Status(id).Icon;
+    public uint StatusIcon(uint id) => id == 0 ? 0 : StatusDetails(id).Icon;
+
+    private readonly Dictionary<uint, StatusInfo> details = new();
+
+    public StatusInfo StatusDetails(uint id)
+    {
+        if (details.TryGetValue(id, out var info)) return info;
+        try
+        {
+            if (dataManager.GetExcelSheet<LStatus>().TryGetRow(id, out var row))
+            {
+                var description = "";
+                try
+                {
+                    // Lumina converts newline macros and skips formatting payloads.
+                    description = StatusText.Plain(row.Description);
+                }
+                catch (Exception ex) { log.Warning(ex, "Could not extract Status {0} description", id); }
+                return details[id] = new(id, row.Name.ExtractText(), ValidActionIcon(row.Icon) ? row.Icon : 0,
+                    row.StatusCategory, row.CanDispel, row.MaxStacks, description, row.IsPermanent, id == 48 || row.IsFcBuff);
+            }
+        }
+        catch (Exception ex) { log.Warning(ex, "Could not read Status {0}", id); }
+        return details[id] = new(id, $"#{id}", 0, 0, false, 0, "");
+    }
+
+    /// <summary>All icons are cosmetic. A replacement never changes the monitored action/status.</summary>
+    public uint ResolveIcon(Aura aura, uint observed = 0)
+    {
+        var t = aura.Trigger;
+        var icon = aura.IconSource switch
+        {
+            IconSource.Action => ActionIcon(aura.ReplacementId),
+            IconSource.Status => StatusIcon(aura.ReplacementId),
+            _ => 0u,
+        };
+        if (ValidActionIcon(icon) && !IconFailed(icon)) return icon;
+        if (ValidActionIcon(observed) && !IconFailed(observed)) return observed;
+        if (t.Type == TriggerType.JobGauge && t.IconActionId != 0)
+        {
+            var legacy = ActionIcon(t.IconActionId);
+            if (ValidActionIcon(legacy) && !IconFailed(legacy)) return legacy;
+        }
+        return t.Type switch
+        {
+            TriggerType.ActionCooldown or TriggerType.TargetCast => ActionIcon(t.Id),
+            TriggerType.PlayerStatus or TriggerType.TargetDebuff => StatusIcon(t.Id),
+            TriggerType.JobGauge => GaugeIcons.Lookup(t.GaugeKey),
+            _ => ActionIcon(t.IconActionId),
+        };
+    }
 
     /// <summary>Returns the loaded icon, or null while it is still loading / missing.</summary>
     public IDalamudTextureWrap? GetIcon(uint iconId)
     {
-        if (iconId == 0) return null;
+        if (!ValidActionIcon(iconId)) return null;
         var now = Environment.TickCount64;
         if (failures.TryGetValue(iconId, out var f) && (f.Attempts >= MaxAttempts || now < f.Next)) return null;
         // Cache only shared handles. A null wrap with no error is still loading;

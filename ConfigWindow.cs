@@ -13,7 +13,7 @@ public enum ActionScope { PvE, PvP, Both }
 /// Settings UI: edit-mode toggle, aura list + editor, groups, global settings, a job-filtered
 /// Action/Status picker, and a "Job Buff &amp; Cooldown Presets" drawer.
 /// </summary>
-public sealed class ConfigWindow : Window, IDisposable
+public sealed partial class ConfigWindow : Window, IDisposable
 {
     private static readonly Vector4 ActiveButton = new(0.26f, 0.59f, 0.98f, 0.85f);
 
@@ -61,11 +61,11 @@ public sealed class ConfigWindow : Window, IDisposable
     private string presetStatus = "";
     private int presetAdded;
 
-    public ConfigWindow(Configuration cfg, GameData data, FontManager fonts, TriggerEngine engine, SoundService sound,
+    public ConfigWindow(Configuration cfg, GameData data, FontManager fonts, TriggerEngine engine, SoundService sound, OverlayRenderer overlay,
                         Func<ClientLanguage> clientLanguage, Func<uint> currentJob)
         : base("AuraHud###AuraHudConfig")
     {
-        this.cfg = cfg; this.data = data; this.fonts = fonts; this.engine = engine; this.sound = sound;
+        this.cfg = cfg; this.data = data; this.fonts = fonts; this.engine = engine; this.sound = sound; this.overlay = overlay;
         this.clientLanguage = clientLanguage; this.currentJob = currentJob;
         Size = new Vector2(900, 600);
         SizeCondition = ImGuiCond.FirstUseEver;
@@ -93,9 +93,11 @@ public sealed class ConfigWindow : Window, IDisposable
         {
             case 0: DrawAurasTab(); break;
             case 1: DrawGroupsTab(); break;
+            case 3: DrawBarsTab(); break;
             default: DrawSettingsTab(); break;
         }
 
+        DrawDeleteConfirmation();
         DrawPicker();
         DrawPresets();
 
@@ -127,14 +129,14 @@ public sealed class ConfigWindow : Window, IDisposable
     }
 
     /// <summary>ID field with icon preview, resolved name, and a "Search..." button that opens the picker.</summary>
-    private void IdPicker(string label, uint value, PickKind kind, Action<uint> setter, Aura? owner = null)
+    private void IdPicker(string label, uint value, PickKind kind, Action<uint> setter, Aura? owner = null, IconAspect aspect = IconAspect.Fit)
     {
         ImGui.PushID(label);
         var entry = kind == PickKind.Action ? data.Action(value) : data.Status(value);
         var invalid = kind == PickKind.Action && !GameData.ValidActionIcon(entry.Icon);
-        var icon = invalid ? null : data.GetIcon(entry.Icon);
+
         var px = new Vector2(32 * ImGuiHelpers.GlobalScale);
-        if (icon != null) ImGui.Image(icon.Handle, px); else ImGui.Dummy(px);
+        IconArt.Thumbnail(data, invalid ? 0 : entry.Icon, px, aspect);
         ImGui.SameLine();
 
         ImGui.BeginGroup();
@@ -202,7 +204,7 @@ public sealed class ConfigWindow : Window, IDisposable
         // A click on an element on screen requests the matching tab.
         if (cfg.RequestedTab >= 0) { activeTab = cfg.RequestedTab; cfg.RequestedTab = -1; }
 
-        string[] names = { Loc.T("tab.auras"), Loc.T("tab.groups"), Loc.T("tab.settings") };
+        string[] names = { Loc.T("tab.auras"), Loc.T("tab.groups"), Loc.T("tab.settings"), Loc.T("tab.bars") };
         for (var i = 0; i < names.Length; i++)
         {
             var active = activeTab == i;
@@ -252,30 +254,32 @@ public sealed class ConfigWindow : Window, IDisposable
         if (status.Length > 0) ImGui.TextWrapped(status);
         ImGui.Separator();
 
-        Aura? toDelete = null, toDuplicate = null, toExport = null;
+        DrawManagement(false);
+        Aura? toDuplicate = null, toExport = null;
         foreach (var a in cfg.Auras)
         {
+            SelectionBox(checkedAuras, a.Id);
+            AuraThumbnail(a);
+            ImGui.SameLine();
             var label = (a.Enabled ? "" : "(off) ") + a.Name + "##" + a.Id;
-            if (ImGui.Selectable(label, cfg.SelectedAura == a.Id)) cfg.SelectedAura = a.Id;
-            if (cfg.Groups.Count > 0 && ImGui.IsItemActive() && ImGui.IsMouseDragging(ImGuiMouseButton.Left))
+            if (ImGui.Selectable(label, cfg.SelectedAura == a.Id))
+            {
+                cfg.SelectedAura = a.Id;
+                cfg.SelectedGroup = a.GroupId;
+            }
+            if (!managing && cfg.Groups.Count > 0 && ImGui.IsItemActive() && ImGui.IsMouseDragging(ImGuiMouseButton.Left))
                 draggingAura = a.Id;
             if (ImGui.BeginPopupContextItem("##ctx" + a.Id))
             {
                 if (ImGui.MenuItem(Loc.T("btn.duplicate") + "##btn.duplicate")) toDuplicate = a;
                 if (ImGui.MenuItem(Loc.T("btn.export") + "##btn.export")) toExport = a;
-                if (ImGui.MenuItem(Loc.T("btn.delete") + "##btn.delete")) toDelete = a;
+                if (ImGui.MenuItem(Loc.T("btn.delete") + "##btn.delete")) RequestDelete(new(cfg, [a.Id], [], []));
                 ImGui.EndPopup();
             }
         }
 
         if (toDuplicate != null) { var c = AuraIO.Clone(toDuplicate); cfg.Auras.Add(c); cfg.SelectedAura = c.Id; dirty = true; }
         if (toExport != null) ExportToClipboard(new[] { toExport });
-        if (toDelete != null)
-        {
-            cfg.Auras.Remove(toDelete);
-            if (cfg.SelectedAura == toDelete.Id) cfg.SelectedAura = null;
-            dirty = true;
-        }
     }
 
     private void DrawEditor()
@@ -342,7 +346,6 @@ public sealed class ConfigWindow : Window, IDisposable
 
             case TriggerType.TargetHp:
                 Slider(Loc.T("trig.hp") + "##hp", ref t.HpThresholdPct, 1f, 100f, "%.0f");
-                IdPicker(Loc.T("trig.iconaction"), t.IconActionId, PickKind.Action, v => t.IconActionId = v);
                 break;
 
             case TriggerType.TargetCast:
@@ -359,7 +362,6 @@ public sealed class ConfigWindow : Window, IDisposable
 
             case TriggerType.JobGauge:
                 DrawGaugeSelector(a);
-                IdPicker(Loc.T("trig.iconaction"), t.IconActionId, PickKind.Action, v => t.IconActionId = v);
                 break;
         }
 
@@ -439,12 +441,15 @@ public sealed class ConfigWindow : Window, IDisposable
         var group = cfg.FindGroup(a.GroupId);
         if (ImGui.BeginCombo(Loc.T("disp.group") + "##grp", group?.Name ?? Loc.T("disp.none")))
         {
-            if (ImGui.Selectable(Loc.T("disp.none") + "##disp.none", group == null)) { a.GroupId = null; dirty = true; }
+            if (ImGui.Selectable(Loc.T("disp.none") + "##disp.none", group == null)) { cfg.SelectedGroup = a.GroupId = null; dirty = true; }
             foreach (var g in cfg.Groups)
-                if (ImGui.Selectable(g.Name + "##" + g.Id, g.Id == a.GroupId)) { a.GroupId = g.Id; dirty = true; }
+                if (ImGui.Selectable(g.Name + "##" + g.Id, g.Id == a.GroupId)) { cfg.SelectedGroup = a.GroupId = g.Id; dirty = true; }
             ImGui.EndCombo();
         }
 
+        DrawIconChoice(a);
+        if (a.Trigger.Type is TriggerType.PlayerStatus or TriggerType.TargetDebuff)
+            DrawHover(a.Hover);
         if (cfg.ManagedGroup(a) != null) return;
         DrawDisplaySettings(a.Display);
         if (a.GroupId == null) Drag2(Loc.T("disp.pos") + "##pos", ref a.Position);
@@ -453,6 +458,8 @@ public sealed class ConfigWindow : Window, IDisposable
     private void DrawDisplaySettings(DisplayConfig d)
     {
         EnumCombo(Loc.T("disp.mode") + "##mode", ref d.Mode);
+        EnumCombo(Loc.T("icon.aspect") + "##aspect", ref d.Aspect);
+        Check(Loc.T("icon.flag") + "##flagBadge", ref d.ShowFlagValue);
         if (d.Mode == DisplayMode.Icon)
         {
             Slider(Loc.T("disp.size") + "##isz", ref d.IconSize, 16f, 256f, "%.0f");
@@ -665,9 +672,18 @@ public sealed class ConfigWindow : Window, IDisposable
                 cfg.Groups.Add(g); cfg.SelectedGroup = g.Id; dirty = true;
             }
             ImGui.Separator();
+            DrawManagement(true);
             if (cfg.Groups.Count == 0) ImGui.TextDisabled(Loc.T("grp.empty"));
             foreach (var g in cfg.Groups)
+            {
+                SelectionBox(checkedGroups, g.Id);
                 if (ImGui.Selectable(g.Name + "##" + g.Id, cfg.SelectedGroup == g.Id)) cfg.SelectedGroup = g.Id;
+                if (ImGui.BeginPopupContextItem("##groupMenu" + g.Id))
+                {
+                    if (ImGui.MenuItem(Loc.T("btn.delete") + "##deleteGroup")) RequestDelete(new(cfg, [], [g.Id], []));
+                    ImGui.EndPopup();
+                }
+            }
         }
         ImGui.EndChild();
 
@@ -687,6 +703,18 @@ public sealed class ConfigWindow : Window, IDisposable
                 }
                 Check(Loc.T("grp.manage") + "##manage", ref g.ManageMembers);
                 var members = cfg.Auras.Where(x => x.GroupId == g.Id);
+                int thumbs = 0;
+                foreach (var member in members.Take(10))
+                {
+                    if (thumbs++ > 0) ImGui.SameLine();
+                    AuraThumbnail(member);
+                    if (ImGui.IsItemHovered())
+                    {
+                        ImGui.BeginTooltip();
+                        ImGui.TextUnformatted(member.Name);
+                        ImGui.EndTooltip();
+                    }
+                }
                 if (members.Any(x => (g.ManageMembers ? g.Rules : x.Trigger).ShowWhen == ShowWhen.Always))
                     ImGui.TextColored(new Vector4(1f, 0.75f, 0.25f, 1f), Loc.T("grp.always"));
                 if (g.ManageMembers && g.Rules.ShowWhen == ShowWhen.NearReadyAlert &&
@@ -723,12 +751,6 @@ public sealed class ConfigWindow : Window, IDisposable
                         ImGui.EndTabItem();
                     }
                     ImGui.EndTabBar();
-                }
-                ImGui.Spacing();
-                if (ImGui.Button(Loc.T("btn.delete") + "##btn.delete"))
-                {
-                    foreach (var a in cfg.Auras.Where(x => x.GroupId == g.Id)) a.GroupId = null;
-                    cfg.Groups.Remove(g); cfg.SelectedGroup = null; dirty = true;
                 }
             }
         }
@@ -805,7 +827,7 @@ public sealed class ConfigWindow : Window, IDisposable
             var previousLanguage = cfg.Language;
             bundle.AppendTo(cfg);
             if (previousLanguage != cfg.Language) Loc.Apply(cfg.Language, clientLanguage());
-            status = Loc.TF("status.imported", bundle.Auras.Count, bundle.Groups.Count);
+            status = Loc.TF("status.imported", bundle.Auras.Count, bundle.Groups.Count, bundle.StatusBars.Count);
             dirty = true;
         }
         else status = Loc.TF("status.importfail", err);
@@ -881,7 +903,11 @@ public sealed class ConfigWindow : Window, IDisposable
                     ImGui.Spacing();
                     ImGui.TextColored(new Vector4(1f, 0.85f, 0.4f, 1f), Loc.T("preset.gauges"));
                     foreach (var g in gauges)
+                    {
+                        IconArt.Thumbnail(data, GaugeIcons.Lookup(g.Key), new(24 * scale), badge: IconArt.GaugeSymbol(g.Key));
+                        ImGui.SameLine();
                         if (ImGui.Selectable($"{g.MetricName}##pg{g.Key}")) AddGaugePreset(g);
+                    }
                 }
 
                 if (!any) ImGui.TextDisabled(Loc.T("preset.none"));
@@ -896,9 +922,8 @@ public sealed class ConfigWindow : Window, IDisposable
 
     private void DrawPresetRow(ResolvedPreset p)
     {
-        var icon = data.GetIcon(p.Icon);
         var px = new Vector2(24 * ImGuiHelpers.GlobalScale);
-        if (icon != null) ImGui.Image(icon.Handle, px); else ImGui.Dummy(px);
+        IconArt.Thumbnail(data, p.Icon, px);
         ImGui.SameLine();
         if (ImGui.Selectable($"{p.Name}  [{p.Id}]##p{p.Kind}{p.Id}")) AddFromPreset(p, presetJob);
     }
@@ -947,11 +972,10 @@ public sealed class ConfigWindow : Window, IDisposable
         a.Trigger.GaugeKey = g.Key;
         a.Trigger.GaugeComparison = Comparison.AtLeast;
         a.Trigger.GaugeThreshold = 1;
-        a.Trigger.ShowWhen = g.Kind == GaugeKind.Flag ? ShowWhen.WhenActive : ShowWhen.Always;
+        a.Trigger.ShowWhen = ShowWhen.Always;
 
-        // Gauges have no icon: show them as compact bars.
-        a.Display.Mode = DisplayMode.Bar;
-        a.Display.ShowIcon = false;
+        a.Display.Mode = g.Kind == GaugeKind.Flag ? DisplayMode.Icon : DisplayMode.Bar;
+        a.Display.ShowIcon = true;
         a.Display.BarWidth = 180f;
         a.Display.BarHeight = 18f;
 
@@ -1054,8 +1078,7 @@ public sealed class ConfigWindow : Window, IDisposable
                 for (var i = pickerPage * PageSize; i < end; ++i)
                 {
                     var e = pickerResults[i];
-                    var icon = data.GetIcon(e.Icon);
-                    if (icon != null) ImGui.Image(icon.Handle, px); else ImGui.Dummy(px);
+                    IconArt.Thumbnail(data, e.Icon, px);
                     ImGui.SameLine();
                     var source = pickerKind == PickKind.Status ? Loc.T("trig.status")
                         : (e.PvP ? "PvP · " : "PvE · ") + (e.General ? Loc.T("picker.general") : e.Shared ? Loc.T("picker.cross")

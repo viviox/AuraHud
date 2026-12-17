@@ -49,7 +49,7 @@ public sealed class Plugin : IDalamudPlugin
         engine = new TriggerEngine(config, gameData, sound, Framework, ObjectTable, TargetManager, Condition, JobGauges, ClientState, Log);
         overlay = new OverlayRenderer(config, engine, gameData, fonts);
 
-        configWindow = new ConfigWindow(config, gameData, fonts, engine, sound,
+        configWindow = new ConfigWindow(config, gameData, fonts, engine, sound, overlay,
             () => ClientState.ClientLanguage,
             () => ObjectTable.LocalPlayer?.ClassJob.RowId ?? 0u);
         windows.AddWindow(configWindow);

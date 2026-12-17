@@ -7,6 +7,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Configuration.cs" Link="Configuration.cs" />
+    <Compile Include="../StatusBars.cs" Link="StatusBars.cs" />
+    <Compile Include="../GaugeIcons.cs" Link="GaugeIcons.cs" />
+    <Compile Include="../StatusText.cs" Link="StatusText.cs" />
+    <Reference Include="Lumina" HintPath="$(DALAMUD_HOME)/Lumina.dll" />
     <Reference Include="Newtonsoft.Json" HintPath="$(DALAMUD_HOME)/Newtonsoft.Json.dll" />
   </ItemGroup>
 </Project>

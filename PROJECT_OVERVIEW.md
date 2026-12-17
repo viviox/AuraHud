@@ -155,7 +155,7 @@ The manifest identifies himarabit as the author, links to the [repository](https
 
 ### 3.2 Visual display and effects
 
-- **Icon mode:** square icon (frame-cropped UVs), radial or vertical cooldown sweep, centered timer, stack/charge badge, border.
+- **Icon mode:** square slot with a centered fitted texture or forced square, radial or vertical cooldown sweep, centered timer, stack/charge badge, border.
 - **Bar mode:** optional icon, fill bar with custom color, name left, timer right.
 - **Text scaling:** `TextScale` × per-element `TimerTextScale` / `StackTextScale`, also scaled by element size.
 - **Glow styles** (`GlowStyle`): *None*; *Marching Ants* (dashes over a faint secondary border); *Orbiting Sparks* (8 AutoCast-style sparks with tails, alternating primary/secondary); *Soft Halo* (6 layered rounded rects, breathing); *Flash Burst* (interior flash + two expanding rings on the ready edge, independent of highlight conditions). Parameters: primary/secondary color, thickness, speed (style-specific), flash duration.
@@ -187,15 +187,24 @@ The manifest identifies himarabit as the author, links to the [repository](https
 
 - **Load tab:** toggle buttons for every combat job grouped by role (Tank, Healer, Melee DPS, Physical Ranged DPS, Magical Ranged DPS) with localized names, "Add current job", "Clear", plus area, combat and duty combos.
 - **Picker** searches by localized name or ID, with 80 results per page. Filter by job, include shared actions and choose PvE, PvP or both. In PvP-only scope, an empty action slot defaults to setting the aura to PvP only. Status filtering combines categories with validated `PresetStatusIds`.
-- **Presets drawer:** job list by role → entries grouped as cooldowns / self buffs & procs / target DoTs & debuffs, plus the job's gauges. One click creates an aura loaded only on that job; "Add all" per group. Gauges become small bars.
+- **Presets drawer:** job list by role → entries grouped as cooldowns / self buffs & procs / target DoTs & debuffs, plus the job's gauges. One click creates an aura loaded only on that job; "Add all" per group. Flags default to lit/dim icons. Other new gauges use small bars with icons.
   - The PvE-only checkbox also applies to gauge presets. Rows resolve by ID on the current client. Missing names, missing IDs, PvP actions and placeholder icons are skipped with a warning once per sheet and ID.
   - An incomplete index or missing job set activates the fallback. It retains validated entries and adds up to 20 longer PvE actions (at least 25 s, cooldown group other than 58) with matching self-status names where available.
 - **Localization:** `en-US` / `zh-CN`, Auto uses `IClientState.ClientLanguage` (`ChineseSimplified` → zh-CN, otherwise en-US), manual override in Settings. Plugin UI labels are bilingual; **game data names follow the client's data language** (a global client has no Chinese names). CJK glyphs via `FontManager`.
-- **Import/export:** `"AH1:" + Base64(Deflate(JSON))` of a `Bundle { Auras, Groups, Settings }`. Full backup includes empty groups and preferences. A single export carries only its referenced group. Import appends in list order and restores preferences only into an empty layout. The schema stays local. WAV paths are omitted on export. Copy to clipboard / paste from clipboard.
+- **Import/export:** `"AH1:" + Base64(Deflate(JSON))` of a `Bundle { Auras, Groups, StatusBars, Settings }`. Full backup includes empty groups, status bars and preferences. A single export carries only its referenced group. Import appends in list order and restores preferences only into an empty layout. The schema stays local. WAV paths are omitted on export. Copy to clipboard / paste from clipboard.
   - Safety: Newtonsoft default `TypeNameHandling.None`; 4 MB decompression cap; all aura/group ids regenerated; group links remapped; **sound file paths cleared** and `File` sources reset on import.
 - **Persistence:** config saved debounced on mouse release (`ConfigWindow`, `OverlayRenderer`) and on dispose.
 
 ---
+
+### 3.6 Status bars, icons and selection
+
+- `StatusSnapshots.cs` extends the engine. It enumerates the local status list once for all eligible bars per update. The renderer receives values and cached strings, never a game object or status pointer. `SourceId` is matched directly to `EntityId`. Unknown source names fall back to the numeric ID.
+- `StatusBars.cs` holds filters, sorting, wrapping, hover timing and icon fitting. Application order is first observed per status, source and duplicate occurrence. Refreshes between ticks cannot be distinguished. Permanent statuses sort as infinite duration. Food (Status 48) and FC statuses have a separate filter. Stack badges use the low parameter byte only for stackable rows, bounded by MaxStacks.
+- `StatusText.cs` extracts plain text from Lumina SeStrings, including line breaks. `StatusOverlay.cs` draws live rows on the background list. Only edit mode uses invisible buttons. Hover uses screen coordinates, suppresses while dragging and presents a no-input, non-focusing window. The state resets on hover target changes.
+- `GaugeIcons.cs` and the [mapping table](GAUGE_ICONS.md) cover all 90 metrics. `GameData.ResolveIcon` handles replacements without changing trigger IDs. `IconArt.cs` shares fitted drawing, texture fallback and semantic vector symbols across lists and overlays.
+- `ConfigManagement.cs` shares a confirmation modal across context menus and cross-tab selections. `RemovalPlan` separates explicitly selected auras from remaining group members. Removal also invalidates selection, peak timers, snapshots, hover and interpolation caches.
+- `tests/RoundTrip.csproj` links the production models, icon mapping and plain-text extractor for offline regression checks with the actual Lumina and Newtonsoft.Json dependencies.
 
 ## 4. Design decisions, constraints and known quirks
 

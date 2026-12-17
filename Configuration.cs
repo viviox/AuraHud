@@ -151,6 +151,8 @@ public sealed class SoundConfig
 public sealed class DisplayConfig
 {
     public DisplayMode Mode = DisplayMode.Icon;
+    public IconAspect Aspect = IconAspect.Fit;
+    public bool ShowFlagValue;
 
     // Icon mode
     public float IconSize = 48f;
@@ -225,6 +227,9 @@ public sealed class AuraGroup
 
 public sealed class Aura
 {
+    public IconSource IconSource;
+    public uint ReplacementId;
+    public StatusHover Hover = new();
     public Guid Id = Guid.NewGuid();
     public string Name = "New Aura";
     public bool Enabled = true;
@@ -258,6 +263,8 @@ public sealed class Configuration : IPluginConfiguration
     public bool DefaultEveryCharge;
     public List<Aura> Auras = new();
     public List<AuraGroup> Groups = new();
+    public List<StatusBarConfig> StatusBars = new();
+    [JsonIgnore] public Guid? SelectedBar;
 
     /// <summary>Unlock / test mode. Intentionally not persisted.</summary>
     [JsonIgnore] public bool Unlocked;
@@ -332,6 +339,7 @@ public static class AuraIO
 
     public sealed class Bundle
     {
+        public List<StatusBarConfig> StatusBars = new();
         public List<Aura> Auras = new();
         public List<AuraGroup> Groups = new();
         public Preferences? Settings;
@@ -340,7 +348,7 @@ public static class AuraIO
         {
             // An empty workspace can restore a whole backup. Sharing into an existing
             // layout must not switch the user's language or disable their overlay.
-            if (target.Auras.Count == 0 && target.Groups.Count == 0 && Settings is { } s)
+            if (target.Auras.Count == 0 && target.Groups.Count == 0 && target.StatusBars.Count == 0 && Settings is { } s)
             {
                 target.Enabled = s.Enabled;
                 target.Language = s.Language;
@@ -352,6 +360,7 @@ public static class AuraIO
             }
             target.Groups.AddRange(Groups);
             target.Auras.AddRange(Auras);
+            target.StatusBars.AddRange(StatusBars);
         }
     }
 
@@ -365,6 +374,7 @@ public static class AuraIO
         if (full)
         {
             bundle.Groups.AddRange(cfg.Groups); // includes empty groups in their saved order
+            bundle.StatusBars.AddRange(cfg.StatusBars);
             bundle.Settings = new Preferences
             {
                 Enabled = cfg.Enabled, Language = cfg.Language,
@@ -413,6 +423,14 @@ public static class AuraIO
             if (bundle?.Groups is null || bundle.Auras is null) { error = "Invalid import."; return false; }
 
             var map = new Dictionary<Guid, Guid>();
+            bundle.StatusBars ??= new();
+            foreach (var bar in bundle.StatusBars)
+            {
+                bar.Id = Guid.NewGuid();
+                bar.Hover ??= new();
+                bar.Blacklist ??= new();
+                bar.Whitelist ??= new();
+            }
             foreach (var g in bundle.Groups)
             {
                 var old = g.Id;
@@ -427,6 +445,7 @@ public static class AuraIO
             foreach (var a in bundle.Auras)
             {
                 a.Id = Guid.NewGuid();
+                a.Hover ??= new();
                 a.Trigger ??= new();
                 a.Display ??= new();
                 a.Load ??= new();
@@ -460,5 +479,35 @@ public static class AuraIO
         copy.Id = Guid.NewGuid();
         copy.Position += new Vector2(16, 16);
         return copy;
+    }
+}
+
+/// <summary>Snapshot the exact IDs presented in the confirmation dialog, including overlapping selections.</summary>
+public sealed class RemovalPlan
+{
+    public readonly HashSet<Guid> Groups;
+    public readonly HashSet<Guid> Auras;
+    public readonly HashSet<Guid> OtherMembers;
+    public readonly HashSet<Guid> Bars;
+
+    public RemovalPlan(Configuration cfg, IEnumerable<Guid> auras, IEnumerable<Guid> groups, IEnumerable<Guid> bars)
+    {
+        Groups = groups.Intersect(cfg.Groups.Select(g => g.Id)).ToHashSet();
+        Auras = auras.Intersect(cfg.Auras.Select(a => a.Id)).ToHashSet();
+        Bars = bars.Intersect(cfg.StatusBars.Select(b => b.Id)).ToHashSet();
+        OtherMembers = cfg.Auras.Where(a => a.GroupId is Guid id && Groups.Contains(id) && !Auras.Contains(a.Id))
+            .Select(a => a.Id).ToHashSet();
+    }
+
+    public void Apply(Configuration cfg, bool includeMembers)
+    {
+        cfg.Groups.RemoveAll(g => Groups.Contains(g.Id));
+        cfg.Auras.RemoveAll(a => Auras.Contains(a.Id) || includeMembers && OtherMembers.Contains(a.Id));
+        cfg.StatusBars.RemoveAll(b => Bars.Contains(b.Id));
+        foreach (var a in cfg.Auras)
+            if (a.GroupId is Guid id && Groups.Contains(id)) a.GroupId = null;
+        if (cfg.SelectedAura is Guid aId && !cfg.Auras.Exists(a => a.Id == aId)) cfg.SelectedAura = null;
+        if (cfg.SelectedGroup is Guid gId && Groups.Contains(gId)) cfg.SelectedGroup = null;
+        if (cfg.SelectedBar is Guid bId && Bars.Contains(bId)) cfg.SelectedBar = null;
     }
 }

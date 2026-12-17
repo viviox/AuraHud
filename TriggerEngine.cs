@@ -25,6 +25,8 @@ public sealed class AuraState
     public int MaxCharges;
     public bool StackBadge;       // force the stack badge even for value 1
     public uint IconId;
+    public StatusSample? Status;
+    public bool IsFlag;
     public string? Label;         // overrides timer text (e.g. "17%")
 
     // ---- Edge detection / effect timing. Deliberately NOT cleared by Reset(). ----
@@ -72,7 +74,7 @@ public sealed class AuraState
         Visible = Active = Highlight = Usable = StackBadge = false;
         Remaining = Duration = Progress = 0;
         Stacks = Charges = MaxCharges = 0;
-        IconId = ActionId = 0; Label = null;
+        IconId = ActionId = 0; Label = null; Status = null; IsFlag = false;
         CooldownAlert = false;
     }
 }
@@ -103,7 +105,7 @@ public sealed record GaugeDef(string Key, string JobAbbr, string Members, GaugeK
 /// Evaluates every aura once per framework tick and stores the result as <see cref="AuraState"/>.
 /// Rendering never touches game memory; it only reads these snapshots (decoupled evaluation).
 /// </summary>
-public sealed unsafe class TriggerEngine : IDisposable
+public sealed unsafe partial class TriggerEngine : IDisposable
 {
     // -----------------------------------------------------------------------------------------------
     //  Job gauge registry: every combat job. Keys of the original seven entries are unchanged so saved
@@ -388,6 +390,7 @@ public sealed unsafe class TriggerEngine : IDisposable
 
         if (!unlocked && (player == null || condition[ConditionFlag.BetweenAreas] || condition[ConditionFlag.BetweenAreas51]))
         {
+            ResetBars();
             states.Clear();
             peaks.Clear();
             lastContext = null;
@@ -416,12 +419,14 @@ public sealed unsafe class TriggerEngine : IDisposable
         var context = (player?.EntityId ?? 0u, ctx.JobId, client.TerritoryType, ctx.InDuty, ctx.InPvP, unlocked);
         if (lastContext != context)
         {
+            ResetBars();
             states.Clear();
             peaks.Clear();
             resetUntil = 0f;
             lastContext = context;
         }
 
+        UpdateBars(in ctx, unlocked);
         var now = Now;
         uint firstReset = 0;
         foreach (var a in cfg.Auras)
@@ -433,7 +438,13 @@ public sealed unsafe class TriggerEngine : IDisposable
             var owner = cfg.FindGroup(a.GroupId);
             var group = owner is { ManageMembers: true } ? owner : null;
             var rules = group?.Rules ?? a.Trigger;
-            if (unlocked) { s.Primed = false; FillDummy(a, s, now, group); continue; }
+            if (unlocked)
+            {
+                s.Primed = false;
+                FillDummy(a, s, now, group);
+                s.IconId = data.ResolveIcon(a, s.IconId);
+                continue;
+            }
             if (!a.Enabled || !LoadOk(a.Load, owner, in ctx)) { s.ClearHistory(); continue; }
             if (group != null && rules.ShowWhen == ShowWhen.NearReadyAlert && a.Trigger.Type != TriggerType.ActionCooldown)
             {
@@ -459,6 +470,7 @@ public sealed unsafe class TriggerEngine : IDisposable
                 case TriggerType.JobGauge:       EvalGauge(a, s, in ctx); break;
             }
 
+            s.IconId = data.ResolveIcon(a, s.IconId);
             if (a.Trigger.Type == TriggerType.ActionCooldown && UnexpectedRestore(s, now))
             {
                 s.SuppressUntil = now + 0.8f;
@@ -622,7 +634,9 @@ public sealed unsafe class TriggerEngine : IDisposable
             if (t.ParamFilter >= 0 && st.Param != t.ParamFilter) continue;
 
             s.Active = true;
-            s.Remaining = Math.Max(0f, st.RemainingTime);          // 0 => permanent / no timer
+            var sample = ReadStatus(st, 0);
+            s.Status = sample;
+            s.Remaining = sample.Seconds;
             s.Stacks = st.Param & 0xFF;   // stack count lives in the low byte of Param
             // Remember the largest remaining time seen as the "full" duration for sweeps / bars.
             s.Duration = s.Remaining;
@@ -649,6 +663,7 @@ public sealed unsafe class TriggerEngine : IDisposable
     {
         s.IconId = data.ActionIcon(a.Trigger.IconActionId);
         var def = FindGauge(a.Trigger.GaugeKey);
+        s.IsFlag = def?.Kind == GaugeKind.Flag;
         if (def == null || def.JobId != c.JobId || !TryReadGauge(def, out var v)) return;
 
         s.Progress = def.Max > 0 ? Math.Clamp(v / def.Max, 0f, 1f) : 0f;
@@ -825,6 +840,14 @@ public sealed unsafe class TriggerEngine : IDisposable
             _ => data.ActionIcon(a.Trigger.IconActionId),
         };
         if (a.Trigger.Type is TriggerType.TargetHp) s.Label = $"{s.Progress * 100:0}%";
+        if (a.Trigger.Type == TriggerType.JobGauge && FindGauge(a.Trigger.GaugeKey)?.Kind == GaugeKind.Flag)
+        {
+            s.IsFlag = true;
+            s.Stacks = phase ? 1 : 0;
+            s.Label = s.Stacks.ToString();
+            s.Remaining = 0;
+            s.Progress = s.Stacks;
+        }
         var rules = group?.Rules ?? a.Trigger;
         s.CooldownAlert = a.Trigger.Type == TriggerType.ActionCooldown
             && (rules.EarlyHighlight || rules.ShowWhen == ShowWhen.NearReadyAlert) && phase;

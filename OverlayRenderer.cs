@@ -19,7 +19,7 @@ namespace AuraHud;
 /// Selection is shared with the config window through <see cref="Configuration.SelectedAura"/> / SelectedGroup.
 /// Reads only <see cref="AuraState"/> snapshots, never game memory.
 /// </summary>
-public sealed class OverlayRenderer
+public sealed partial class OverlayRenderer
 {
     private const uint Black = 0xFF000000;
     private const uint White = 0xFFFFFFFF;
@@ -70,7 +70,7 @@ public sealed class OverlayRenderer
 
     public void Draw()
     {
-        if (cfg.Unlocked || !cfg.Enabled) motion.Clear();
+        if (cfg.Unlocked || !cfg.Enabled) { motion.Clear(); hoverTimer.Reset(); }
         if (!cfg.Enabled && !cfg.Unlocked) return;
         using var _ = fonts.Push();                       // CJK-capable font for names / labels
 
@@ -79,7 +79,9 @@ public sealed class OverlayRenderer
         else
         {
             dragMode = DragMode.None;
+            hoverCandidate = null;
             DrawLive(ImGui.GetBackgroundDrawList(), t);
+            ShowDetails(t);
         }
 
         // Persist once the mouse is released (not every frame while dragging).
@@ -163,6 +165,8 @@ public sealed class OverlayRenderer
     private void DrawLive(ImDrawListPtr dl, float t)
     {
         nextMotion.Clear();
+        foreach (var bar in cfg.StatusBars)
+            if (bar.Enabled) DrawStatusBar(dl, bar, t, false);
         // Grouped auras: only active ones are laid out, so gaps close automatically.
         foreach (var g in cfg.Groups)
         {
@@ -210,6 +214,8 @@ public sealed class OverlayRenderer
             for (var pass = 0; pass < 2; pass++)
             {
                 var selectedPass = pass == 0;
+                foreach (var bar in cfg.StatusBars)
+                    if ((cfg.SelectedBar == bar.Id) == selectedPass) InteractStatusBar(bar);
                 foreach (var g in cfg.Groups)
                     if ((cfg.SelectedGroup == g.Id) == selectedPass) InteractGroup(g);
                 foreach (var a in cfg.Auras)
@@ -223,6 +229,8 @@ public sealed class OverlayRenderer
             for (var pass = 0; pass < 2; pass++)
             {
                 var selectedPass = pass == 1;
+                foreach (var bar in cfg.StatusBars)
+                    if ((cfg.SelectedBar == bar.Id) == selectedPass) DrawStatusBar(dl, bar, t, true);
                 foreach (var g in cfg.Groups)
                     if ((cfg.SelectedGroup == g.Id) == selectedPass) DrawEditGroup(dl, g, t);
                 foreach (var a in cfg.Auras)
@@ -246,6 +254,7 @@ public sealed class OverlayRenderer
 
         if (res.Clicked)
         {
+            cfg.SelectedBar = null;
             cfg.SelectedAura = a.Id;
             cfg.SelectedGroup = null;
             cfg.RequestedTab = 0;
@@ -289,6 +298,7 @@ public sealed class OverlayRenderer
 
         if (res.Clicked)
         {
+            cfg.SelectedBar = null;
             cfg.SelectedGroup = g.Id;
             var picked = false;
             if (!res.ResizeBegan)
@@ -522,9 +532,18 @@ public sealed class OverlayRenderer
             min = c - half; max = c + half; size = max - min;
         }
 
-        var dim = !s.CooldownAlert && d.DimWhenInactive && IsInactive(a, s);
-        if (d.Mode == DisplayMode.Icon) DrawIcon(dl, d, s, min, max, size, dim);
+        var dim = s.IsFlag ? s.Stacks == 0 : !s.CooldownAlert && d.DimWhenInactive && IsInactive(a, s);
+        if (d.Mode == DisplayMode.Icon)
+        {
+            var icon = IconArt.Place(data, s.IconId, min, size, d.Aspect, IconArt.Symbol(a));
+            min = icon.Min;
+            max = icon.Max;
+            DrawIcon(dl, d, s, min, max, max - min, dim, icon);
+        }
         else DrawBar(dl, a, d, h, s, min, max, size, hl && h.Tint, dim);
+
+        if (!cfg.Unlocked && s.Status is { } sample)
+            TestHover(a.Id, a.Hover, sample, min, max);
 
         if (hl)
         {
@@ -547,10 +566,10 @@ public sealed class OverlayRenderer
             DrawFlash(dl, h, min, max, age);
     }
 
-    private void DrawIcon(ImDrawListPtr dl, DisplayConfig d, AuraState s, Vector2 min, Vector2 max, Vector2 size, bool dim)
+    private void DrawIcon(ImDrawListPtr dl, DisplayConfig d, AuraState s, Vector2 min, Vector2 max, Vector2 size, bool dim, IconArt icon)
     {
         var b = dim ? Math.Clamp(d.InactiveBrightness, 0f, 1f) : 1f;
-        DrawIconTexture(dl, s.IconId, min, max, ImGui.GetColorU32(new Vector4(b, b, b, 1f)));
+        icon.Draw(dl, !dim, s.IsFlag && dim ? Math.Min(.42f, b) : b);
 
         if (dim && d.InactiveDesaturate > 0f)   // gray veil approximates desaturation (no shader available)
             dl.AddRectFilled(min, max, U32(new Vector4(0.5f, 0.5f, 0.5f, Math.Clamp(d.InactiveDesaturate, 0f, 1f) * 0.6f)));
@@ -565,7 +584,7 @@ public sealed class OverlayRenderer
         if (d.ShowBorder) dl.AddRect(min, max, 0xFF000000, 0f, ImDrawFlags.None, 1.5f);
 
         var baseFs = ImGui.GetFontSize() * d.TextScale * Math.Clamp(size.Y / 40f, 0.7f, 3f);
-        if (d.ShowTimer)
+        if (d.ShowTimer && !s.IsFlag)
         {
             var fs = baseFs * d.TimerTextScale;
             var txt = s.Label ?? (s.Remaining > 0f ? FormatTime(s.Remaining) : null);
@@ -575,7 +594,7 @@ public sealed class OverlayRenderer
                 DrawText(dl, txt, (min + max) * 0.5f - m * 0.5f, fs, White);
             }
         }
-        if (d.ShowStacks && s.Stacks > 0 && (s.Stacks > 1 || s.StackBadge))
+        if (s.IsFlag ? d.ShowFlagValue : d.ShowStacks && s.Stacks > 0 && (s.Stacks > 1 || s.StackBadge) && (!d.ShowTimer || s.Label == null))
         {
             var txt = s.Stacks.ToString();
             var sfs = baseFs * 0.8f * d.StackTextScale;
@@ -610,7 +629,7 @@ public sealed class OverlayRenderer
         var cy = (min.Y + max.Y) * 0.5f;
         var nameRight = max.X - 4f;
         dl.PushClipRect(barMin, max, true);
-        if (d.ShowTimer)
+        if (s.IsFlag ? d.ShowFlagValue : d.ShowTimer)
         {
             var fs = baseFs * d.TimerTextScale;
             var txt = s.Label ?? (s.Remaining > 0f ? FormatTime(s.Remaining) : null);
@@ -633,26 +652,11 @@ public sealed class OverlayRenderer
         // Draw the icon last, outside the bar clip, including while the status is inactive.
         if (!d.ShowIcon) return;
         var iconMin = new Vector2(min.X, cy - side * 0.5f);
-        var iconMax = iconMin + new Vector2(side);
+        var icon = IconArt.Place(data, s.IconId, iconMin, new Vector2(side), d.Aspect, IconArt.Symbol(a));
         var b = dim ? Math.Clamp(d.InactiveBrightness, 0f, 1f) : 1f;
-        DrawIconTexture(dl, s.IconId, iconMin, iconMax, dim ? U32(new Vector4(b, b, b, 1f)) : White);
+        icon.Draw(dl, !dim, s.IsFlag && dim ? Math.Min(.42f, b) : b);
         if (dim && d.InactiveDesaturate > 0f)
-            dl.AddRectFilled(iconMin, iconMax, U32(new Vector4(0.5f, 0.5f, 0.5f, Math.Clamp(d.InactiveDesaturate, 0f, 1f) * 0.6f)));
-    }
-
-    private void DrawIconTexture(ImDrawListPtr dl, uint iconId, Vector2 min, Vector2 max, uint tint)
-    {
-        var tex = data.GetIcon(iconId);
-        if (tex != null)
-        {
-            var inset = new Vector2(0.08f);
-            dl.AddImage(tex.Handle, min, max, inset, Vector2.One - inset, tint);
-        }
-        else
-        {
-            dl.AddRectFilled(min, max, 0xFF303030);
-            dl.AddRect(min, max, 0xFF888888);
-        }
+            dl.AddRectFilled(icon.Min, icon.Max, U32(new Vector4(0.5f, 0.5f, 0.5f, Math.Clamp(d.InactiveDesaturate, 0f, 1f) * 0.6f)));
     }
 
     // =================================================================================
@@ -663,7 +667,7 @@ public sealed class OverlayRenderer
     private static void DrawRadialSweep(ImDrawListPtr dl, Vector2 min, Vector2 max, float fraction, uint col)
     {
         var c = (min + max) * 0.5f;
-        var r = (max.X - min.X) * 0.75f;                        // > half-diagonal; clipped to the icon
+        var r = (max - min).Length() * .51f;                        // > half-diagonal; clipped to the icon
         var segs = Math.Max(2, (int)(48 * fraction));
         var a0 = -MathF.PI / 2f;
         var span = MathF.Tau * Math.Clamp(fraction, 0f, 1f);

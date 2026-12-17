@@ -2,9 +2,9 @@
 
 AuraHud 是面向 FF14 的 Dalamud API 15 覆盖层插件。它用图标、进度条和音效提醒技能冷却、充能、自身状态、目标 DoT、目标血量、读条与职业量谱变化，支持简体中文和英文界面。
 
-## main 分支测试功能
+## 1.0.0.1 更新
 
-以下改动尚未发布到正式库。测试时先备份原配置并禁用正式版，避免加载两个同名插件。已发布的 1.0.0.0 不认识新增字段，切回旧版前请用测试版另存全量备份，以免保存时丢失新字段。
+本版采用「星轨」插件图标。原有布局保持不变，双行监控栏可按需开启。从开发测试版切换到插件库版时，请先全量备份并禁用开发版。若要回退到 1.0.0.0，请先另存备份，旧版保存配置时会丢失新增字段。
 
 - **图标**。在「外观」里选择原图等比居中或强制正方形。接管组决定比例，成员仍可用技能或状态 ID 单独换图。新建开关量谱默认以明暗表示状态，可开启 0/1 角标。旧量谱进度条如果曾关闭「显示图标」，请在外观或所属接管组里开启。详见 [90 项量谱图标对应表](GAUGE_ICONS.md)。
 - **多选管理**。光环和分组可跨页勾选。「全选」只增加当前页的选择，「取消全选」清空两页。删除非空组时，未勾选的成员默认保留为独立光环，已勾选成员仍会删除。单项右键删除也需确认。
@@ -57,14 +57,14 @@ https://raw.githubusercontent.com/viviox/AuraHud/main/pluginmaster.json
 
 ```sh
 git pull --ff-only origin main
-python3 scripts/release.py publish 1.0.0.1
+python3 scripts/release.py publish 1.0.0.2
 ```
 
 脚本同步修改 `AuraHud.csproj` 与 `AuraHud.json`，提交并同时推送分支和标签。Windows 可将 `python3` 换为 `py -3`。手动发布时先提交两个文件中相同的新版本号并推送到 main，再执行以下命令。
 
 ```sh
-git tag v1.0.0.1
-git push origin refs/tags/v1.0.0.1
+git tag v1.0.0.2
+git push origin refs/tags/v1.0.0.2
 ```
 
 也可在 Actions → Release AuraHud → Run workflow 选择 main。重复发布相同标签只适用于源码未改变的情况。普通分支提交不触发发布。

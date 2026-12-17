@@ -24,11 +24,20 @@ public sealed partial class OverlayRenderer
         hoverTimer.Reset();
     }
 
+    private static float TimerFont(float size) => Math.Max(8, size * .36f);
+
+    private static StatusLayout LayoutFor(StatusBarConfig bar, IReadOnlyList<StatusSample> rows)
+    {
+        float fs = TimerFont(new BarGrid(bar).Size);
+        return new(bar, rows, bar.IsSplit() && bar.Timer ? Math.Max(fs, Measure("0:00", fs).Y) : 0);
+    }
+
     private void InteractStatusBar(StatusBarConfig bar)
     {
-        int count = engine.Rows(bar.Id).Count;
-        if (count == 0) return;
-        var (offset, bounds) = new BarGrid(bar).Extent(count);
+        var rows = engine.Rows(bar.Id);
+        if (rows.Count == 0) return;
+        var grid = LayoutFor(bar, rows);
+        var (offset, bounds) = (grid.Origin, grid.Bounds);
         var result = HandleHits("status" + bar.Id, bar.Id, false, bar.Position + offset, bounds, false);
         hot[bar.Id] = (result.BodyHot, false);
         if (result.Clicked)
@@ -47,24 +56,26 @@ public sealed partial class OverlayRenderer
     {
         var rows = engine.Rows(bar.Id);
         if (rows.Count == 0) return;
-        var grid = new BarGrid(bar);
+        var grid = LayoutFor(bar, rows);
         var size = new Vector2(grid.Size);
+        float fs = TimerFont(grid.Size);
         for (int i = 0; i < rows.Count; i++)
         {
             var item = rows[i];
-            var icon = IconArt.Place(data, item.Info.Icon, bar.Position + grid.Offset(i), size, bar.Aspect,
+            var slot = bar.Position + grid.Offset(i);
+            var icon = IconArt.Place(data, item.Info.Icon, slot, size, bar.Aspect,
                 item.Info.Category == 2 ? Badge.Debuff : Badge.Buff);
             bool blink = !item.Permanent && item.Seconds <= bar.BlinkSeconds;
             icon.Draw(dl, true, blink ? .83f + .17f * MathF.Cos(t * 9f) : 1f);
             if (bar.HighlightDispel && item.Info.Dispellable)
                 dl.AddRect(icon.Min, icon.Max, 0xffffe16b, 2f, ImDrawFlags.None, 2);
-            float fs = Math.Max(8, grid.Size * .36f);
             if (bar.Timer && !item.Permanent)
             {
                 var text = FormatTime(item.Seconds);
                 float font = Math.Min(fs, fs * grid.Size / Math.Max(1, Measure(text, fs).X));
                 var m = Measure(text, font);
-                DrawText(dl, text, new Vector2((icon.Min.X + icon.Max.X - m.X) / 2, icon.Max.Y - m.Y),
+                float y = bar.IsSplit() ? slot.Y + grid.Size + 2 : icon.Max.Y - m.Y;
+                DrawText(dl, text, new Vector2((icon.Min.X + icon.Max.X - m.X) / 2, y),
                     font, blink ? 0xff66aaff : White);
             }
             if (bar.Stacks && item.Stacks > 1)
@@ -75,16 +86,29 @@ public sealed partial class OverlayRenderer
             if (!editing) TestHover(bar.Id, bar.Hover, item, icon.Min, icon.Max);
         }
         if (!editing) return;
-        var (offset, bounds) = grid.Extent(rows.Count);
-        DrawChrome(dl, bar.Name, bar.Position + offset, bounds, cfg.SelectedBar == bar.Id,
+        DrawChrome(dl, bar.Name, bar.Position + grid.Origin, grid.Bounds, cfg.SelectedBar == bar.Id,
                    hot.GetValueOrDefault(bar.Id).Body, false, false);
+        if (bar.IsSplit())
+        {
+            DrawRowLabel(dl, bar.Position, grid, grid.BuffY, Loc.T("bar.buffLabel"), 0xffaeef69);
+            DrawRowLabel(dl, bar.Position, grid, grid.DebuffY, Loc.T("bar.debuffLabel"), 0xff846eff);
+        }
+    }
+
+    private static void DrawRowLabel(ImDrawListPtr dl, Vector2 pos, StatusLayout grid, float y, string label, uint color)
+    {
+        float font = Math.Min(grid.Size, ImGui.GetFontSize());
+        var size = Measure(label, font);
+        float x = pos.X - size.X - 6;
+        if (x < 0) x = pos.X + grid.Bounds.X + 6;
+        DrawText(dl, label, new(x, pos.Y + y + (grid.Size - size.Y) / 2), font, color);
     }
 
     private void TestHover(Guid owner, StatusHover options, StatusSample sample, Vector2 min, Vector2 max)
     {
         if (!options.Enabled) return;
         var mouse = ImGui.GetMousePos();
-        if (mouse.X < min.X || mouse.Y < min.Y || mouse.X >= max.X || mouse.Y >= max.Y) return;
+        if (!IconGeometry.Contains(min, max, mouse)) return;
         var io = ImGui.GetIO();
         bool key = options.Modifier switch
         {

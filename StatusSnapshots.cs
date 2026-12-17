@@ -6,6 +6,7 @@ public sealed unsafe partial class TriggerEngine
 {
     private readonly Dictionary<Guid, List<StatusSample>> barRows = new();
     private readonly List<StatusSample> playerStatuses = new();
+    private readonly List<StatusSample> debuffScratch = new();
     private readonly Dictionary<(uint Id, uint Source), int> occurrences = new();
     private Dictionary<(uint Id, uint Source, int Instance), long> seen = new(), nextSeen = new();
     private readonly Dictionary<uint, string> sourceNames = new();
@@ -70,6 +71,12 @@ public sealed unsafe partial class TriggerEngine
             if (editing)
             {
                 // Only for layout. No synthetic status can fire a trigger or sound.
+                if (bar.IsSplit())
+                {
+                    PreviewBlock(rows, [1191, 1209, 84, 1250], bar.BuffLimit, 1);
+                    PreviewBlock(rows, [1881, 1871, 144], bar.DebuffLimit, 2);
+                    continue;
+                }
                 int n = Math.Clamp(bar.Limit, 1, 60);
                 for (int i = 0; i < n; i++)
                 {
@@ -103,10 +110,18 @@ public sealed unsafe partial class TriggerEngine
                 }
                 (seen, nextSeen) = (nextSeen, seen);
             }
-            foreach (var item in playerStatuses)
-                if (bar.Accepts(item, localId)) rows.Add(item);
-            bar.Arrange(rows);
+            bar.Collect(playerStatuses, localId, rows, debuffScratch);
         }
         if (!sampled) seen.Clear();
+    }
+
+    private void PreviewBlock(List<StatusSample> rows, ReadOnlySpan<uint> ids, int limit, byte category)
+    {
+        for (int i = 0; i < Math.Clamp(limit, 1, ids.Length); i++)
+        {
+            var info = data.StatusDetails(ids[i]);
+            if (info.Category != category) info = info with { Category = category };
+            rows.Add(new(info, localId, i == 1 ? 2 : 1, 3 + i * 7, rows.Count));
+        }
     }
 }

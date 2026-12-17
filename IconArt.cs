@@ -28,9 +28,8 @@ internal readonly record struct IconArt(IDalamudTextureWrap? Texture, Vector2 Mi
     {
         var texture = data.GetIcon(icon);
         if (texture is { Width: <= 0 } or { Height: <= 0 }) texture = null;
-        var size = IconGeometry.Fit(slot, texture?.Width ?? 0, texture?.Height ?? 0, aspect);
-        var min = origin + (slot - size) * .5f;
-        return new(texture, min, min + size, mark);
+        var (min, max) = IconGeometry.Rect(origin, slot, texture?.Width ?? 0, texture?.Height ?? 0, aspect);
+        return new(texture, min, max, mark);
     }
 
     public static void Thumbnail(GameData data, uint icon, Vector2 size, IconAspect aspect = IconAspect.Fit,

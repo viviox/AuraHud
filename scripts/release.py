@@ -41,8 +41,9 @@ def metadata():
     version_key(version)
     for key, value in dict(Author="himarabit", Name="AuraHud", InternalName="AuraHud",
                            AssemblyVersion=version, ApplicableVersion="any", DalamudApiLevel=15,
-                           RepoUrl=REPO).items():
+                           RepoUrl=REPO, IconUrl="https://raw.githubusercontent.com/viviox/AuraHud/main/images/icon.png").items():
         require(source.get(key) == value, f"Incorrect manifest field: {key}")
+    require(Path("images/icon.png").is_file(), "Missing repository icon")
     for key in ("Punchline", "Description", "Tags"):
         require(source.get(key), f"Missing {key}")
     return source

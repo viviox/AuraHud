@@ -149,21 +149,21 @@ public sealed partial class ConfigWindow
         Slider(Loc.T("bar.delay") + "##delay", ref hover.Delay, 0, 3, "%.2f s");
     }
 
+    private void AddStatusBar(StatusBarConfig bar)
+    {
+        bar.Name = Loc.TF(bar.IsSplit() ? "bar.dualName" : "bar.name", cfg.StatusBars.Count + 1);
+        bar.Position = ImGui.GetIO().DisplaySize * .35f + new Vector2(0, cfg.StatusBars.Count % 4 * 92);
+        cfg.StatusBars.Add(bar);
+        cfg.SelectedBar = bar.Id;
+        dirty = true;
+    }
+
     private void DrawBarsTab()
     {
         if (ImGui.BeginChild("##statusList", new Vector2(230 * ImGuiHelpers.GlobalScale, 0), true))
         {
-            if (ImGui.Button(Loc.T("bar.new") + "##newBar"))
-            {
-                var b = new StatusBarConfig
-                {
-                    Name = Loc.TF("bar.name", cfg.StatusBars.Count + 1),
-                    Position = ImGui.GetIO().DisplaySize * .35f + new Vector2(0, cfg.StatusBars.Count % 4 * 92),
-                };
-                cfg.StatusBars.Add(b);
-                cfg.SelectedBar = b.Id;
-                dirty = true;
-            }
+            if (ImGui.Button(Loc.T("bar.new") + "##newBar")) AddStatusBar(new());
+            if (ImGui.Button(Loc.T("bar.newDual") + "##newDual")) AddStatusBar(StatusBarConfig.StandardDual());
             ImGui.Separator();
             foreach (var b in cfg.StatusBars)
             {
@@ -199,20 +199,42 @@ public sealed partial class ConfigWindow
         ImGui.TextDisabled(Loc.T("load.den"));
         ImGui.Separator();
         EnumCombo(Loc.T("bar.filter") + "##filter", ref bar.Filter);
+        if (bar.Filter == StatusFilter.All)
+            Check(Loc.T("bar.split") + "##split", ref bar.SplitRows);
         Check(Loc.T("bar.self") + "##self", ref bar.SelfOnly);
-        Check(Loc.T("bar.hide") + "##permanent", ref bar.HidePermanent);
-        Check(Loc.T("bar.food") + "##food", ref bar.HideFoodAndFc);
-        Check(Loc.T("bar.onlyDispel") + "##dispel", ref bar.DispellableOnly);
+        bool split = bar.IsSplit();
+        Check(Loc.T(split ? "bar.buffHide" : "bar.hide") + "##permanent", ref bar.HidePermanent);
+        Check(Loc.T(split ? "bar.buffFood" : "bar.food") + "##food", ref bar.HideFoodAndFc);
+        Check(Loc.T(split ? "bar.debuffOnly" : "bar.onlyDispel") + "##dispel", ref bar.DispellableOnly);
         if (bar.DispellableOnly && bar.Filter == StatusFilter.Buff)
             ImGui.TextWrapped(Loc.T("bar.conflict"));
         ImGui.TextWrapped(Loc.T("bar.listhint"));
         EditStatusIds("bar.allow", bar.Whitelist);
         EditStatusIds("bar.block", bar.Blacklist);
         ImGui.Separator();
-        EnumCombo(Loc.T("bar.growth") + "##growth", ref bar.Growth);
-        EnumCombo(Loc.T("bar.order") + "##order", ref bar.Order);
-        if (ImGui.SliderInt(Loc.T("bar.wrap") + "##wrap", ref bar.PerLine, 1, 60)) dirty = true;
-        if (ImGui.SliderInt(Loc.T("bar.limit") + "##limit", ref bar.Limit, 1, 60)) dirty = true;
+        if (split)
+        {
+            EnumCombo(Loc.T("bar.top") + "##top", ref bar.TopRow);
+            EnumCombo(Loc.T("bar.align") + "##align", ref bar.Alignment);
+            Slider(Loc.T("bar.gap") + "##gap", ref bar.RowGap, 0, 128, "%.0f px");
+            Check(Loc.T("bar.collapse") + "##collapse", ref bar.CollapseEmptyRows);
+            ImGui.TextWrapped(Loc.T("bar.dualHint"));
+            EnumCombo(Loc.T("bar.buffOrder") + "##buffOrder", ref bar.BuffOrder,
+                x => x is not (StatusOrder.Dispellable or StatusOrder.Debuff));
+            if (ImGui.SliderInt(Loc.T("bar.buffWrap") + "##buffWrap", ref bar.BuffPerLine, 1, 60)) dirty = true;
+            if (ImGui.SliderInt(Loc.T("bar.buffLimit") + "##buffLimit", ref bar.BuffLimit, 1, 60)) dirty = true;
+            EnumCombo(Loc.T("bar.debuffOrder") + "##debuffOrder", ref bar.DebuffOrder, x => x != StatusOrder.Debuff);
+            if (ImGui.SliderInt(Loc.T("bar.debuffWrap") + "##debuffWrap", ref bar.DebuffPerLine, 1, 60)) dirty = true;
+            if (ImGui.SliderInt(Loc.T("bar.debuffLimit") + "##debuffLimit", ref bar.DebuffLimit, 1, 60)) dirty = true;
+            ImGui.Separator();
+        }
+        else
+        {
+            EnumCombo(Loc.T("bar.growth") + "##growth", ref bar.Growth);
+            EnumCombo(Loc.T("bar.order") + "##order", ref bar.Order);
+            if (ImGui.SliderInt(Loc.T("bar.wrap") + "##wrap", ref bar.PerLine, 1, 60)) dirty = true;
+            if (ImGui.SliderInt(Loc.T("bar.limit") + "##limit", ref bar.Limit, 1, 60)) dirty = true;
+        }
         Slider(Loc.T("disp.size") + "##size", ref bar.Size, 12, 128, "%.0f");
         Slider(Loc.T("grp.spacing") + "##space", ref bar.Spacing, 0, 64, "%.0f");
         EnumCombo(Loc.T("icon.aspect") + "##aspect", ref bar.Aspect);

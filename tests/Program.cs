@@ -239,6 +239,81 @@ foreach (var order in Enum.GetValues<StatusOrder>())
     };
     Check(rows.Count == 2 && rows[0] == first, "sort then limit " + order);
 }
+var oldBar = Parse(Encode("""{"StatusBars":[{"Growth":3,"PerLine":7,"Limit":18}]}""")).StatusBars.Single();
+Check(!oldBar.IsSplit() && oldBar.Growth == BarGrowth.Up && oldBar.PerLine == 7 && oldBar.Limit == 18,
+    "old single bar keeps its layout");
+var dual = StatusBarConfig.StandardDual();
+Check(dual.IsSplit() && dual.TopRow == RowOrder.BuffsFirst && dual.RowGap == 8 && !dual.CollapseEmptyRows &&
+      dual.Aspect == IconAspect.Fit && dual.HighlightDispel && dual.BlinkSeconds > 0 && dual.Timer &&
+      dual.BuffOrder == StatusOrder.Shortest && dual.DebuffOrder == StatusOrder.Dispellable, "standard dual bar");
+var permanentDebuff = Sample(80, 2, 0, 1);
+Check(dual.Accepts(permanentDebuff, 5) && !dual.Accepts(eternal, 5) &&
+      !dual.Accepts(Sample(48, 1, 1200, 3), 5) && dual.Accepts(Sample(48, 2, 1200, 3), 5) &&
+      !dual.Accepts(Sample(99, 0, 3, 1), 5), "only filter food and permanent buffs, ignore unknown types");
+dual.DispellableOnly = true;
+Check(dual.Accepts(benefit, 5) && dual.Accepts(harmful, 5) && !dual.Accepts(permanentDebuff, 5),
+    "dispel filter is scoped to debuffs");
+dual.DispellableOnly = false;
+dual.Filter = StatusFilter.Debuff;
+Check(!dual.IsSplit() && !dual.Accepts(benefit, 5) && !dual.Accepts(permanentDebuff, 5), "single-type ignores split");
+dual.Filter = StatusFilter.All;
+dual.BuffLimit = dual.DebuffLimit = dual.Limit = 1;
+List<StatusSample> split = [], scratch = [];
+dual.Collect([benefit, permanentDebuff, harmful, shortBuff], 5, split, scratch);
+Check(split.SequenceEqual([shortBuff, harmful]), "sort before independent caps");
+dual.Collect([benefit], 5, split, scratch);
+Check(split.SequenceEqual([benefit]), "no stale debuffs");
+dual.BuffLimit = 7;
+dual.DebuffLimit = 5;
+dual.BuffPerLine = 3;
+dual.DebuffPerLine = 2;
+dual.TopRow = RowOrder.DebuffsFirst;
+dual.Alignment = RowAlignment.Center;
+dual.CollapseEmptyRows = true;
+dual.RowGap = 9;
+dual.BuffOrder = StatusOrder.Longest;
+dual.DebuffOrder = StatusOrder.Shortest;
+dual.Spacing = 4;
+dual.Position = new(417, 81);
+dual.Collect([shortBuff, permanentDebuff, harmful, benefit], 5, split, scratch);
+Check(split.SequenceEqual([benefit, shortBuff, harmful, permanentDebuff]), "custom ordering with infinite duration");
+var dualBackup = new Configuration { StatusBars = [dual, oldBar] };
+var restored = new Configuration();
+Parse(AuraIO.Export(dualBackup)).AppendTo(restored);
+for (int i = 0; i < 2; i++)
+{
+    var id = restored.StatusBars[i].Id;
+    Check(id != Guid.Empty && dualBackup.StatusBars.All(b => b.Id != id), "fresh bar ID");
+    dualBackup.StatusBars[i].Id = id;
+}
+Compare(dualBackup.StatusBars, restored.StatusBars, "mixed bar backup");
+
+// 40px art + 2px inset + ceil(14.4px text) + 1px shadow = 58px. Each block wraps once.
+split = [benefit, benefit, benefit, shortBuff, harmful, harmful, permanentDebuff];
+var layout = new StatusLayout(dual, split, 14.4f);
+Check(layout.Bounds == new Vector2(128, 249) && layout.DebuffY == 0 && layout.BuffY == 129, "wrapped blocks");
+Check(layout.Offset(0) == new Vector2(0, 129) && layout.Offset(3) == new Vector2(44, 191) &&
+      layout.Offset(4) == new Vector2(22, 0) && layout.Offset(6) == new Vector2(44, 62), "center each line");
+var slot = dual.Position + layout.Offset(3);
+var (minHit, maxHit) = IconGeometry.Rect(slot, new(40), 24, 32, dual.Aspect);
+Check(minHit == slot + new Vector2(5, 0) && IconGeometry.Contains(minHit, maxHit, minHit) &&
+      !IconGeometry.Contains(minHit, maxHit, slot) && !IconGeometry.Contains(minHit, maxHit, maxHit) &&
+      !IconGeometry.Contains(minHit, maxHit, slot + new Vector2(20, 43)), "exclude padding and timer from hover");
+Check(new StatusLayout(dual, [benefit], 14.4f).Bounds.Y == 58, "collapse top with no gap");
+Check(new StatusLayout(dual, [harmful], 14.4f).Bounds.Y == 58, "collapse bottom with no gap");
+Check(new StatusLayout(dual, [], 14.4f).Bounds.Y == 0, "both collapsed");
+dual.CollapseEmptyRows = false;
+Check(new StatusLayout(dual, [benefit], 14.4f).Offset(0).Y == 67, "reserve empty debuff row");
+dual.TopRow = RowOrder.BuffsFirst;
+Check(new StatusLayout(dual, [harmful], 14.4f).Offset(0).Y == 67, "reserve empty buff row");
+dual.Alignment = RowAlignment.Right;
+dual.Timer = false;
+dual.RowGap = 0;
+layout = new(dual, split, 14.4f);
+Check(layout.Offset(3) == new Vector2(88, 44) && layout.Offset(4) == new Vector2(44, 84) &&
+      layout.Bounds.Y == 168, "right alignment without timer or extra gap");
+dual.Alignment = RowAlignment.Left;
+Check(new StatusLayout(dual, split, 0).Offset(6) == new Vector2(0, 128), "left alignment");
 foreach (var direction in Enum.GetValues<BarGrowth>())
 {
     var grid = new BarGrid(new() { Growth = direction, PerLine = 3, Size = 40, Spacing = 4 });

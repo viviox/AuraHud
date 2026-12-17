@@ -16,6 +16,7 @@
       "pvp"
     ],
     "RepoUrl": "https://github.com/viviox/AuraHud",
+    "IconUrl": "https://raw.githubusercontent.com/viviox/AuraHud/main/images/icon.png",
     "DownloadLinkInstall": "https://github.com/viviox/AuraHud/releases/latest/download/AuraHud.zip",
     "DownloadLinkUpdate": "https://github.com/viviox/AuraHud/releases/latest/download/AuraHud.zip",
     "IsHide": false,

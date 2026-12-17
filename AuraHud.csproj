@@ -15,5 +15,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
+    <Content Include="images/icon.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

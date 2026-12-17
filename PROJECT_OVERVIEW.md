@@ -204,7 +204,8 @@ The manifest identifies himarabit as the author, links to the [repository](https
 - `StatusText.cs` extracts plain text from Lumina SeStrings, including line breaks. `StatusOverlay.cs` draws live rows on the background list. Only edit mode uses invisible buttons. Hover uses screen coordinates, suppresses while dragging and presents a no-input, non-focusing window. The state resets on hover target changes.
 - `GaugeIcons.cs` and the [mapping table](GAUGE_ICONS.md) cover all 90 metrics. `GameData.ResolveIcon` handles replacements without changing trigger IDs. `IconArt.cs` shares fitted drawing, texture fallback and semantic vector symbols across lists and overlays.
 - `ConfigManagement.cs` shares a confirmation modal across context menus and cross-tab selections. `RemovalPlan` separates explicitly selected auras from remaining group members. Removal also invalidates selection, peak timers, snapshots, hover and interpolation caches.
-- `tests/RoundTrip.csproj` links the production models, icon mapping and plain-text extractor for offline regression checks with the actual Lumina and Newtonsoft.Json dependencies.
+- Two-row mode is opt-in for the All filter. `Collect` sorts and caps positive and negative statuses independently, then stores buffs followed by debuffs. `StatusLayout` maps that snapshot into two blocks with a common frame, per-line wrapping and a measured timer strip. Reversing the visual order leaves the snapshot intact. Empty blocks reserve one line by default. The same layout feeds edit dragging and live rendering. Hover uses the final fitted icon rectangle.
+- `tests/RoundTrip.csproj` links the production models, icon mapping and plain-text extractor for offline regression checks with the actual Lumina and Newtonsoft.Json dependencies. It covers mixed legacy and split bars, sorting, wrapping, alignment, empty rows, timer spacing and hover bounds.
 
 ## 4. Design decisions, constraints and known quirks
 

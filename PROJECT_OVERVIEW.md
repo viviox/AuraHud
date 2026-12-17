@@ -191,7 +191,7 @@ The manifest identifies himarabit as the author, links to the [repository](https
   - The PvE-only checkbox also applies to gauge presets. Rows resolve by ID on the current client. Missing names, missing IDs, PvP actions and placeholder icons are skipped with a warning once per sheet and ID.
   - An incomplete index or missing job set activates the fallback. It retains validated entries and adds up to 20 longer PvE actions (at least 25 s, cooldown group other than 58) with matching self-status names where available.
 - **Localization:** `en-US` / `zh-CN`, Auto uses `IClientState.ClientLanguage` (`ChineseSimplified` → zh-CN, otherwise en-US), manual override in Settings. Plugin UI labels are bilingual; **game data names follow the client's data language** (a global client has no Chinese names). CJK glyphs via `FontManager`.
-- **Import/export:** `"AH1:" + Base64(Deflate(JSON))` of a `Bundle { Auras, Groups }` (groups referenced by exported auras are included). Copy to clipboard / paste from clipboard.
+- **Import/export:** `"AH1:" + Base64(Deflate(JSON))` of a `Bundle { Auras, Groups, Settings }`. Full backup includes empty groups and preferences. A single export carries only its referenced group. Import appends in list order and restores preferences only into an empty layout. The schema stays local. WAV paths are omitted on export. Copy to clipboard / paste from clipboard.
   - Safety: Newtonsoft default `TypeNameHandling.None`; 4 MB decompression cap; all aura/group ids regenerated; group links remapped; **sound file paths cleared** and `File` sources reset on import.
 - **Persistence:** config saved debounced on mouse release (`ConfigWindow`, `OverlayRenderer`) and on dispose.
 

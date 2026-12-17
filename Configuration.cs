@@ -4,6 +4,7 @@ using System.Text;
 using Dalamud.Configuration;
 using Dalamud.Plugin;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 
 namespace AuraHud;
 
@@ -298,21 +299,89 @@ public sealed class Configuration : IPluginConfiguration
 public static class AuraIO
 {
     private const string Prefix = "AH1:";
-    private const int MaxDecompressedBytes = 4 * 1024 * 1024; // guard against zip bombs
+    public const int MaxDecompressedBytes = 4 * 1024 * 1024; // guard against zip bombs
+
+    // Clipboard sharing must not expose local file paths. Normal plugin saves still need them.
+    private sealed class ShareResolver : DefaultContractResolver
+    {
+        protected override JsonProperty CreateProperty(System.Reflection.MemberInfo member, MemberSerialization serialization)
+        {
+            var property = base.CreateProperty(member, serialization);
+            if (member.DeclaringType == typeof(SoundConfig) && member.Name == nameof(SoundConfig.FilePath))
+                property.Ignored = true;
+            return property;
+        }
+    }
+
+    private static readonly JsonSerializerSettings ShareSettings = new()
+    {
+        TypeNameHandling = TypeNameHandling.None,
+        ContractResolver = new ShareResolver(),
+    };
+
+    public sealed class Preferences
+    {
+        public bool Enabled = true;
+        public LanguageSetting Language;
+        public bool SnapToGrid;
+        public float GridSize = 10f;
+        public float DefaultLeadSeconds = 3f;
+        public float DefaultHoldSeconds = 3f;
+        public bool DefaultEveryCharge;
+    }
 
     public sealed class Bundle
     {
         public List<Aura> Auras = new();
         public List<AuraGroup> Groups = new();
+        public Preferences? Settings;
+
+        public void AppendTo(Configuration target)
+        {
+            // An empty workspace can restore a whole backup. Sharing into an existing
+            // layout must not switch the user's language or disable their overlay.
+            if (target.Auras.Count == 0 && target.Groups.Count == 0 && Settings is { } s)
+            {
+                target.Enabled = s.Enabled;
+                target.Language = s.Language;
+                target.SnapToGrid = s.SnapToGrid;
+                target.GridSize = s.GridSize;
+                target.DefaultLeadSeconds = s.DefaultLeadSeconds;
+                target.DefaultHoldSeconds = s.DefaultHoldSeconds;
+                target.DefaultEveryCharge = s.DefaultEveryCharge;
+            }
+            target.Groups.AddRange(Groups);
+            target.Auras.AddRange(Auras);
+        }
     }
 
-    public static string Export(Configuration cfg, IEnumerable<Aura> auras)
-    {
-        var list = auras.ToList();
-        var groupIds = list.Where(a => a.GroupId.HasValue).Select(a => a.GroupId!.Value).ToHashSet();
-        var bundle = new Bundle { Auras = list, Groups = cfg.Groups.Where(g => groupIds.Contains(g.Id)).ToList() };
+    public static string Export(Configuration cfg, IEnumerable<Aura>? auras = null) =>
+        Export(cfg, auras, out _);
 
-        var raw = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(bundle));
+    public static string Export(Configuration cfg, IEnumerable<Aura>? auras, out int bytes)
+    {
+        var full = auras == null || ReferenceEquals(auras, cfg.Auras);
+        var bundle = new Bundle { Auras = (auras ?? cfg.Auras).ToList() };
+        if (full)
+        {
+            bundle.Groups.AddRange(cfg.Groups); // includes empty groups in their saved order
+            bundle.Settings = new Preferences
+            {
+                Enabled = cfg.Enabled, Language = cfg.Language,
+                SnapToGrid = cfg.SnapToGrid, GridSize = cfg.GridSize,
+                DefaultLeadSeconds = cfg.DefaultLeadSeconds, DefaultHoldSeconds = cfg.DefaultHoldSeconds,
+                DefaultEveryCharge = cfg.DefaultEveryCharge,
+            };
+        }
+        else
+        {
+            var groupIds = bundle.Auras.Where(a => a.GroupId.HasValue).Select(a => a.GroupId!.Value).ToHashSet();
+            bundle.Groups.AddRange(cfg.Groups.Where(g => groupIds.Contains(g.Id)));
+        }
+
+        var raw = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(bundle, ShareSettings));
+        bytes = raw.Length;
+        if (bytes > MaxDecompressedBytes) throw new InvalidDataException("Export data too large.");
         using var ms = new MemoryStream();
         using (var ds = new DeflateStream(ms, CompressionLevel.Optimal, leaveOpen: true))
             ds.Write(raw, 0, raw.Length);
@@ -341,12 +410,14 @@ public static class AuraIO
 
             bundle = JsonConvert.DeserializeObject<Bundle>(Encoding.UTF8.GetString(output.ToArray()),
                 new JsonSerializerSettings { TypeNameHandling = TypeNameHandling.None });
-            if (bundle is null) { error = "Empty import."; return false; }
+            if (bundle?.Groups is null || bundle.Auras is null) { error = "Invalid import."; return false; }
 
             var map = new Dictionary<Guid, Guid>();
             foreach (var g in bundle.Groups)
             {
-                var old = g.Id; g.Id = Guid.NewGuid(); map[old] = g.Id;
+                var old = g.Id;
+                g.Id = Guid.NewGuid();
+                if (!map.TryAdd(old, g.Id)) { error = "Duplicate group ID."; return false; }
                 g.Rules ??= new TriggerConfig { ShowWhen = ShowWhen.NearReadyAlert, EarlyHighlight = true };
                 g.Display ??= new DisplayConfig();
                 g.Highlight ??= new HighlightConfig();
@@ -356,7 +427,14 @@ public static class AuraIO
             foreach (var a in bundle.Auras)
             {
                 a.Id = Guid.NewGuid();
+                a.Trigger ??= new();
+                a.Display ??= new();
+                a.Load ??= new();
+                a.Load.ClassJobIds ??= new();
+                a.Highlight ??= new();
+                a.Highlight.Conditions ??= new();
                 a.Sound = ImportedSound(a.Sound);
+                // Layout is the subsequence of Auras sharing GroupId. Never reorder this list.
                 a.GroupId = a.GroupId.HasValue && map.TryGetValue(a.GroupId.Value, out var ng) ? ng : null;
             }
             return true;

@@ -16,6 +16,16 @@ AuraHud 是面向 FF14 的 Dalamud API 15 覆盖层插件。它用图标、进�
 2. 在项目根目录执行 `dotnet build AuraHud.csproj -c Debug`。首次构建需要还原 `Dalamud.NET.Sdk/15.0.0` 和相关 NuGet 包。目标框架为 `net10.0-windows`。
 3. 保持 `bin/Debug/AuraHud.dll` 和生成的 `bin/Debug/AuraHud.json` 在同一目录。在 Dalamud 设置的开发插件位置中添加该 DLL，随后在插件安装器的开发插件列表中启用 AuraHud。
 
-游戏数据名称和图标取自本机客户端。自定义 WAV 使用 Windows WinMM 单通道播放。分享配置前请检查本地音效路径，导入时会清除路径并重新生成光环和群组 ID。
+游戏数据名称和图标取自本机客户端。自定义 WAV 使用 Windows WinMM 单通道播放。
+
+## 备份和迁移
+
+在设置页点击「全量导出到剪贴板」并保存导出串。备份包含全部光环、空组、成员顺序、布局和全局设置。单个光环的右键导出只包含该光环及其所属群组的配置。
+
+导入会追加副本并重建 ID。仅当现有光环和群组都为空时，才会从全量备份恢复全局设置。原生 SE 编号保留，自定义 WAV 路径不会导出，导入后需重新选择文件。解压上限为 4 MiB。
+
+同一套 Dalamud 配置目录下，开发版与插件库版使用相同的 `AuraHud.json` 插件配置。切换前先备份，禁用开发版并保留配置，然后启用插件库版。已有布局正常出现时无需导入，重复导入会产生副本。
+
+设置 `DALAMUD_HOME` 后，可运行 `dotnet run --project tests/RoundTrip.csproj` 进行离线配置往返测试。
 
 有关数据来源、量谱兼容性及测试范围，请参阅 [项目概览](PROJECT_OVERVIEW.md)。

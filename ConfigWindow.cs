@@ -777,28 +777,35 @@ public sealed class ConfigWindow : Window, IDisposable
         ImGui.TextWrapped(Loc.T("alert.applyhint"));
 
         ImGui.Spacing(); ImGui.Separator(); ImGui.Spacing();
-        if (ImGui.Button(Loc.T("set.exportall") + "##set.exportall")) ExportToClipboard(cfg.Auras);
+        if (ImGui.Button(Loc.T("set.exportall") + "##set.exportall")) ExportToClipboard();
         ImGui.SameLine();
         if (ImGui.Button(Loc.T("set.importclip") + "##set.importclip")) ImportFromClipboard();
+        ImGui.TextWrapped(Loc.T("set.importhint"));
         if (status.Length > 0) ImGui.TextWrapped(status);
 
         ImGui.Spacing();
         ImGui.TextDisabled(Loc.T("set.cmdhint"));
     }
 
-    private void ExportToClipboard(IEnumerable<Aura> auras)
+    private void ExportToClipboard(IEnumerable<Aura>? auras = null)
     {
-        ImGui.SetClipboardText(AuraIO.Export(cfg, auras));
-        status = Loc.T("status.copied");
+        try
+        {
+            var text = AuraIO.Export(cfg, auras, out var bytes);
+            ImGui.SetClipboardText(text);
+            status = Loc.TF("status.copied", bytes, AuraIO.MaxDecompressedBytes);
+        }
+        catch (System.IO.InvalidDataException) { status = Loc.T("status.exportlarge"); }
     }
 
     private void ImportFromClipboard()
     {
         if (AuraIO.TryImport(ImGui.GetClipboardText() ?? "", out var bundle, out var err) && bundle != null)
         {
-            cfg.Groups.AddRange(bundle.Groups);
-            cfg.Auras.AddRange(bundle.Auras);
-            status = Loc.TF("status.imported", bundle.Auras.Count);
+            var previousLanguage = cfg.Language;
+            bundle.AppendTo(cfg);
+            if (previousLanguage != cfg.Language) Loc.Apply(cfg.Language, clientLanguage());
+            status = Loc.TF("status.imported", bundle.Auras.Count, bundle.Groups.Count);
             dirty = true;
         }
         else status = Loc.TF("status.importfail", err);

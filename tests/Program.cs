@@ -341,6 +341,7 @@ AuraIO.Export(large, null, out var largeBytes);
 large.Auras[0].Name = new string('x', AuraIO.MaxDecompressedBytes);
 try { AuraIO.Export(large); throw new Exception("missing export cap"); }
 catch (InvalidDataException) { checks++; }
+PartyTests.Run(Check, Compare, Parse, Encode);
 Console.WriteLine($"PASS {checks} checks. Fixture {bytes} bytes. 1000 default auras {largeBytes} bytes.");
 
 namespace Dalamud.Configuration { public interface IPluginConfiguration { int Version { get; set; } } }

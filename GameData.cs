@@ -342,6 +342,19 @@ public sealed class GameData
     }
     public uint StatusIcon(uint id) => id == 0 ? 0 : StatusDetails(id).Icon;
 
+    private readonly Dictionary<uint, string> territoryNames = new();
+    internal string TerritoryName(uint id)
+    {
+        if (territoryNames.TryGetValue(id, out var name)) return name;
+        try
+        {
+            if (dataManager.GetExcelSheet<Lumina.Excel.Sheets.TerritoryType>().TryGetRow(id, out var row))
+                return territoryNames[id] = row.PlaceName.Value.Name.ExtractText();
+        }
+        catch (Exception ex) { log.Warning(ex, "Could not read TerritoryType {0}", id); }
+        return territoryNames[id] = "";
+    }
+
     private readonly Dictionary<uint, StatusInfo> details = new();
 
     public StatusInfo StatusDetails(uint id)

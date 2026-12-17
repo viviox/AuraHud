@@ -342,14 +342,26 @@ public sealed unsafe partial class TriggerEngine : IDisposable
     private bool loggedError;
 
     public TriggerEngine(Configuration cfg, GameData data, SoundService sound, IFramework framework, IObjectTable objects,
-                         ITargetManager targets, ICondition condition, IJobGauges gauges, IClientState client, IPluginLog log)
+                         ITargetManager targets, ICondition condition, IJobGauges gauges, IClientState client, IPluginLog log,
+                         IPartyList party, IDutyState duty)
     {
         this.cfg = cfg; this.data = data; this.sound = sound; this.framework = framework; this.objects = objects;
         this.targets = targets; this.condition = condition; this.gauges = gauges; this.client = client; this.log = log;
+        this.party = party;
+        this.duty = duty;
+        duty.DutyWiped += OnPartyReset;
+        duty.DutyRecommenced += OnPartyReset;
+        duty.DutyStarted += OnPartyReset;
         framework.Update += OnUpdate;
     }
 
-    public void Dispose() => framework.Update -= OnUpdate;
+    public void Dispose()
+    {
+        framework.Update -= OnUpdate;
+        duty.DutyWiped -= OnPartyReset;
+        duty.DutyRecommenced -= OnPartyReset;
+        duty.DutyStarted -= OnPartyReset;
+    }
 
     /// <summary>Engine clock in seconds. Shared with the renderer so effect animations use the same timeline.</summary>
     public float Now => (float)clock.Elapsed.TotalSeconds;
@@ -391,6 +403,7 @@ public sealed unsafe partial class TriggerEngine : IDisposable
         if (!unlocked && (player == null || condition[ConditionFlag.BetweenAreas] || condition[ConditionFlag.BetweenAreas51]))
         {
             ResetBars();
+            ResetParty();
             states.Clear();
             peaks.Clear();
             lastContext = null;
@@ -420,6 +433,7 @@ public sealed unsafe partial class TriggerEngine : IDisposable
         if (lastContext != context)
         {
             ResetBars();
+            ResetParty();
             states.Clear();
             peaks.Clear();
             resetUntil = 0f;
@@ -428,6 +442,7 @@ public sealed unsafe partial class TriggerEngine : IDisposable
 
         UpdateBars(in ctx, unlocked);
         var now = Now;
+        UpdateParty(in ctx, unlocked, now);
         uint firstReset = 0;
         foreach (var a in cfg.Auras)
         {

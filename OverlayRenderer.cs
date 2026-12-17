@@ -70,7 +70,7 @@ public sealed partial class OverlayRenderer
 
     public void Draw()
     {
-        if (cfg.Unlocked || !cfg.Enabled) { motion.Clear(); hoverTimer.Reset(); }
+        if (cfg.Unlocked || !cfg.Enabled) { motion.Clear(); partyMotion.Clear(); hoverTimer.Reset(); }
         if (!cfg.Enabled && !cfg.Unlocked) return;
         using var _ = fonts.Push();                       // CJK-capable font for names / labels
 
@@ -181,6 +181,7 @@ public sealed partial class OverlayRenderer
             if (!engine.TryGetState(a.Id, out var s) || !s.Visible) continue;
             DrawAura(dl, a, s, a.Position, SizeOf(a), t);
         }
+        DrawPartyLive(dl, t);
     }
 
     // =================================================================================
@@ -214,6 +215,8 @@ public sealed partial class OverlayRenderer
             for (var pass = 0; pass < 2; pass++)
             {
                 var selectedPass = pass == 0;
+                foreach (var panel in cfg.PartyAlerts)
+                    if ((cfg.SelectedParty == panel.Id) == selectedPass) InteractParty(panel);
                 foreach (var bar in cfg.StatusBars)
                     if ((cfg.SelectedBar == bar.Id) == selectedPass) InteractStatusBar(bar);
                 foreach (var g in cfg.Groups)
@@ -229,6 +232,8 @@ public sealed partial class OverlayRenderer
             for (var pass = 0; pass < 2; pass++)
             {
                 var selectedPass = pass == 1;
+                foreach (var panel in cfg.PartyAlerts)
+                    if ((cfg.SelectedParty == panel.Id) == selectedPass) DrawPartyPreview(dl, panel, t);
                 foreach (var bar in cfg.StatusBars)
                     if ((cfg.SelectedBar == bar.Id) == selectedPass) DrawStatusBar(dl, bar, t, true);
                 foreach (var g in cfg.Groups)
@@ -254,7 +259,7 @@ public sealed partial class OverlayRenderer
 
         if (res.Clicked)
         {
-            cfg.SelectedBar = null;
+            cfg.SelectedBar = cfg.SelectedParty = null;
             cfg.SelectedAura = a.Id;
             cfg.SelectedGroup = null;
             cfg.RequestedTab = 0;
@@ -298,7 +303,7 @@ public sealed partial class OverlayRenderer
 
         if (res.Clicked)
         {
-            cfg.SelectedBar = null;
+            cfg.SelectedBar = cfg.SelectedParty = null;
             cfg.SelectedGroup = g.Id;
             var picked = false;
             if (!res.ResizeBegan)

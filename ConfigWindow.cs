@@ -94,6 +94,7 @@ public sealed partial class ConfigWindow : Window, IDisposable
             case 0: DrawAurasTab(); break;
             case 1: DrawGroupsTab(); break;
             case 3: DrawBarsTab(); break;
+            case 4: DrawPartyTab(); break;
             default: DrawSettingsTab(); break;
         }
 
@@ -204,7 +205,7 @@ public sealed partial class ConfigWindow : Window, IDisposable
         // A click on an element on screen requests the matching tab.
         if (cfg.RequestedTab >= 0) { activeTab = cfg.RequestedTab; cfg.RequestedTab = -1; }
 
-        string[] names = { Loc.T("tab.auras"), Loc.T("tab.groups"), Loc.T("tab.settings"), Loc.T("tab.bars") };
+        string[] names = { Loc.T("tab.auras"), Loc.T("tab.groups"), Loc.T("tab.settings"), Loc.T("tab.bars"), Loc.T("tab.party") };
         for (var i = 0; i < names.Length; i++)
         {
             var active = activeTab == i;
@@ -568,13 +569,13 @@ public sealed partial class ConfigWindow : Window, IDisposable
     }
 
     // ---- Sound --------------------------------------------------------------------
-    private void DrawSoundTab(SoundConfig snd)
+    private void DrawSoundTab(SoundConfig snd, bool party = false)
     {
-        ImGui.TextWrapped(Loc.T("snd.hint"));
+        ImGui.TextWrapped(Loc.T(party ? "party.soundHint" : "snd.hint"));
         ImGui.Spacing();
 
         EnumCombo(Loc.T("snd.source") + "##ssrc", ref snd.Source);
-        Check(Loc.T("snd.visible") + "##sndVisible", ref snd.VisibleOnly);
+        if (!party) Check(Loc.T("snd.visible") + "##sndVisible", ref snd.VisibleOnly);
 
         switch (snd.Source)
         {
@@ -827,7 +828,7 @@ public sealed partial class ConfigWindow : Window, IDisposable
             var previousLanguage = cfg.Language;
             bundle.AppendTo(cfg);
             if (previousLanguage != cfg.Language) Loc.Apply(cfg.Language, clientLanguage());
-            status = Loc.TF("status.imported", bundle.Auras.Count, bundle.Groups.Count, bundle.StatusBars.Count);
+            status = Loc.TF("status.imported", bundle.Auras.Count, bundle.Groups.Count, bundle.StatusBars.Count, bundle.PartyAlerts.Count);
             dirty = true;
         }
         else status = Loc.TF("status.importfail", err);

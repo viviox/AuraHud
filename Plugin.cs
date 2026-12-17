@@ -20,6 +20,8 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] private static IDataManager DataManager { get; set; } = null!;
     [PluginService] private static ITextureProvider TextureProvider { get; set; } = null!;
     [PluginService] private static ICondition Condition { get; set; } = null!;
+    [PluginService] private static IPartyList PartyList { get; set; } = null!;
+    [PluginService] private static IDutyState DutyState { get; set; } = null!;
     [PluginService] private static IFramework Framework { get; set; } = null!;
     [PluginService] private static IJobGauges JobGauges { get; set; } = null!;
     [PluginService] private static ICommandManager CommandManager { get; set; } = null!;
@@ -46,7 +48,7 @@ public sealed class Plugin : IDalamudPlugin
         fonts = new FontManager(PluginInterface, Log);
         gameData = new GameData(DataManager, TextureProvider, Log);
         sound = new SoundService(Log);
-        engine = new TriggerEngine(config, gameData, sound, Framework, ObjectTable, TargetManager, Condition, JobGauges, ClientState, Log);
+        engine = new TriggerEngine(config, gameData, sound, Framework, ObjectTable, TargetManager, Condition, JobGauges, ClientState, Log, PartyList, DutyState);
         overlay = new OverlayRenderer(config, engine, gameData, fonts);
 
         configWindow = new ConfigWindow(config, gameData, fonts, engine, sound, overlay,

@@ -264,6 +264,8 @@ public sealed class Configuration : IPluginConfiguration
     public List<Aura> Auras = new();
     public List<AuraGroup> Groups = new();
     public List<StatusBarConfig> StatusBars = new();
+    public List<PartyAlertConfig> PartyAlerts = new();
+    [JsonIgnore] public Guid? SelectedParty;
     [JsonIgnore] public Guid? SelectedBar;
 
     /// <summary>Unlock / test mode. Intentionally not persisted.</summary>
@@ -340,6 +342,7 @@ public static class AuraIO
     public sealed class Bundle
     {
         public List<StatusBarConfig> StatusBars = new();
+        public List<PartyAlertConfig> PartyAlerts = new();
         public List<Aura> Auras = new();
         public List<AuraGroup> Groups = new();
         public Preferences? Settings;
@@ -348,7 +351,8 @@ public static class AuraIO
         {
             // An empty workspace can restore a whole backup. Sharing into an existing
             // layout must not switch the user's language or disable their overlay.
-            if (target.Auras.Count == 0 && target.Groups.Count == 0 && target.StatusBars.Count == 0 && Settings is { } s)
+            if (target.Auras.Count == 0 && target.Groups.Count == 0 && target.StatusBars.Count == 0 &&
+                target.PartyAlerts.Count == 0 && Settings is { } s)
             {
                 target.Enabled = s.Enabled;
                 target.Language = s.Language;
@@ -361,6 +365,7 @@ public static class AuraIO
             target.Groups.AddRange(Groups);
             target.Auras.AddRange(Auras);
             target.StatusBars.AddRange(StatusBars);
+            target.PartyAlerts.AddRange(PartyAlerts);
         }
     }
 
@@ -375,6 +380,7 @@ public static class AuraIO
         {
             bundle.Groups.AddRange(cfg.Groups); // includes empty groups in their saved order
             bundle.StatusBars.AddRange(cfg.StatusBars);
+            bundle.PartyAlerts.AddRange(cfg.PartyAlerts);
             bundle.Settings = new Preferences
             {
                 Enabled = cfg.Enabled, Language = cfg.Language,
@@ -423,6 +429,20 @@ public static class AuraIO
             if (bundle?.Groups is null || bundle.Auras is null) { error = "Invalid import."; return false; }
 
             var map = new Dictionary<Guid, Guid>();
+            bundle.PartyAlerts ??= new();
+            foreach (var panel in bundle.PartyAlerts)
+            {
+                panel.Id = Guid.NewGuid();
+                panel.Hover ??= new();
+                panel.Sound = ImportedSound(panel.Sound);
+                panel.Sound.VisibleOnly = true;
+                panel.Rules ??= new();
+                panel.Rules.RemoveAll(r => r == null || r.StatusId == 0 || !Enum.IsDefined(r.Tier) || !Enum.IsDefined(r.Role));
+                panel.VulnerabilityWords ??= "";
+                panel.VulnerabilityExclude ??= "";
+                panel.DamageWords ??= "";
+                panel.DamageExclude ??= "";
+            }
             bundle.StatusBars ??= new();
             foreach (var bar in bundle.StatusBars)
             {

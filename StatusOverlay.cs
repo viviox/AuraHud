@@ -6,7 +6,7 @@ namespace AuraHud;
 
 public sealed partial class OverlayRenderer
 {
-    private (Guid Owner, StatusSample Sample, float Delay)? hoverCandidate;
+    private (Guid Owner, StatusSample Sample, float Delay, PartyRow? Party)? hoverCandidate;
     private readonly HoverTimer hoverTimer = new();
 
     internal void Forget(RemovalPlan plan)
@@ -43,6 +43,7 @@ public sealed partial class OverlayRenderer
         if (result.Clicked)
         {
             cfg.SelectedBar = bar.Id;
+            cfg.SelectedParty = null;
             cfg.SelectedAura = cfg.SelectedGroup = null;
             cfg.RequestedTab = 3;
         }
@@ -104,7 +105,7 @@ public sealed partial class OverlayRenderer
         DrawText(dl, label, new(x, pos.Y + y + (grid.Size - size.Y) / 2), font, color);
     }
 
-    private void TestHover(Guid owner, StatusHover options, StatusSample sample, Vector2 min, Vector2 max)
+    private void TestHover(Guid owner, StatusHover options, StatusSample sample, Vector2 min, Vector2 max, PartyRow? party = null)
     {
         if (!options.Enabled) return;
         var mouse = ImGui.GetMousePos();
@@ -115,7 +116,7 @@ public sealed partial class OverlayRenderer
             HoverKey.Ctrl => io.KeyCtrl, HoverKey.Shift => io.KeyShift, HoverKey.Alt => io.KeyAlt,
             _ => true,
         };
-        if (key) hoverCandidate = (owner, sample, Math.Clamp(options.Delay, 0, 5));
+        if (key) hoverCandidate = (owner, sample, Math.Clamp(options.Delay, 0, 5), party);
     }
 
     private void ShowDetails(float t)
@@ -145,6 +146,11 @@ public sealed partial class OverlayRenderer
         if (ImGui.Begin("##AuraHudStatusDetails", flags))
         {
             ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + width);
+            if (hit.Party is { } party)
+            {
+                var m = party.Hit.Member;
+                ImGui.TextUnformatted($"{m.Label} · {m.Job} {m.Nick} · {Loc.Enum(party.Tier)}");
+            }
             ImGui.TextUnformatted(info.Name);
             var type = Loc.T(info.Category switch { 1 => "StatusFilter.Buff", 2 => "StatusFilter.Debuff", _ => "trig.status" });
             ImGui.TextUnformatted(info.Dispellable ? type + " · " + Loc.T("bar.dispel") : type);
@@ -153,7 +159,9 @@ public sealed partial class OverlayRenderer
             ImGui.Separator();
             ImGui.TextUnformatted(info.Description.Length > 0 ? info.Description : Loc.T("bar.nodesc"));
             ImGui.Separator();
-            if (item.SourceId is not (0 or 0xE0000000))
+            if (hit.Party is { } detail)
+                ImGui.TextUnformatted(Loc.TF("party.territory", detail.Hit.Territory));
+            else if (item.SourceId is not (0 or 0xE0000000))
                 ImGui.TextUnformatted(Loc.TF("bar.source", engine.SourceName(item.SourceId), item.SourceId));
             ImGui.TextUnformatted($"Status ID  {info.Id}");
             ImGui.PopTextWrapPos();

@@ -1,0 +1,25 @@
+[
+  {
+    "Author": "himarabit",
+    "Name": "AuraHud",
+    "InternalName": "AuraHud",
+    "AssemblyVersion": "1.0.0.0",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "Punchline": "Custom cooldown, status and job gauge alerts for PvE and PvP.",
+    "Description": "Build icon and bar alerts for cooldowns, charges, status effects, job gauges and target casts or HP. Organize reminders into dynamic groups with separate PvE and PvP filters. Includes PvE job presets and English and Simplified Chinese interfaces.",
+    "Tags": [
+      "hud",
+      "cooldown",
+      "buffs",
+      "job gauge",
+      "pvp"
+    ],
+    "RepoUrl": "https://github.com/viviox/AuraHud",
+    "DownloadLinkInstall": "https://github.com/viviox/AuraHud/releases/latest/download/AuraHud.zip",
+    "DownloadLinkUpdate": "https://github.com/viviox/AuraHud/releases/latest/download/AuraHud.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LastUpdate": 1797524128
+  }
+]

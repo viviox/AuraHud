@@ -1,0 +1,118 @@
+name: Release AuraHud
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aurahud-production
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Check release source and version
+        run: |
+          $version = (Get-Content AuraHud.json -Raw | ConvertFrom-Json).AssemblyVersion
+          if ($version -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Invalid four-part version' }
+          $tag = "v$version"
+          if ($env:GITHUB_REF -notin @('refs/heads/main', "refs/tags/$tag")) { throw 'Select main or the matching version tag' }
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE) { throw 'Release commit must be on main' }
+          $current = git show origin/main:AuraHud.json | Out-String | ConvertFrom-Json
+          if ($current.AssemblyVersion -ne $version) { throw 'Refusing to publish a stale version' }
+          if (git tag --list $tag) {
+            git diff --quiet "refs/tags/$tag" HEAD -- . ':!pluginmaster.json'
+            if ($LASTEXITCODE) { throw 'The existing tag has different source. Bump the version.' }
+          }
+          "RELEASE_TAG=$tag" >> $env:GITHUB_ENV
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Select .NET 10 and fetch verified Dalamud API 15.0.4.3
+        run: |
+          '{"sdk":{"version":"10.0.100","rollForward":"latestFeature"}}' | Set-Content global.json -Encoding utf8NoBOM
+          dotnet --version
+          $zip = Join-Path $env:RUNNER_TEMP 'dalamud.zip'
+          $dir = Join-Path $env:RUNNER_TEMP 'dalamud'
+          Invoke-WebRequest 'https://raw.githubusercontent.com/goatcorp/dalamud-distrib/def51a4c46309bc091803ca4b83df5154387699c/latest.zip' -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne 'e91ca4fc52599221dd754f54c9c965b17ca8329479047b7da75f44082cdcea96') {
+            throw 'Unexpected Dalamud archive digest'
+          }
+          Expand-Archive $zip -DestinationPath $dir
+          "DALAMUD_HOME=$dir" >> $env:GITHUB_ENV
+
+      - name: Restore locked dependencies and test configuration
+        run: |
+          dotnet restore AuraHud.csproj --locked-mode 2>&1 | Tee-Object -FilePath restore.log
+          if ($LASTEXITCODE -ne 0) {
+            if (!(Select-String -Quiet -Path restore.log -Pattern 'NU1004')) { throw 'Restore failed' }
+            Write-Warning 'NU1004. Re-evaluating the lock file in the runner only.'
+            dotnet restore AuraHud.csproj --force-evaluate -p:RestoreLockedMode=false
+            if ($LASTEXITCODE) { throw 'Lock file refresh failed' }
+          }
+          dotnet run --project tests/RoundTrip.csproj -c Release
+
+      - name: Build and verify DLL, manifest and archive
+        run: |
+          dotnet build AuraHud.csproj -c Release --no-restore
+          if ($LASTEXITCODE) { throw 'Build failed' }
+          $dll = (Resolve-Path 'bin/Release/AuraHud.dll').Path
+          $version = [System.Reflection.AssemblyName]::GetAssemblyName($dll).Version.ToString()
+          if ("v$version" -ne $env:RELEASE_TAG) { throw 'DLL version differs from tag' }
+          python scripts/release.py pack AuraHud.zip
+
+      - name: Publish release with root-level AuraHud.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          gh release view $tag --json tagName
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag AuraHud.zip --clobber
+            if ($LASTEXITCODE) { throw 'Asset upload failed' }
+            gh release edit $tag --draft=false --prerelease=false --latest
+          } else {
+            gh release create $tag AuraHud.zip --target $env:GITHUB_SHA --title "AuraHud $tag" --generate-notes --latest
+          }
+          if ($LASTEXITCODE) { throw 'Release failed' }
+          $check = Join-Path $env:RUNNER_TEMP 'download'
+          gh release download $tag -p AuraHud.zip -D $check
+          if ($LASTEXITCODE) { throw 'Asset download failed' }
+          if ((Get-FileHash AuraHud.zip).Hash -ne (Get-FileHash "$check/AuraHud.zip").Hash) { throw 'Published asset mismatch' }
+
+      - name: Update the custom repository on main
+        run: |
+          $index = Join-Path $env:RUNNER_TEMP 'pluginmaster.json'
+          python scripts/release.py index $index
+          if ($LASTEXITCODE) { throw 'Index generation failed' }
+          git fetch origin main
+          if ($LASTEXITCODE) { throw 'Could not fetch main' }
+          git switch --detach FETCH_HEAD
+          if ($LASTEXITCODE) { throw 'Could not check out main' }
+          $current = (Get-Content AuraHud.json -Raw | ConvertFrom-Json).AssemblyVersion
+          if ("v$current" -ne $env:RELEASE_TAG) { throw 'main advanced to a different release' }
+          Copy-Item $index pluginmaster.json -Force
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- pluginmaster.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          git commit -m "Update AuraHud repository for $env:RELEASE_TAG [skip ci]"
+          if ($LASTEXITCODE) { throw 'Index commit failed' }
+          git push origin HEAD:main

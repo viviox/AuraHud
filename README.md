@@ -2,6 +2,16 @@
 
 AuraHud 是面向 FF14 的 Dalamud API 15 覆盖层插件。它用图标、进度条和音效提醒技能冷却、充能、自身状态、目标 DoT、目标血量、读条与职业量谱变化，支持简体中文和英文界面。
 
+## 从卫月自定义插件库安装
+
+在卫月设置的「实验性功能」中添加并启用以下自定义插件库，保存后在插件安装器中搜索 `AuraHud`。
+
+```text
+https://raw.githubusercontent.com/viviox/AuraHud/main/pluginmaster.json
+```
+
+也可以查看 [发行记录](https://github.com/viviox/AuraHud/releases) 或下载 [最新版 AuraHud.zip](https://github.com/viviox/AuraHud/releases/latest/download/AuraHud.zip)。从开发版切换时请先阅读下面的备份说明。
+
 ## 快速使用
 
 - 输入 `/aurahud` 打开配置，`/aurahud unlock` 预览和调整布局，`/aurahud lock` 恢复实时显示，`/aurahud toggle` 切换覆盖层。
@@ -27,5 +37,25 @@ AuraHud 是面向 FF14 的 Dalamud API 15 覆盖层插件。它用图标、进�
 同一套 Dalamud 配置目录下，开发版与插件库版使用相同的 `AuraHud.json` 插件配置。切换前先备份，禁用开发版并保留配置，然后启用插件库版。已有布局正常出现时无需导入，重复导入会产生副本。
 
 设置 `DALAMUD_HOME` 后，可运行 `dotnet run --project tests/RoundTrip.csproj` 进行离线配置往返测试。
+
+## 发布新版
+
+需要仓库写权限、已配置提交身份的 Git 和 Python 3.10 以上版本。从干净的 `main` 分支运行以下命令，将示例版本换成更高的四段数字。
+
+```sh
+git pull --ff-only origin main
+python3 scripts/release.py publish 1.0.0.1
+```
+
+脚本同步修改 `AuraHud.csproj` 与 `AuraHud.json`，提交并同时推送分支和标签。Windows 可将 `python3` 换为 `py -3`。手动发布时先提交两个文件中相同的新版本号并推送到 main，再执行以下命令。
+
+```sh
+git tag v1.0.0.1
+git push origin refs/tags/v1.0.0.1
+```
+
+也可在 Actions → Release AuraHud → Run workflow 选择 main。重复发布相同标签只适用于源码未改变的情况。普通分支提交不触发发布。
+
+工作流使用 Windows、.NET 10 与校验过的 Dalamud 15.0.4.3 引用。它优先按锁文件还原，仅在 NU1004 时在运行器内重新计算依赖。往返测试、版本及 ZIP 校验通过后，工作流上传并回读发行附件，再将 `pluginmaster.json` 的版本和 Unix 时间戳提交至 main。仓库须允许 Actions 写入内容和推送索引更新。发布成功后执行 `git pull --ff-only` 同步索引提交。
 
 有关数据来源、量谱兼容性及测试范围，请参阅 [项目概览](PROJECT_OVERVIEW.md)。

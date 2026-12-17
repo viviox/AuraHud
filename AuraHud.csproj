@@ -1,7 +1,7 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <!-- API 15 selects net10.0-windows and supplies the game references and packager. -->
   <PropertyGroup>
-    <Version>1.0.0.0</Version>
+    <Version>1.0.0.1</Version>
     <Authors>himarabit</Authors>
     <Description>Custom cooldown, status and job gauge alerts for PvE and PvP.</Description>
     <PackageProjectUrl>https://github.com/viviox/AuraHud</PackageProjectUrl>

@@ -3,7 +3,7 @@
     "Author": "himarabit",
     "Name": "AuraHud",
     "InternalName": "AuraHud",
-    "AssemblyVersion": "1.0.0.1",
+    "AssemblyVersion": "1.0.1.0",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
     "Punchline": "Custom cooldown, status and job gauge alerts for PvE and PvP.",
@@ -21,6 +21,6 @@
     "DownloadLinkUpdate": "https://github.com/viviox/AuraHud/releases/latest/download/AuraHud.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "LastUpdate": 1797529661
+    "LastUpdate": 1797594196
   }
 ]

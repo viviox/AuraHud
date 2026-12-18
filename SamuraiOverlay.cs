@@ -8,6 +8,7 @@ public sealed partial class OverlayRenderer
     private readonly Guid samWarningId = Guid.NewGuid(), samTagId = Guid.NewGuid();
     private SamuraiView preview;
     private float previewUntil;
+    internal bool SamuraiPreviewing => cfg.Unlocked || engine.Now < previewUntil;
     private SamuraiView lastTag;
     private UiLanguage tagLanguage;
     private string lbLabel = "", chitenLabel = "";
@@ -88,7 +89,10 @@ public sealed partial class OverlayRenderer
     private Vector2 SamuraiPosition(ImDrawListPtr dl, Vector2 center, Vector2 size, ref Vector2 offset,
                                     Guid id, string key, string label, bool editing)
     {
-        var pos = center + offset - size / 2;
+        var vp = ImGui.GetMainViewport();
+        var safeOffset = float.IsFinite(offset.X) && float.IsFinite(offset.Y) ? offset : Vector2.Zero;
+        // An offset saved on a larger monitor must not strand the tag or its edit handle.
+        var pos = Vector2.Clamp(center + safeOffset - size / 2, vp.Pos, vp.Pos + Vector2.Max(Vector2.Zero, vp.Size - size));
         if (!editing) return pos;
         var hit = HandleHits(key, id, false, pos, size, false);
         if (hit.Clicked) cfg.RequestedTab = 5;

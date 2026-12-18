@@ -25,6 +25,7 @@ public sealed partial class ConfigWindow
         if (ImGui.Button(Loc.T("sam.clear") + "##clear")) engine.ClearSamurai();
         ImGui.TextWrapped(Loc.T("sam.hint"));
         ImGui.TextDisabled(Loc.TF("sam.tracked", engine.SamuraiCount));
+        if (ImGui.CollapsingHeader(Loc.T("sam.debug") + "##samDebug")) DrawSamuraiDiagnostics();
         ImGui.Separator();
 
         ImGui.TextUnformatted(Loc.T("sam.preview"));
@@ -78,5 +79,44 @@ public sealed partial class ConfigWindow
         }
         ImGui.PopItemWidth();
         ImGui.PopID();
+    }
+
+    private void DrawSamuraiDiagnostics()
+    {
+        var d = engine.RequestSamuraiDiagnostics();
+        if (d == null) return;
+        var v = engine.Samurai;
+        ImGui.TextWrapped($"TerritoryType={d.Area}  IsPvP={d.Pvp}  IsPvPExcludingDen={d.ExcludingDen}  InDuelingArea={d.DuelArea}");
+        ImGui.TextUnformatted(Loc.TF("sam.moduleState", Loc.T(d.Module)));
+        if (overlay.SamuraiPreviewing) ImGui.TextWrapped(Loc.T("sam.previewing"));
+        if (d.ReadError) ImGui.TextWrapped(Loc.T("sam.readError"));
+        ImGui.TextWrapped($"EntityId={d.Id}  {d.Kind} / {d.Wrapper}  ClassJob={d.Job}  IsTargetable={d.Targetable}");
+        ImGui.TextWrapped($"HP={d.Hp}  IsDead={d.Dead}  CanUseActionOnTarget({SamuraiTracker.Zantetsuken})={d.AttackTarget?.ToString() ?? "—"}");
+        ImGui.TextWrapped($"PlayerObjects={d.InTable}  {Loc.T(d.ResolvedFromTable ? "sam.table" : "sam.direct")}");
+        ImGui.TextWrapped($"StatusFlags={d.Flags}  Hostile={d.Flags.HasFlag(Dalamud.Game.ClientState.Objects.Enums.StatusFlags.Hostile)}  ClassifyTarget={d.Relation?.ToString() ?? "—"}");
+        ImGui.TextWrapped(Loc.TF("sam.gate", d.Gate.Accepted, Loc.T(d.Gate.Reason)));
+        static string Ids(List<uint> ids) => ids.Count == 0 ? "—" : string.Join(", ", ids);
+        ImGui.TextWrapped(Loc.TF("sam.ids", Ids(d.Statuses)));
+        ImGui.TextWrapped(Loc.TF("sam.marks", d.Sources.Count == 0 ? "—" : $"{SamuraiTracker.Kuzushi}  SourceId={Ids(d.Sources)}"));
+        var why = v.Level switch
+        {
+            SamuraiLevel.Hidden => d.Module != "sam.running" ? d.Module : d.Gate.Reason,
+            SamuraiLevel.Lethal => v.Safe ? "sam.forced" : "sam.combo",
+            SamuraiLevel.Kuzushi => "sam.mark",
+            _ when v.Active && v.Safe => "sam.suppressed",
+            _ => "sam.estimate",
+        };
+        ImGui.TextWrapped(Loc.TF("sam.result", Loc.Enum(v.Level), Loc.T(why)));
+        if (v.Target != 0)
+        {
+            var lb = Loc.TF("LbEstimate." + v.Lb, MathF.Ceiling(v.LbLeft));
+            var chiten = v.Active ? Loc.T("sam.active") : v.ChitenLeft > 0
+                ? Loc.TF("sam.cooling", MathF.Ceiling(v.ChitenLeft)) : Loc.T("sam.ready");
+            ImGui.TextWrapped($"{lb} ({v.Lb})   {chiten}");
+            if (v.Active && v.ChitenLeft > 0) ImGui.TextUnformatted(Loc.TF("sam.cooling", MathF.Ceiling(v.ChitenLeft)));
+        }
+        else ImGui.TextUnformatted(Loc.T("sam.noTag"));
+        ImGui.TextUnformatted(Loc.T("sam.sheets"));
+        ImGui.TextUnformatted(data.SamuraiSheetRows());
     }
 }

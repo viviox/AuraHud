@@ -22,6 +22,29 @@ public sealed class SamuraiConfig
 internal enum SamuraiLevel { Hidden, Lethal, Kuzushi, Red, Yellow, Green }
 internal enum LbEstimate { Unknown, Soon, Cooling, Opening }
 
+// The selected player may be absent from PlayerObjects. Neither IsTargetable
+// (a momentary interaction flag) nor Hostile alone identifies a PvP opponent.
+internal readonly record struct SamuraiGate(bool Accepted, string Reason)
+{
+    internal static SamuraiGate Check(uint id, uint self, bool player, uint job, bool alive,
+        bool enemy, bool attackTarget, bool hostile, bool markSource, bool grouped, bool friendly, bool allowUnknown)
+    {
+        if (id is 0 or 0xE0000000) return new(false, "sam.badId");
+        if (id == self) return new(false, "sam.self");
+        if (!player) return new(false, "sam.notPlayer");
+        if (job != SamuraiTracker.Job) return new(false, "sam.notSam");
+        if (!alive) return new(false, "sam.dead");
+        // A duel can change the effective relationship between party members.
+        if (enemy) return new(true, "sam.enemy");
+        if (attackTarget) return new(true, "sam.attackTarget");
+        if (markSource) return new(true, "sam.source");
+        if (grouped) return new(false, "sam.grouped");
+        if (hostile) return new(true, "sam.hostile");
+        if (friendly) return new(false, "sam.friendly");
+        return allowUnknown ? new(true, "sam.uncertain") : new(false, "sam.noEvidence");
+    }
+}
+
 internal readonly record struct SamuraiView(SamuraiLevel Level, uint Target, LbEstimate Lb,
     float LbLeft, bool Active, float ChitenLeft)
 {
@@ -40,7 +63,8 @@ internal sealed class SamuraiTracker
     private sealed class Enemy
     {
         public long Seen;
-        public bool Active, Continuous, Alive;
+        public bool Continuous, Alive;
+        public bool? Active;
         public float? LastChitenAt, LastLbAt;
         public uint LastSequence;
         public long SequenceFrame;
@@ -72,7 +96,7 @@ internal sealed class SamuraiTracker
         frame++;
     }
 
-    public void Observe(uint entity, bool alive, bool active)
+    public void Observe(uint entity, bool alive, bool? active)
     {
         if (!enemies.TryGetValue(entity, out var enemy))
             enemies[entity] = enemy = new();
@@ -80,8 +104,9 @@ internal sealed class SamuraiTracker
         enemy.Seen = frame;
         enemy.Alive = alive;
         // The first sighting can be mid-buff. Don't start a full cooldown on a stale status.
-        if (alive && active && enemy.Continuous && !enemy.Active) enemy.LastChitenAt = sampleTime;
-        enemy.Active = alive && active;
+        // A missing status sample must neither hide LB nor invent an off -> on edge.
+        if (alive && active == true && enemy.Continuous && enemy.Active == false) enemy.LastChitenAt = sampleTime;
+        enemy.Active = alive ? active : false;
     }
 
     // The same effect may be visible on the caster and several recipients for many ticks.
@@ -122,7 +147,7 @@ internal sealed class SamuraiTracker
             LbEstimate.Soon => SamuraiLevel.Yellow,
             _ => SamuraiLevel.Green,
         };
-        return new(level, id, estimate, lb, e.Active, chiten);
+        return new(level, id, estimate, lb, e.Active == true, chiten);
     }
 
     public SamuraiView Evaluate(SamuraiConfig c, uint selected, ReadOnlySpan<uint> sources)

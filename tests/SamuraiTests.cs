@@ -15,6 +15,45 @@ internal static class SamuraiTests
         c.IncludeDen = false;
         check(!c.Loaded(true, false) && c.Loaded(true, true), "Den opt-out");
         const uint sam = 101, second = 202, area = 77;
+        static SamuraiGate Gate(uint id = sam, bool player = true, uint job = 34, bool alive = true,
+            bool enemy = false, bool hostile = false, bool mark = false, bool grouped = false,
+            bool friendly = false, bool fallback = false, bool attackTarget = false) =>
+            SamuraiGate.Check(id, 42, player, job, alive, enemy, attackTarget, hostile, mark, grouped, friendly, fallback);
+        check(Gate(attackTarget: true).Accepted && !Gate(attackTarget: true, player: false).Accepted,
+            "positive hostile-only target check works independently and requires a player");
+        check(!Gate(0, enemy: true).Accepted && !Gate(0xE0000000, hostile: true).Accepted &&
+              !Gate(42, enemy: true).Accepted, "invalid and self targets excluded");
+        check(!Gate(player: false, enemy: true).Accepted && !Gate(job: 33, hostile: true).Accepted &&
+              !Gate(alive: false, enemy: true).Accepted, "NPC, other job and defeated targets excluded");
+        check(!Gate(grouped: true, fallback: true).Accepted && !Gate(friendly: true, fallback: true).Accepted &&
+              !Gate().Accepted, "do not treat teammates or neutral Den visitors as enemies");
+        check(Gate(hostile: true).Accepted && Gate(mark: true, friendly: true).Accepted &&
+              Gate(enemy: true, grouped: true).Accepted, "independent hostility evidence and explicit duel override");
+        var duel = new SamuraiTracker();
+        var opponent = Gate(enemy: true, hostile: false);
+        var den = new SamuraiConfig { Enabled = true };
+        duel.BeginFrame(250, true, 0);
+        if (opponent.Accepted) duel.Observe(sam, true, false);
+        check(duel.Evaluate(den, sam, []) is { Target: sam, Level: SamuraiLevel.Red, Lb: LbEstimate.Unknown },
+            "direct duel target without Hostile or background sample displays a red unknown LB");
+        duel.BeginFrame(250, true, 1);
+        if (Gate(fallback: true).Accepted) duel.Observe(sam, true, true);
+        check(duel.Evaluate(den, sam, []) is { Target: sam, Level: SamuraiLevel.Lethal, ChitenLeft: 24 },
+            "unknown PvP relationship with no Hostile in duel area still detects instant Chiten");
+        duel.BeginFrame(250, true, 2);
+        check(duel.Evaluate(den, sam, []) is { Target: 0, Level: SamuraiLevel.Hidden } &&
+              duel.Evaluate(den, sam, [sam]).Level == SamuraiLevel.Kuzushi, "lost target never leaves a stale tag");
+        duel.BeginFrame(area, false, 3);
+        if (Gate(enemy: true).Accepted) duel.Observe(sam, true, true);
+        check(duel.Evaluate(den, sam, []) is { Level: SamuraiLevel.Lethal, Active: true, ChitenLeft: 0 },
+            "Frontline first sight mid-Chiten alerts without inventing a cast time");
+        duel.BeginFrame(area, false, 4);
+        duel.Observe(sam, true, null);
+        check(duel.Evaluate(den, sam, []).Level == SamuraiLevel.Red, "missing StatusList keeps unknown LB visible");
+        duel.BeginFrame(area, false, 5);
+        duel.Observe(sam, true, true);
+        check(duel.Evaluate(den, sam, []) is { Level: SamuraiLevel.Lethal, ChitenLeft: 0 },
+            "recovered StatusList does not fabricate another Chiten cast");
         var tracker = new SamuraiTracker();
         SamuraiView View(uint target = sam, params uint[] sources) => tracker.Evaluate(c, target, sources);
         void Frame(float now, bool chiten = false, bool alive = true)

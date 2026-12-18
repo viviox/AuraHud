@@ -342,6 +342,31 @@ public sealed class GameData
     }
     public uint StatusIcon(uint id) => id == 0 ? 0 : StatusDetails(id).Icon;
 
+    private string? samuraiRows;
+    internal string SamuraiSheetRows()
+    {
+        if (samuraiRows != null) return samuraiRows;
+        try
+        {
+            // Bypass selector filters and aliases. Show the installed client's own sheet rows.
+            string ActionRow(uint id) => dataManager.GetExcelSheet<LAction>().TryGetRow(id, out var a)
+                ? $"Action {id}  {a.Name.ExtractText()}  PvP={a.IsPvP}  ClassJob={a.ClassJob.RowId}"
+                : $"Action {id}  —";
+            string StatusRow(uint id) => dataManager.GetExcelSheet<LStatus>().TryGetRow(id, out var s)
+                ? $"Status {id}  {s.Name.ExtractText()}  Icon={s.Icon}" : $"Status {id}  —";
+            var job = dataManager.GetExcelSheet<LClassJob>().TryGetRow(SamuraiTracker.Job, out var j)
+                ? j.Abbreviation.ExtractText() : "—";
+            return samuraiRows = string.Join("\n", $"ClassJob {SamuraiTracker.Job}  {job}",
+                ActionRow(SamuraiTracker.ChitenAction), ActionRow(SamuraiTracker.Zantetsuken),
+                StatusRow(SamuraiTracker.Chiten), StatusRow(SamuraiTracker.Kuzushi));
+        }
+        catch (Exception ex)
+        {
+            log.Warning(ex, "Unable to read Samurai diagnostic rows");
+            return samuraiRows = "Lumina  —";
+        }
+    }
+
     private readonly Dictionary<uint, string> territoryNames = new();
     internal string TerritoryName(uint id)
     {

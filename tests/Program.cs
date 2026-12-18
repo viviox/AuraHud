@@ -8,6 +8,11 @@ using System.Text;
 using AuraHud;
 using Newtonsoft.Json;
 
+if (args is ["--convert-raid", var dsr, var fru, var output])
+{
+    RaidTests.Convert(dsr, fru, output);
+    return;
+}
 var checks = 0;
 void Check(bool valid, string message)
 {
@@ -343,6 +348,7 @@ try { AuraIO.Export(large); throw new Exception("missing export cap"); }
 catch (InvalidDataException) { checks++; }
 PartyTests.Run(Check, Compare, Parse, Encode);
 SamuraiTests.Run(Check, Compare, Parse, Encode);
+RaidTests.Run(Check, Parse);
 Console.WriteLine($"PASS {checks} checks. Fixture {bytes} bytes. 1000 default auras {largeBytes} bytes.");
 
 namespace Dalamud.Configuration { public interface IPluginConfiguration { int Version { get; set; } } }

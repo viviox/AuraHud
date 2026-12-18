@@ -72,7 +72,7 @@ public sealed partial class ConfigWindow : Window, IDisposable
         SizeConstraints = new WindowSizeConstraints { MinimumSize = new Vector2(680, 440), MaximumSize = new Vector2(float.MaxValue) };
     }
 
-    public void Dispose() { }
+    public void Dispose() => raidFiles.Reset();
 
     public override void OnOpen() => data.BeginIndexing();
 
@@ -96,12 +96,14 @@ public sealed partial class ConfigWindow : Window, IDisposable
             case 3: DrawBarsTab(); break;
             case 4: DrawPartyTab(); break;
             case 5: DrawPvpTab(); break;
+            case 6: DrawRaidTab(); break;
             default: DrawSettingsTab(); break;
         }
 
         DrawDeleteConfirmation();
         DrawPicker();
         DrawPresets();
+        raidFiles.Draw();
 
         // Debounced save: only after the mouse is released.
         if (dirty && !ImGui.IsMouseDown(ImGuiMouseButton.Left)) { cfg.Save(); dirty = false; }
@@ -205,7 +207,7 @@ public sealed partial class ConfigWindow : Window, IDisposable
     private static readonly (int Id, string Label)[] Navigation =
     [
         (0, "tab.auras"), (1, "tab.groups"), (3, "tab.bars"), (4, "tab.party"),
-        (5, "tab.pvp"), (2, "tab.settings"),
+        (5, "tab.pvp"), (6, "tab.raid"), (2, "tab.settings"),
     ];
 
     private static void SameLineIfFits(string next)
@@ -587,13 +589,13 @@ public sealed partial class ConfigWindow : Window, IDisposable
     }
 
     // ---- Sound --------------------------------------------------------------------
-    private void DrawSoundTab(SoundConfig snd, bool party = false, bool samurai = false)
+    private void DrawSoundTab(SoundConfig snd, bool party = false, bool samurai = false, bool raid = false)
     {
-        ImGui.TextWrapped(Loc.T(samurai ? "sam.soundHint" : party ? "party.soundHint" : "snd.hint"));
+        ImGui.TextWrapped(Loc.T(raid ? "raid.sound" : samurai ? "sam.soundHint" : party ? "party.soundHint" : "snd.hint"));
         ImGui.Spacing();
 
         EnumCombo(Loc.T("snd.source") + "##ssrc", ref snd.Source);
-        if (!party && !samurai) Check(Loc.T("snd.visible") + "##sndVisible", ref snd.VisibleOnly);
+        if (!party && !samurai && !raid) Check(Loc.T("snd.visible") + "##sndVisible", ref snd.VisibleOnly);
 
         switch (snd.Source)
         {
@@ -846,7 +848,7 @@ public sealed partial class ConfigWindow : Window, IDisposable
             var previousLanguage = cfg.Language;
             bundle.AppendTo(cfg);
             if (previousLanguage != cfg.Language) Loc.Apply(cfg.Language, clientLanguage());
-            status = Loc.TF("status.imported", bundle.Auras.Count, bundle.Groups.Count, bundle.StatusBars.Count, bundle.PartyAlerts.Count);
+            status = Loc.TF("status.imported", bundle.Auras.Count, bundle.Groups.Count, bundle.StatusBars.Count, bundle.PartyAlerts.Count, bundle.Timelines.Count);
             dirty = true;
         }
         else status = Loc.TF("status.importfail", err);

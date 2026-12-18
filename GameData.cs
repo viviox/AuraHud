@@ -367,6 +367,18 @@ public sealed class GameData
         }
     }
 
+    internal string RaidDutyName(uint id)
+    {
+        try
+        {
+            if (dataManager.GetExcelSheet<Lumina.Excel.Sheets.TerritoryType>().TryGetRow(id, out var area)
+                && area.ContentFinderCondition.ValueNullable is { } duty)
+                return duty.Name.ExtractText();
+        }
+        catch (Exception ex) { log.Warning(ex, "Could not resolve timeline territory {Territory}", id); }
+        return "—";
+    }
+
     private readonly Dictionary<uint, string> territoryNames = new();
     internal string TerritoryName(uint id)
     {

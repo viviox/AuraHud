@@ -266,6 +266,7 @@ public sealed class Configuration : IPluginConfiguration
     public List<StatusBarConfig> StatusBars = new();
     public List<PartyAlertConfig> PartyAlerts = new();
     public SamuraiConfig Samurai = new();
+    public List<RaidTimeline> Timelines = new();
     [JsonIgnore] public Guid? SelectedParty;
     [JsonIgnore] public Guid? SelectedBar;
 
@@ -323,7 +324,7 @@ public static class AuraIO
         }
     }
 
-    private static readonly JsonSerializerSettings ShareSettings = new()
+    internal static readonly JsonSerializerSettings ShareSettings = new()
     {
         TypeNameHandling = TypeNameHandling.None,
         ContractResolver = new ShareResolver(),
@@ -343,6 +344,7 @@ public static class AuraIO
 
     public sealed class Bundle
     {
+        public List<RaidTimeline> Timelines = new();
         public List<StatusBarConfig> StatusBars = new();
         public List<PartyAlertConfig> PartyAlerts = new();
         public List<Aura> Auras = new();
@@ -354,7 +356,7 @@ public static class AuraIO
             // An empty workspace can restore a whole backup. Sharing into an existing
             // layout must not switch the user's language or disable their overlay.
             if (target.Auras.Count == 0 && target.Groups.Count == 0 && target.StatusBars.Count == 0 &&
-                target.PartyAlerts.Count == 0 && Settings is { } s)
+                target.PartyAlerts.Count == 0 && target.Timelines.Count == 0 && Settings is { } s)
             {
                 target.Enabled = s.Enabled;
                 target.Language = s.Language;
@@ -369,6 +371,11 @@ public static class AuraIO
             target.Auras.AddRange(Auras);
             target.StatusBars.AddRange(StatusBars);
             target.PartyAlerts.AddRange(PartyAlerts);
+            foreach (var chart in Timelines)
+            {
+                if (target.Timelines.Exists(t => t.Enabled && t.Territory == chart.Territory)) chart.Enabled = false;
+                target.Timelines.Add(chart);
+            }
         }
     }
 
@@ -384,6 +391,7 @@ public static class AuraIO
             bundle.Groups.AddRange(cfg.Groups); // includes empty groups in their saved order
             bundle.StatusBars.AddRange(cfg.StatusBars);
             bundle.PartyAlerts.AddRange(cfg.PartyAlerts);
+            bundle.Timelines.AddRange(cfg.Timelines);
             bundle.Settings = new Preferences
             {
                 Samurai = cfg.Samurai,
@@ -433,6 +441,8 @@ public static class AuraIO
             if (bundle?.Groups is null || bundle.Auras is null) { error = "Invalid import."; return false; }
 
             var map = new Dictionary<Guid, Guid>();
+            bundle.Timelines ??= new();
+            foreach (var chart in bundle.Timelines) chart.PrepareImport();
             if (bundle.Settings?.Samurai is { } samurai)
             {
                 samurai.LethalSound = ImportedSound(samurai.LethalSound);
@@ -494,7 +504,7 @@ public static class AuraIO
         }
     }
 
-    private static SoundConfig ImportedSound(SoundConfig? sound)
+    internal static SoundConfig ImportedSound(SoundConfig? sound)
     {
         sound ??= new SoundConfig();
         sound.FilePath = "";

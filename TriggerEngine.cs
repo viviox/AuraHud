@@ -343,12 +343,17 @@ public sealed unsafe partial class TriggerEngine : IDisposable
 
     public TriggerEngine(Configuration cfg, GameData data, SoundService sound, IFramework framework, IObjectTable objects,
                          ITargetManager targets, ICondition condition, IJobGauges gauges, IClientState client, IPluginLog log,
-                         IPartyList party, IDutyState duty)
+                         IPartyList party, IDutyState duty, IChatGui chat)
     {
         this.cfg = cfg; this.data = data; this.sound = sound; this.framework = framework; this.objects = objects;
         this.targets = targets; this.condition = condition; this.gauges = gauges; this.client = client; this.log = log;
         this.party = party;
         this.duty = duty;
+        this.chat = chat;
+        chat.ChatMessageUnhandled += RaidChat;
+        duty.DutyWiped += RaidReset;
+        duty.DutyRecommenced += RaidReset;
+        duty.DutyCompleted += RaidReset;
         duty.DutyWiped += OnPartyReset;
         duty.DutyRecommenced += OnPartyReset;
         duty.DutyStarted += OnPartyReset;
@@ -359,6 +364,10 @@ public sealed unsafe partial class TriggerEngine : IDisposable
     public void Dispose()
     {
         framework.Update -= OnUpdate;
+        chat.ChatMessageUnhandled -= RaidChat;
+        duty.DutyWiped -= RaidReset;
+        duty.DutyRecommenced -= RaidReset;
+        duty.DutyCompleted -= RaidReset;
         duty.DutyWiped -= OnPartyReset;
         duty.DutyRecommenced -= OnPartyReset;
         duty.DutyStarted -= OnPartyReset;
@@ -404,6 +413,12 @@ public sealed unsafe partial class TriggerEngine : IDisposable
 
         bool loading = player == null || condition[ConditionFlag.BetweenAreas] || condition[ConditionFlag.BetweenAreas51];
         UpdateSamurai(player, loading);
+        try { UpdateRaid(player, loading); }
+        catch (Exception ex)
+        {
+            if (!raidError) log.Warning(ex, "Timeline observation failed, retrying.");
+            raidError = true;
+        }
         if (!unlocked && loading)
         {
             ResetBars();

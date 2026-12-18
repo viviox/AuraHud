@@ -22,6 +22,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] private static ICondition Condition { get; set; } = null!;
     [PluginService] private static IPartyList PartyList { get; set; } = null!;
     [PluginService] private static IDutyState DutyState { get; set; } = null!;
+    [PluginService] private static IChatGui Chat { get; set; } = null!;
     [PluginService] private static IFramework Framework { get; set; } = null!;
     [PluginService] private static IJobGauges JobGauges { get; set; } = null!;
     [PluginService] private static ICommandManager CommandManager { get; set; } = null!;
@@ -48,7 +49,7 @@ public sealed class Plugin : IDalamudPlugin
         fonts = new FontManager(PluginInterface, Log);
         gameData = new GameData(DataManager, TextureProvider, Log);
         sound = new SoundService(Log);
-        engine = new TriggerEngine(config, gameData, sound, Framework, ObjectTable, TargetManager, Condition, JobGauges, ClientState, Log, PartyList, DutyState);
+        engine = new TriggerEngine(config, gameData, sound, Framework, ObjectTable, TargetManager, Condition, JobGauges, ClientState, Log, PartyList, DutyState, Chat);
         overlay = new OverlayRenderer(config, engine, gameData, fonts);
 
         configWindow = new ConfigWindow(config, gameData, fonts, engine, sound, overlay,
@@ -58,7 +59,7 @@ public sealed class Plugin : IDalamudPlugin
 
         CommandManager.AddHandler(Command, new CommandInfo(OnCommand)
         {
-            HelpMessage = "/aurahud - settings | unlock - toggle edit layout | lock - leave edit layout | toggle - enable/disable overlay",
+            HelpMessage = "/aurahud - settings | unlock - toggle edit layout | lock - leave edit layout | toggle - enable/disable overlay | tlreset - reset timeline",
         });
 
         PluginInterface.UiBuilder.Draw += Draw;
@@ -79,6 +80,9 @@ public sealed class Plugin : IDalamudPlugin
     {
         switch (args.Trim().ToLowerInvariant())
         {
+            case "tlreset":
+                engine.ResetRaid();
+                break;
             case "unlock":
                 config.Unlocked = !config.Unlocked;
                 break;

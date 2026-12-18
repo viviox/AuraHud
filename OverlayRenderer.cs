@@ -81,6 +81,7 @@ public sealed partial class OverlayRenderer
             dragMode = DragMode.None;
             hoverCandidate = null;
             if (cfg.Enabled) DrawLive(ImGui.GetBackgroundDrawList(), t);
+            if (cfg.Enabled) DrawRaid(engine.RaidPreview ? ImGui.GetForegroundDrawList() : ImGui.GetBackgroundDrawList(), t, false);
             DrawSamurai(engine.Now < previewUntil ? ImGui.GetForegroundDrawList() : ImGui.GetBackgroundDrawList(), t, false);
             ShowDetails(t);
         }
@@ -212,6 +213,7 @@ public sealed partial class OverlayRenderer
             // Banner first: its Lock button must win hover over any element underneath it.
             DrawBanner(dl, vp);
             DrawSamurai(dl, t, true);
+            DrawRaid(dl, t, true);
 
             // Pass A - interaction. First submitted wins hover, so the selected element goes first.
             for (var pass = 0; pass < 2; pass++)

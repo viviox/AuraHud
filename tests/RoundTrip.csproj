@@ -10,6 +10,9 @@
     <Compile Include="../StatusBars.cs" Link="StatusBars.cs" />
     <Compile Include="../PartyAlerts.cs" Link="PartyAlerts.cs" />
     <Compile Include="../SamuraiThreat.cs" Link="SamuraiThreat.cs" />
+    <Compile Include="../RaidTimeline.cs" Link="RaidTimeline.cs" />
+    <Compile Include="../RaidClock.cs" Link="RaidClock.cs" />
+    <None Include="../timelines/*.json" Link="timelines/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="../GaugeIcons.cs" Link="GaugeIcons.cs" />
     <Compile Include="../StatusText.cs" Link="StatusText.cs" />
     <Reference Include="Lumina" HintPath="$(DALAMUD_HOME)/Lumina.dll" />

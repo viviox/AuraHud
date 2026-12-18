@@ -95,6 +95,7 @@ public sealed partial class ConfigWindow : Window, IDisposable
             case 1: DrawGroupsTab(); break;
             case 3: DrawBarsTab(); break;
             case 4: DrawPartyTab(); break;
+            case 5: DrawPvpTab(); break;
             default: DrawSettingsTab(); break;
         }
 
@@ -200,19 +201,36 @@ public sealed partial class ConfigWindow : Window, IDisposable
         ImGui.Separator();
     }
 
+    // Keep existing ##tab IDs and RequestedTab destinations stable. Insert new domains before Settings, always last.
+    private static readonly (int Id, string Label)[] Navigation =
+    [
+        (0, "tab.auras"), (1, "tab.groups"), (3, "tab.bars"), (4, "tab.party"),
+        (5, "tab.pvp"), (2, "tab.settings"),
+    ];
+
+    private static void SameLineIfFits(string next)
+    {
+        var style = ImGui.GetStyle();
+        float right = ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X;
+        if (ImGui.GetItemRectMax().X + style.ItemSpacing.X + ImGui.CalcTextSize(next).X +
+            2 * style.FramePadding.X <= right) ImGui.SameLine();
+    }
+
     private void DrawTabStrip()
     {
         // A click on an element on screen requests the matching tab.
         if (cfg.RequestedTab >= 0) { activeTab = cfg.RequestedTab; cfg.RequestedTab = -1; }
 
-        string[] names = { Loc.T("tab.auras"), Loc.T("tab.groups"), Loc.T("tab.settings"), Loc.T("tab.bars"), Loc.T("tab.party") };
-        for (var i = 0; i < names.Length; i++)
+        bool first = true;
+        foreach (var (id, key) in Navigation)
         {
-            var active = activeTab == i;
+            var name = Loc.T(key);
+            if (!first) SameLineIfFits(name);
+            first = false;
+            var active = activeTab == id;
             if (active) ImGui.PushStyleColor(ImGuiCol.Button, ActiveButton);
-            if (ImGui.Button(names[i] + "##tab" + i)) activeTab = i;
+            if (ImGui.Button(name + "##tab" + id)) activeTab = id;
             if (active) ImGui.PopStyleColor();
-            if (i < names.Length - 1) ImGui.SameLine();
         }
         ImGui.Separator();
     }
@@ -241,7 +259,7 @@ public sealed partial class ConfigWindow : Window, IDisposable
             cfg.ApplyCooldownDefaults(a.Trigger);
             cfg.Auras.Add(a); cfg.SelectedAura = a.Id; dirty = true;
         }
-        ImGui.SameLine();
+        SameLineIfFits(Loc.T("preset.btn"));
         if (ImGui.Button(Loc.T("preset.btn") + "##preset.btn"))
         {
             presetRequested = true;
@@ -250,7 +268,7 @@ public sealed partial class ConfigWindow : Window, IDisposable
             presetStatus = "";
             data.BeginIndexing();
         }
-        ImGui.SameLine();
+        SameLineIfFits(Loc.T("btn.import"));
         if (ImGui.Button(Loc.T("btn.import") + "##btn.import")) ImportFromClipboard();
         if (status.Length > 0) ImGui.TextWrapped(status);
         ImGui.Separator();
@@ -569,13 +587,13 @@ public sealed partial class ConfigWindow : Window, IDisposable
     }
 
     // ---- Sound --------------------------------------------------------------------
-    private void DrawSoundTab(SoundConfig snd, bool party = false)
+    private void DrawSoundTab(SoundConfig snd, bool party = false, bool samurai = false)
     {
-        ImGui.TextWrapped(Loc.T(party ? "party.soundHint" : "snd.hint"));
+        ImGui.TextWrapped(Loc.T(samurai ? "sam.soundHint" : party ? "party.soundHint" : "snd.hint"));
         ImGui.Spacing();
 
         EnumCombo(Loc.T("snd.source") + "##ssrc", ref snd.Source);
-        if (!party) Check(Loc.T("snd.visible") + "##sndVisible", ref snd.VisibleOnly);
+        if (!party && !samurai) Check(Loc.T("snd.visible") + "##sndVisible", ref snd.VisibleOnly);
 
         switch (snd.Source)
         {

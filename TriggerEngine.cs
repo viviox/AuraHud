@@ -352,6 +352,7 @@ public sealed unsafe partial class TriggerEngine : IDisposable
         duty.DutyWiped += OnPartyReset;
         duty.DutyRecommenced += OnPartyReset;
         duty.DutyStarted += OnPartyReset;
+        duty.DutyStarted += SamuraiDutyStart;
         framework.Update += OnUpdate;
     }
 
@@ -361,6 +362,7 @@ public sealed unsafe partial class TriggerEngine : IDisposable
         duty.DutyWiped -= OnPartyReset;
         duty.DutyRecommenced -= OnPartyReset;
         duty.DutyStarted -= OnPartyReset;
+        duty.DutyStarted -= SamuraiDutyStart;
     }
 
     /// <summary>Engine clock in seconds. Shared with the renderer so effect animations use the same timeline.</summary>
@@ -400,7 +402,9 @@ public sealed unsafe partial class TriggerEngine : IDisposable
         var player = objects.LocalPlayer;
         var unlocked = cfg.Unlocked;
 
-        if (!unlocked && (player == null || condition[ConditionFlag.BetweenAreas] || condition[ConditionFlag.BetweenAreas51]))
+        bool loading = player == null || condition[ConditionFlag.BetweenAreas] || condition[ConditionFlag.BetweenAreas51];
+        UpdateSamurai(player, loading);
+        if (!unlocked && loading)
         {
             ResetBars();
             ResetParty();

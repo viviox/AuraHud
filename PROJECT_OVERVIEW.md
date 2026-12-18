@@ -17,6 +17,8 @@ A WeakAuras-inspired visual alert / HUD overlay plugin for Final Fantasy XIV, bu
 
 ## 1. High-level architecture and data flow
 
+**Navigation convention.** Use “功能域 + 监控” for top-level monitoring domains. Keep the order 自定义监控 (Custom Monitors), 分组 (Groups), 自身状态监控 (Self Status), 队友监控 (Party Monitors), PvP 监控 (PvP Monitors), 设置 (Settings). Insert new domains immediately before Settings. Place job-specific tools inside their domain. Keep the existing tab IDs, ImGui suffixes, localization keys and serialized names such as `Aura`, `Auras` and `AuraGroup` stable when changing labels.
+
 ### 1.1 Separation of concerns
 
 | Stage | Thread / entry point | Responsibility | Touches game memory? |
@@ -277,3 +279,11 @@ The manifest identifies himarabit as the author, links to the [repository](https
 4. Presets drawer and gauge readout for the job you play; `/xllog` for "Gauge metric … unavailable" warnings.
 5. zh-CN labels and CJK rendering in the config window and on bar-mode auras.
 6. Switch between a town, Wolves’ Den Pier and a PvP match with paired groups. Check visibility, no entry sounds and both groups in edit mode.
+
+## PvP monitors on main
+
+- `SamuraiThreat.cs` holds the opt-in settings and a pure EntityId-based tracker. Only `Preferences.Samurai` is shared in a full backup. Existing layout append and partial export semantics apply. Sound paths are stripped. A session never enters configuration.
+- `SamuraiSnapshots.cs` samples API 15 player objects on Framework.Update. It checks the player class, hostility and local visibility. It observes the Chiten buff on every visible enemy Samurai. A first sighting mid-buff displays the active status without inventing a fresh cast. LB observations use typed, read-only BattleChara CastInfo responses and incoming effects on visible players. Source entity and global sequence deduplicate multi-target hits. Initial snapshots establish a baseline. There are no hooks, packets, chat parsing, targeting or input changes.
+- Missing observations and expired timers are unsafe. The observer cannot read an enemy LB gauge. A missed instant or an early refill can invalidate estimates. Death does not remove an existing LB timestamp. Only [DutyStarted](https://dalamud.dev/api/Dalamud.Plugin.Services/Interfaces/IDutyState/) in the same non-Den PvP territory can start an opening estimate. Neither zoning nor an already active duty qualifies.
+- IDs checked in the Chinese and English ClassJob, Action and Status sheets. SAM 34, PvP Chiten 29533 (240 tenths, status 1240), Zantetsuken 29537 (instant), Kuzushi 3202. The [PvP job guide](https://na.finalfantasyxiv.com/jobguide/samurai/) documents Chiten. The configurable LB reference is independent of the Action row recast.
+- `PvpEditor.cs` and `SamuraiOverlay.cs` provide independent silent previews, center-relative drag anchors and click-through draw-list effects. Extend the PvP domain with sub-tabs. Keep the Settings navigation item last.

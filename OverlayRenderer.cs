@@ -71,7 +71,7 @@ public sealed partial class OverlayRenderer
     public void Draw()
     {
         if (cfg.Unlocked || !cfg.Enabled) { motion.Clear(); partyMotion.Clear(); hoverTimer.Reset(); }
-        if (!cfg.Enabled && !cfg.Unlocked) return;
+        if (!cfg.Enabled && !cfg.Unlocked && engine.Now >= previewUntil) { samuraiCues.Reset(); return; }
         using var _ = fonts.Push();                       // CJK-capable font for names / labels
 
         var t = (float)ImGui.GetTime();                   // continuous animation phase
@@ -80,7 +80,8 @@ public sealed partial class OverlayRenderer
         {
             dragMode = DragMode.None;
             hoverCandidate = null;
-            DrawLive(ImGui.GetBackgroundDrawList(), t);
+            if (cfg.Enabled) DrawLive(ImGui.GetBackgroundDrawList(), t);
+            DrawSamurai(engine.Now < previewUntil ? ImGui.GetForegroundDrawList() : ImGui.GetBackgroundDrawList(), t, false);
             ShowDetails(t);
         }
 
@@ -210,6 +211,7 @@ public sealed partial class OverlayRenderer
 
             // Banner first: its Lock button must win hover over any element underneath it.
             DrawBanner(dl, vp);
+            DrawSamurai(dl, t, true);
 
             // Pass A - interaction. First submitted wins hover, so the selected element goes first.
             for (var pass = 0; pass < 2; pass++)

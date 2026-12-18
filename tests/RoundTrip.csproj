@@ -9,6 +9,7 @@
     <Compile Include="../Configuration.cs" Link="Configuration.cs" />
     <Compile Include="../StatusBars.cs" Link="StatusBars.cs" />
     <Compile Include="../PartyAlerts.cs" Link="PartyAlerts.cs" />
+    <Compile Include="../SamuraiThreat.cs" Link="SamuraiThreat.cs" />
     <Compile Include="../GaugeIcons.cs" Link="GaugeIcons.cs" />
     <Compile Include="../StatusText.cs" Link="StatusText.cs" />
     <Reference Include="Lumina" HintPath="$(DALAMUD_HOME)/Lumina.dll" />

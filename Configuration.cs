@@ -265,6 +265,7 @@ public sealed class Configuration : IPluginConfiguration
     public List<AuraGroup> Groups = new();
     public List<StatusBarConfig> StatusBars = new();
     public List<PartyAlertConfig> PartyAlerts = new();
+    public SamuraiConfig Samurai = new();
     [JsonIgnore] public Guid? SelectedParty;
     [JsonIgnore] public Guid? SelectedBar;
 
@@ -330,6 +331,7 @@ public static class AuraIO
 
     public sealed class Preferences
     {
+        public SamuraiConfig? Samurai;
         public bool Enabled = true;
         public LanguageSetting Language;
         public bool SnapToGrid;
@@ -361,6 +363,7 @@ public static class AuraIO
                 target.DefaultLeadSeconds = s.DefaultLeadSeconds;
                 target.DefaultHoldSeconds = s.DefaultHoldSeconds;
                 target.DefaultEveryCharge = s.DefaultEveryCharge;
+                if (s.Samurai != null) target.Samurai = s.Samurai;
             }
             target.Groups.AddRange(Groups);
             target.Auras.AddRange(Auras);
@@ -383,6 +386,7 @@ public static class AuraIO
             bundle.PartyAlerts.AddRange(cfg.PartyAlerts);
             bundle.Settings = new Preferences
             {
+                Samurai = cfg.Samurai,
                 Enabled = cfg.Enabled, Language = cfg.Language,
                 SnapToGrid = cfg.SnapToGrid, GridSize = cfg.GridSize,
                 DefaultLeadSeconds = cfg.DefaultLeadSeconds, DefaultHoldSeconds = cfg.DefaultHoldSeconds,
@@ -429,6 +433,11 @@ public static class AuraIO
             if (bundle?.Groups is null || bundle.Auras is null) { error = "Invalid import."; return false; }
 
             var map = new Dictionary<Guid, Guid>();
+            if (bundle.Settings?.Samurai is { } samurai)
+            {
+                samurai.LethalSound = ImportedSound(samurai.LethalSound);
+                samurai.KuzushiSound = ImportedSound(samurai.KuzushiSound);
+            }
             bundle.PartyAlerts ??= new();
             foreach (var panel in bundle.PartyAlerts)
             {

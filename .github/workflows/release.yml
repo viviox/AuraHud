@@ -82,13 +82,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = $env:RELEASE_TAG
+          $notes = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          python scripts/release.py notes $notes
+          if ($LASTEXITCODE) { throw 'Missing or invalid player release notes' }
           gh release view $tag --json tagName
           if ($LASTEXITCODE -eq 0) {
             gh release upload $tag AuraHud.zip --clobber
             if ($LASTEXITCODE) { throw 'Asset upload failed' }
-            gh release edit $tag --draft=false --prerelease=false --latest
+            gh release edit $tag --draft=false --prerelease=false --notes-file $notes --latest
           } else {
-            gh release create $tag AuraHud.zip --target $env:GITHUB_SHA --title "AuraHud $tag" --generate-notes --latest
+            gh release create $tag AuraHud.zip --target $env:GITHUB_SHA --title "AuraHud $tag" --notes-file $notes --latest
           }
           if ($LASTEXITCODE) { throw 'Release failed' }
           $check = Join-Path $env:RUNNER_TEMP 'download'

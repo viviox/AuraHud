@@ -35,6 +35,24 @@ def version_key(value):
     return parts
 
 
+def release_notes(version):
+    """Use exactly one player-facing README entry for both new and retried releases."""
+    version_key(version)
+    readme = Path("README.md").read_text(encoding="utf-8-sig")
+    history = re.search(r"^## 更新记录\n(.*?)(?=^## |\Z)", readme, re.M | re.S)
+    require(history, "Missing README update history")
+    entries = re.findall(r"^### " + re.escape(version) + r"\n(.*?)(?=^### |\Z)",
+                         history[1], re.M | re.S)
+    require(len(entries) == 1, f"Expected one README entry for {version}")
+    notes = entries[0].strip()
+    sections = re.split(r"^#### (.+)$", notes, flags=re.M)
+    headings = sections[1::2]
+    order = ["新增", "优化", "修复", "升级注意"]
+    require(not sections[0].strip() and headings and headings == [h for h in order if h in headings]
+            and all(body.strip() for body in sections[2::2]), "Check README release headings and content")
+    return notes + "\n"
+
+
 def metadata():
     source = read(MANIFEST)
     version = ET.parse(PROJECT).findtext("./PropertyGroup/Version")
@@ -79,6 +97,7 @@ def git(*args):
 def publish(version):
     old = metadata()["AssemblyVersion"]
     require(version_key(version) > version_key(old), "Increase the version")
+    release_notes(version)
     require(git("branch", "--show-current") == "main" and not git("status", "--porcelain"),
             "Start on a clean main branch")
     tag = "v" + version
@@ -100,12 +119,14 @@ def publish(version):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("pack", "index"):
+    for name in ("pack", "index", "notes"):
         commands.add_parser(name).add_argument("output", type=Path)
     commands.add_parser("publish").add_argument("version")
     args = parser.parse_args()
     if args.command == "publish":
         publish(args.version)
+    elif args.command == "notes":
+        args.output.write_text(release_notes(metadata()["AssemblyVersion"]), encoding="utf-8", newline="\n")
     elif args.command == "pack":
         package(args.output)
     else:

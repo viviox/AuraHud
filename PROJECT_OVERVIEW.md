@@ -17,7 +17,7 @@ A WeakAuras-inspired visual alert / HUD overlay plugin for Final Fantasy XIV, bu
 
 ## 1. High-level architecture and data flow
 
-**Navigation convention.** Use “功能域 + 监控” for top-level monitoring domains. Keep the order 自定义监控 (Custom Monitors), 分组 (Groups), 自身状态监控 (Self Status), 队友监控 (Party Monitors), PvP 监控 (PvP Monitors), 设置 (Settings). Insert new domains immediately before Settings. Place job-specific tools inside their domain. Keep the existing tab IDs, ImGui suffixes, localization keys and serialized names such as `Aura`, `Auras` and `AuraGroup` stable when changing labels.
+**Navigation convention.** See §6.2 for the order and naming rules. Keep the existing tab IDs, ImGui suffixes, localization keys and serialized names such as `Aura`, `Auras` and `AuraGroup` stable when changing labels.
 
 ### 1.1 Separation of concerns
 
@@ -280,7 +280,7 @@ The manifest identifies himarabit as the author, links to the [repository](https
 5. zh-CN labels and CJK rendering in the config window and on bar-mode auras.
 6. Switch between a town, Wolves’ Den Pier and a PvP match with paired groups. Check visibility, no entry sounds and both groups in edit mode.
 
-## PvP monitors on main
+## 5. PvP monitors
 
 - `SamuraiThreat.cs` holds the opt-in settings and a pure EntityId-based tracker. Only `Preferences.Samurai` is shared in a full backup. Existing layout append and partial export semantics apply. Sound paths are stripped. A session never enters configuration.
 - `SamuraiSnapshots.cs` samples the selected player directly on Framework.Update, then supplements the sample from PlayerObjects. Game target classification, hostile-only target eligibility, flags and Kuzushi sources inform the opponent check. Unknown non-allied selections receive a conservative warning in matches and the duel area. The diagnostics panel shows the evidence, live status IDs and local Lumina rows.
@@ -288,3 +288,17 @@ The manifest identifies himarabit as the author, links to the [repository](https
 - Missing observations and expired timers are unsafe. The observer cannot read an enemy LB gauge. A missed instant or an early refill can invalidate estimates. Death does not remove an existing LB timestamp. Only [DutyStarted](https://dalamud.dev/api/Dalamud.Plugin.Services/Interfaces/IDutyState/) in the same non-Den PvP territory can start an opening estimate. Neither zoning nor an already active duty qualifies.
 - IDs checked in the Chinese and English ClassJob, Action and Status sheets. SAM 34, PvP Chiten 29533 (240 tenths, status 1240), Zantetsuken 29537 (instant), Kuzushi 3202. The [PvP job guide](https://na.finalfantasyxiv.com/jobguide/samurai/) documents Chiten. The configurable LB reference is independent of the Action row recast.
 - `PvpEditor.cs` and `SamuraiOverlay.cs` provide independent silent previews, center-relative drag anchors and click-through draw-list effects. Extend the PvP domain with sub-tabs. Keep the Settings navigation item last.
+
+## 6. 长期维护约定
+
+### 6.1 玩家文档与更新日志
+
+- README 正文和 GitHub Release 都写给玩家。每条用一句日常用语讲清改了什么、玩家会看到什么变化或需要做什么。界面名称与插件最新中文文案一致，只有解释改名时才引用旧称。
+- README 先讲功能、安装、命令与上手，再放更新记录和备份迁移。最近 3～5 版按新到旧排列，旧版引导至 GitHub Releases。正式发版时移除测试提示和草稿。
+- 在 `## 更新记录` 下用 `### 四段版本号` 单独起行，按顺序使用 `#### 新增`、`#### 优化`、`#### 修复`、`#### 升级注意`，没有内容的分类省略。发布前先提交文案，脚本按版本提取该段作为 Release 正文。发布后对照两处内容，切勿用提交列表代替玩家说明。
+- 玩家正文和 Release 不放 commit 哈希、类名、方法名、枚举名、JSON 字段名、断言数量、交叉编译过程、SHA256、NuGet 锁文件、NU1004、内部像素公式或本地化键数量。开发校验结果只放交付回复或 README 底部的 `<details>` 开发者折叠区。
+
+### 6.2 导航栏命名与排序
+
+- 监控入口按「功能域 + 监控」命名，一个大类容纳一组相关功能，具体职业或机制放进该类的子区。
+- 当前顺序为「自定义监控 → 分组 → 自身状态监控 → 队友监控 → PvP 监控 → 设置」。新增入口插在「设置」之前，**「设置」永远是最后一项**。调整显示顺序时保留已有页面标识，检查编辑跳转、中文和英文标签。

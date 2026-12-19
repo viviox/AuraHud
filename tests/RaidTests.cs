@@ -119,6 +119,32 @@ internal static class RaidTests
             catch (Exception) { rejected = true; }
             check(rejected, "invalid or unrelated JSON");
         }
+        var fast = new RaidTimeline
+        {
+            Nodes = [
+                new() { Key = "pull", Kind = RaidEvent.Ability, Ids = [1], Time = 1 },
+                new() { Key = "skipped", Time = 10 },
+                new() { Key = "hit", Phase = "P2", Time = 40, Kind = RaidEvent.Ability, Ids = [2] },
+                new() { Key = "twice", Phase = "P2", Time = 60, Kind = RaidEvent.StartsUsing, Ids = [3] },
+                new() { Key = "again", Phase = "P2", Time = 70, Kind = RaidEvent.StartsUsing, Ids = [3] },
+                new() { Key = "unique", Phase = "P2", Time = 80, Kind = RaidEvent.StartsUsing, Ids = [4] },
+                new() { Key = "distant", Phase = "P3", Time = 195, Kind = RaidEvent.StartsUsing, Ids = [5] },
+            ],
+            Cues = [new() { NodeKey = "skipped", Lead = 3 }, new() { NodeKey = "hit", Lead = 5 }]
+        };
+        clock.Reset(fast); clock.Combat(true);
+        check(!clock.Sync(RaidEvent.StartsUsing, 2, remaining: 4), "no speculative sync before first anchor");
+        check(clock.Sync(RaidEvent.Ability, 1), "observed pull");
+        clock.Step(6);
+        int serial = clock.JumpSerial;
+        check(clock.Sync(RaidEvent.StartsUsing, 2, remaining: 4) && clock.Time == 36 &&
+            clock.JumpSerial != serial, "early transition from real cast to resolution");
+        clock.Collect(19, PartyRole.Tank);
+        check(clock.Crossed.Single().NodeKey == "hit", "only still relevant lead cue after skipped cast");
+        Tick(1); check(clock.Crossed.Count == 0, "catch-up once");
+        check(!clock.Sync(RaidEvent.StartsUsing, 3) && !clock.Sync(RaidEvent.StartsUsing, 5), "no ambiguous or distant guess");
+        check(clock.Sync(RaidEvent.StartsUsing, 4) && clock.Time == 80, "unique early cast resync");
+        check(!clock.Sync(RaidEvent.Ability, 2), "ignored stale hit");
         var dsr = Preset("dsr");
         var fru = Preset("fru");
         check(dsr.Territory == 968 && dsr.Nodes.Count == 367 && dsr.Nodes.Count(n => n.Ids.Length != 0) == 224 &&
@@ -130,6 +156,10 @@ internal static class RaidTests
         Tick(4.3f); check(clock.Sync(RaidEvent.Ability, 0x62D4) && clock.Time == 10, "DSR resolution");
         clock.Combat(false); Tick(40); clock.Combat(true);
         check(clock.Sync(RaidEvent.StartsUsing, 0x63C8) && clock.Time == 550, "DSR checkpoint");
+        Tick(160);
+        var p3Start = dsr.Nodes.Single(x => x.Phase == "P3" && x.Name == "灭绝之诗");
+        check(clock.Sync(RaidEvent.Ability, p3Start.Ids.Single()) && clock.Time == p3Start.Time,
+            "DSR early P3 with both transition signals missed");
         clock.Seek(2060); check(clock.Sync(RaidEvent.StartsUsing, 0x63C8) && clock.Time == 550, "DSR time loop");
         clock.Seek(3700); check(clock.Sync(RaidEvent.Ability, 0x71E4) && clock.Time == 4000, "DSR P7");
         clock.Reset(fru); clock.Combat(true); Tick(13);

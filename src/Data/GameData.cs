@@ -25,7 +25,7 @@ public readonly record struct ResolvedPreset(PresetKind Kind, uint Id, string Na
 /// per-ID tables used for preset resolution) are built once on a worker thread, and icon textures are
 /// kept as <see cref="ISharedImmediateTexture"/> references. Names are returned in the game client's language.
 /// </summary>
-public sealed class GameData
+public sealed partial class GameData
 {
     /// <summary>Categories covering more jobs than this (e.g. "All Classes") are not treated as job-specific.</summary>
     private const int JobSpecificMax = 24;
@@ -138,7 +138,7 @@ public sealed class GameData
             {
                 var id = ga.Action.RowId;
                 var name = ga.Name.ExtractText().Trim();
-                if (Probe(name) || id == SprintId)
+                if (LocalAccess.Active && (Probe(name) || id == SprintId))
                     log.Information("AuraHud GeneralAction ID={0} Name={1} IconId={2} ActionId={3}", ga.RowId, name, ga.Icon, id);
                 if (id != 0 && name.Length != 0) general.TryAdd(id, (name, (uint)Math.Max(0, ga.Icon)));
             }
@@ -158,7 +158,7 @@ public sealed class GameData
             {
                 var name = row.Name.ExtractText().Trim();
                 var category = row.ClassJobCategory.RowId;
-                if (Probe(name) || row.RowId == SprintId)
+                if (LocalAccess.Active && (Probe(name) || row.RowId == SprintId))
                     log.Information("AuraHud Action ID={0} Name={1} IconId={2} IsPlayerAction={3} IsPvP={4} ClassJobCategory={5}",
                         row.RowId, name, row.Icon, row.IsPlayerAction, row.IsPvP, category);
                 var common = general.TryGetValue(row.RowId, out var ga) || row.RowId == SprintId;
@@ -342,9 +342,11 @@ public sealed class GameData
     }
     public uint StatusIcon(uint id) => id == 0 ? 0 : StatusDetails(id).Icon;
 
+#if AURAHUD_ADMIN
     private string? samuraiRows;
     internal string SamuraiSheetRows()
     {
+        if (!LocalAccess.Active) return "";
         if (samuraiRows != null) return samuraiRows;
         try
         {
@@ -367,6 +369,7 @@ public sealed class GameData
         }
     }
 
+#endif
     internal string RaidDutyName(uint id)
     {
         try

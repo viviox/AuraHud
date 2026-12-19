@@ -23,6 +23,14 @@ public sealed class RaidNode
         Kind == RaidEvent.Dialogue && string.IsNullOrWhiteSpace(Phrase) ||
         Kind is RaidEvent.Ability or RaidEvent.StartsUsing or RaidEvent.GainsEffect or RaidEvent.Cancel && Ids.Length == 0;
 
+    internal RaidNode Project(float time, float? jump)
+    {
+        var copy = (RaidNode)MemberwiseClone();
+        copy.Time = time;
+        copy.Jump = jump;
+        return copy;
+    }
+
     public bool Matches(RaidEvent type, uint id, string text) =>
         Kind == type && !NeedsAnchor && (type == RaidEvent.Dialogue
             ? text.Contains(Phrase, StringComparison.OrdinalIgnoreCase)
@@ -39,6 +47,13 @@ public sealed class RaidCue
     public uint Job, IconId;
     public RaidIcon Icon;
     public SoundConfig Sound = new();
+    internal RaidCue Project(float time)
+    {
+        var copy = (RaidCue)MemberwiseClone();
+        copy.Time = time;
+        return copy;
+    }
+
     public bool Allows(uint job, PartyRole role) => Enabled &&
         (Job != 0 ? job == Job : Role == PartyRole.Any || Role == role);
 }
@@ -54,6 +69,67 @@ public sealed class RaidTimeline
     public int Rows = 5;
     [JsonProperty(Required = Required.Always)] public List<RaidNode> Nodes = new();
     public List<RaidCue> Cues = new();
+
+    // A local instance is always re-keyed on import. The base UUID is portable.
+    public Guid BaseId;
+    [JsonIgnore] public Guid Identity => BaseId == Guid.Empty ? Id : BaseId;
+    public List<CalloutDoc> Plans = new();
+    public bool ShowPlans = true, KeepCues;
+    public string ActivePlanName = CalloutDoc.DefaultName;
+    public string SelectedJob = "";
+    public bool ReferenceCues;
+
+    internal bool SameBase(RaidTimeline other) =>
+        other.Identity == Identity && other.Territory == Territory && Nodes.Count == other.Nodes.Count &&
+        Nodes.Zip(other.Nodes).All(pair =>
+        {
+            var (a, b) = pair;
+            return a.Key == b.Key && a.Time == b.Time && a.Name == b.Name && a.Phase == b.Phase &&
+                a.Kind == b.Kind && a.Ids.SequenceEqual(b.Ids) && a.Phrase == b.Phrase && a.Hidden == b.Hidden &&
+                a.Duration == b.Duration && a.Before == b.Before && a.After == b.After &&
+                a.Jump == b.Jump && a.Force == b.Force;
+        });
+
+    internal bool IsActive(CalloutDoc doc) => doc.Matches(this) && doc.NameKey() == ActivePlanName;
+    internal CalloutDoc? FindPlan(string name, string job) =>
+        Plans.Find(p => p.NameKey() == name && p.job == job);
+
+    internal void SelectPlan(string name, string job)
+    {
+        ActivePlanName = name;
+        SelectedJob = job;
+    }
+
+    internal void RestoreSelection()
+    {
+        // An explicitly selected blank default is valid even if only named jobs have been imported.
+        if (Plans.Count > 0 && !Plans.Exists(IsActive) &&
+            (ActivePlanName != CalloutDoc.DefaultName || string.IsNullOrEmpty(SelectedJob)))
+            ActivePlanName = Plans[0].NameKey();
+        if (Plans.Count == 0) ActivePlanName = CalloutDoc.DefaultName;
+        if (SelectedJob is not { Length: 3 } || !SelectedJob.All(char.IsAsciiLetterUpper)) SelectedJob = "";
+    }
+
+    public bool Covers(string key, string job, bool ignore)
+    {
+        if (KeepCues || !ShowPlans || key.Length == 0) return false;
+        foreach (var plan in Plans)
+            if (IsActive(plan) && (ignore || plan.job == "ALL" || plan.job == job))
+                foreach (var item in plan.items)
+                    if (item.k == key) return true;
+        return false;
+    }
+
+
+    internal RaidTimeline Project(List<RaidNode> nodes, List<RaidCue> cues)
+    {
+        var copy = (RaidTimeline)MemberwiseClone();
+        copy.Nodes = nodes;
+        copy.Cues = cues;
+        copy.byKey = null;
+        copy.indexed = null;
+        return copy;
+    }
 
     private Dictionary<string, RaidNode>? byKey;
     private List<RaidNode>? indexed;
@@ -72,6 +148,7 @@ public sealed class RaidTimeline
     public void ReplaceBase(RaidTimeline next)
     {
         if (Territory != next.Territory) throw new InvalidDataException();
+        if (Plans.Count > 0 && Identity != next.Identity) throw new InvalidDataException("tid");
         var incoming = next.Nodes.ToDictionary(n => n.Key);
         var counts = next.Nodes.GroupBy(n => n.Key.Split('#')[0]).ToDictionary(g => g.Key, g => g.Count());
         foreach (var group in Nodes.GroupBy(n => n.Key.Split('#')[0]))
@@ -93,6 +170,7 @@ public sealed class RaidTimeline
                 node.Patched = true;
             }
         }
+        BaseId = next.Identity;
         Nodes = next.Nodes;
         Source = next.Source;
     }
@@ -101,7 +179,16 @@ public sealed class RaidTimeline
     {
         if (Territory == 0 || Nodes == null || Cues == null || Nodes.Count > 10000 || Cues.Count > 2000)
             throw new InvalidDataException();
+        if (!LocalAccess.Visible(this)) throw new InvalidDataException();
+        if (LocalAccess.Practice(this)) Enabled = false;
+        BaseId = Identity;
         Id = Guid.NewGuid();
+        Plans ??= new();
+        var jobs = new HashSet<(string, string)>();
+        foreach (var plan in Plans)
+        {
+            if (plan == null || !jobs.Add((plan.NameKey(), plan.job))) throw new InvalidDataException();
+        }
         Name ??= "";
         Source ??= "";
         Rows = Math.Clamp(Rows, 1, 15);
@@ -119,6 +206,8 @@ public sealed class RaidTimeline
             if (n.Jump.HasValue) Valid(n.Jump.Value);
         }
         Nodes = Nodes.OrderBy(n => n.Time).ToList();
+        foreach (var plan in Plans) plan.Validate(this, false);
+        RestoreSelection();
         foreach (var c in Cues)
         {
             if (c == null || !Enum.IsDefined(c.Role) || !Enum.IsDefined(c.Icon)) throw new InvalidDataException();
@@ -141,7 +230,11 @@ internal static class RaidIO
 
     public static string Export(RaidTimeline chart)
     {
-        var result = JsonConvert.SerializeObject(chart, AuraIO.ShareSettings);
+        if (!LocalAccess.Visible(chart)) throw new InvalidDataException();
+        var portable = Newtonsoft.Json.Linq.JObject.FromObject(chart, JsonSerializer.Create(AuraIO.ShareSettings));
+        portable["Id"] = chart.Identity;
+        portable.Remove(nameof(chart.BaseId));
+        var result = portable.ToString(Formatting.None);
         CheckSize(result);
         return result;
     }
@@ -153,7 +246,8 @@ internal static class RaidIO
         {
             TypeNameHandling = TypeNameHandling.None, MaxDepth = 32, MetadataPropertyHandling = MetadataPropertyHandling.Ignore,
         });
-        if (chart == null) throw new InvalidDataException();
+        if (chart == null || chart.Id == Guid.Empty) throw new InvalidDataException();
+        chart.BaseId = chart.Id;
         chart.PrepareImport();
         return chart;
     }
@@ -285,6 +379,7 @@ internal static class RaidParser
         if (chart.Nodes.Count == 0) throw new InvalidDataException();
         foreach (var n in chart.Nodes) n.Hidden = hide.Contains(n.Name);
         chart.PrepareImport();
+        chart.BaseId = Guid.Empty;
         return chart;
     }
 }

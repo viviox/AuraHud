@@ -6,24 +6,28 @@ namespace AuraHud;
 public sealed partial class OverlayRenderer
 {
     private readonly Guid samWarningId = Guid.NewGuid(), samTagId = Guid.NewGuid();
-    private SamuraiView preview;
-    private float previewUntil;
+    private SamuraiView preview = default;
+    private float previewUntil = 0;
     internal bool SamuraiPreviewing => cfg.Unlocked || engine.Now < previewUntil;
     private SamuraiView lastTag;
     private UiLanguage tagLanguage;
     private string lbLabel = "", chitenLabel = "";
     private readonly SamuraiCues samuraiCues = new();
 
+#if AURAHUD_ADMIN
+    internal void StopTools() { preview = default; previewUntil = 0; }
     internal void PreviewSamurai(SamuraiLevel level, bool active = false)
     {
+        if (!LocalAccess.Active) return;
         preview = SamuraiView.Preview(level, active);
         previewUntil = level == SamuraiLevel.Hidden ? 0 : engine.Now + 6;
     }
 
+#endif
     private void DrawSamurai(ImDrawListPtr dl, float t, bool editing)
     {
         var s = cfg.Samurai;
-        bool testing = engine.Now < previewUntil;
+        bool testing = LocalAccess.Active && engine.Now < previewUntil;
         var view = testing ? preview : engine.Samurai;
         if (editing && !testing && s.Enabled) view = SamuraiView.Preview(SamuraiLevel.Lethal, false);
         if (!editing && !testing && cfg.Enabled && s.Enabled)

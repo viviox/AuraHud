@@ -38,13 +38,16 @@ public sealed unsafe partial class TriggerEngine
     internal SamuraiView Samurai { get; private set; }
     internal int SamuraiCount => samurai.Count;
 
+#if AURAHUD_ADMIN
     internal SamuraiDiagnostics? RequestSamuraiDiagnostics()
     {
+        if (!LocalAccess.Active) return null;
         if (Now > diagnosticsUntil) diagnostics = null;
         diagnosticsUntil = Now + .5f;
         return diagnostics;
     }
 
+#endif
     internal void ClearSamurai()
     {
         samurai.Clear();
@@ -77,7 +80,7 @@ public sealed unsafe partial class TriggerEngine
         bool pvp = client.IsPvP, den = !client.IsPvPExcludingDen;
         bool enabled = cfg.Enabled && c.Loaded(pvp, !den);
         uint area = client.TerritoryType;
-        var debug = Now <= diagnosticsUntil ? new SamuraiDiagnostics
+        var debug = LocalAccess.Active && Now <= diagnosticsUntil ? new SamuraiDiagnostics
         {
             Area = area, Pvp = pvp, ExcludingDen = !den,
             DuelArea = condition[ConditionFlag.InDuelingArea],

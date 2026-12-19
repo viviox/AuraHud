@@ -25,24 +25,29 @@ public sealed partial class ConfigWindow
         if (ImGui.Button(Loc.T("sam.clear") + "##clear")) engine.ClearSamurai();
         ImGui.TextWrapped(Loc.T("sam.hint"));
         ImGui.TextDisabled(Loc.TF("sam.tracked", engine.SamuraiCount));
-        if (ImGui.CollapsingHeader(Loc.T("sam.debug") + "##samDebug")) DrawSamuraiDiagnostics();
-        ImGui.Separator();
+#if AURAHUD_ADMIN
+        if (LocalAccess.Active)
+        {
+            if (ImGui.CollapsingHeader(Loc.T("sam.debug") + "##samDebug")) DrawSamuraiDiagnostics();
+            ImGui.Separator();
 
-        ImGui.TextUnformatted(Loc.T("sam.preview"));
-        if (ImGui.Button(Loc.T("sam.lethal") + "##lethal")) overlay.PreviewSamurai(SamuraiLevel.Lethal);
-        ImGui.SameLine();
-        if (ImGui.Button(Loc.T("sam.kuzushi") + "##kuzushi")) overlay.PreviewSamurai(SamuraiLevel.Kuzushi);
-        ImGui.SameLine();
-        if (ImGui.Button(Loc.T("sam.silent") + "##silent")) overlay.PreviewSamurai(SamuraiLevel.Green, true);
-        if (ImGui.Button(Loc.T("sam.red") + "##red")) overlay.PreviewSamurai(SamuraiLevel.Red);
-        ImGui.SameLine();
-        if (ImGui.Button(Loc.T("sam.yellow") + "##yellow")) overlay.PreviewSamurai(SamuraiLevel.Yellow);
-        ImGui.SameLine();
-        if (ImGui.Button(Loc.T("sam.green") + "##green")) overlay.PreviewSamurai(SamuraiLevel.Green);
-        ImGui.SameLine();
-        if (ImGui.Button(Loc.T("sam.stop") + "##stop")) overlay.PreviewSamurai(SamuraiLevel.Hidden);
-        ImGui.Separator();
+            ImGui.TextUnformatted(Loc.T("sam.preview"));
+            if (ImGui.Button(Loc.T("sam.lethal") + "##lethal")) overlay.PreviewSamurai(SamuraiLevel.Lethal);
+            ImGui.SameLine();
+            if (ImGui.Button(Loc.T("sam.kuzushi") + "##kuzushi")) overlay.PreviewSamurai(SamuraiLevel.Kuzushi);
+            ImGui.SameLine();
+            if (ImGui.Button(Loc.T("sam.silent") + "##silent")) overlay.PreviewSamurai(SamuraiLevel.Green, true);
+            if (ImGui.Button(Loc.T("sam.red") + "##red")) overlay.PreviewSamurai(SamuraiLevel.Red);
+            ImGui.SameLine();
+            if (ImGui.Button(Loc.T("sam.yellow") + "##yellow")) overlay.PreviewSamurai(SamuraiLevel.Yellow);
+            ImGui.SameLine();
+            if (ImGui.Button(Loc.T("sam.green") + "##green")) overlay.PreviewSamurai(SamuraiLevel.Green);
+            ImGui.SameLine();
+            if (ImGui.Button(Loc.T("sam.stop") + "##stop")) overlay.PreviewSamurai(SamuraiLevel.Hidden);
+            ImGui.Separator();
 
+        }
+#endif
         ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X * .52f);
         Check(Loc.T("sam.low") + "##low", ref s.LowFlash);
         Check(Loc.T("sam.always") + "##always", ref s.WarnDuringCooldown);
@@ -81,8 +86,10 @@ public sealed partial class ConfigWindow
         ImGui.PopID();
     }
 
+#if AURAHUD_ADMIN
     private void DrawSamuraiDiagnostics()
     {
+        if (!LocalAccess.Active) return;
         var d = engine.RequestSamuraiDiagnostics();
         if (d == null) return;
         var v = engine.Samurai;
@@ -119,4 +126,5 @@ public sealed partial class ConfigWindow
         ImGui.TextUnformatted(Loc.T("sam.sheets"));
         ImGui.TextUnformatted(data.SamuraiSheetRows());
     }
+#endif
 }

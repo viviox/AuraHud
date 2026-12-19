@@ -266,7 +266,9 @@ public sealed class Configuration : IPluginConfiguration
     public List<StatusBarConfig> StatusBars = new();
     public List<PartyAlertConfig> PartyAlerts = new();
     public SamuraiConfig Samurai = new();
+    public CardSettings Cards = new();
     public List<RaidTimeline> Timelines = new();
+    public Guid SelectedTimelineId;
     [JsonIgnore] public Guid? SelectedParty;
     [JsonIgnore] public Guid? SelectedBar;
 
@@ -344,6 +346,7 @@ public static class AuraIO
 
     public sealed class Bundle
     {
+        public Guid SelectedTimelineId;
         public List<RaidTimeline> Timelines = new();
         public List<StatusBarConfig> StatusBars = new();
         public List<PartyAlertConfig> PartyAlerts = new();
@@ -358,6 +361,7 @@ public static class AuraIO
             if (target.Auras.Count == 0 && target.Groups.Count == 0 && target.StatusBars.Count == 0 &&
                 target.PartyAlerts.Count == 0 && target.Timelines.Count == 0 && Settings is { } s)
             {
+                target.SelectedTimelineId = SelectedTimelineId;
                 target.Enabled = s.Enabled;
                 target.Language = s.Language;
                 target.SnapToGrid = s.SnapToGrid;
@@ -371,8 +375,9 @@ public static class AuraIO
             target.Auras.AddRange(Auras);
             target.StatusBars.AddRange(StatusBars);
             target.PartyAlerts.AddRange(PartyAlerts);
-            foreach (var chart in Timelines)
+            foreach (var chart in Timelines.Where(LocalAccess.Visible))
             {
+                if (LocalAccess.Practice(chart)) chart.Enabled = false;
                 if (target.Timelines.Exists(t => t.Enabled && t.Territory == chart.Territory)) chart.Enabled = false;
                 target.Timelines.Add(chart);
             }
@@ -391,7 +396,9 @@ public static class AuraIO
             bundle.Groups.AddRange(cfg.Groups); // includes empty groups in their saved order
             bundle.StatusBars.AddRange(cfg.StatusBars);
             bundle.PartyAlerts.AddRange(cfg.PartyAlerts);
-            bundle.Timelines.AddRange(cfg.Timelines);
+            bundle.Timelines.AddRange(cfg.Timelines.Where(LocalAccess.Visible));
+            if (bundle.Timelines.Exists(t => t.Id == cfg.SelectedTimelineId))
+                bundle.SelectedTimelineId = cfg.SelectedTimelineId;
             bundle.Settings = new Preferences
             {
                 Samurai = cfg.Samurai,
@@ -436,13 +443,21 @@ public static class AuraIO
                 if (output.Length > MaxDecompressedBytes) { error = "Import data too large."; return false; }
             }
 
-            bundle = JsonConvert.DeserializeObject<Bundle>(Encoding.UTF8.GetString(output.ToArray()),
+            var raw = Encoding.UTF8.GetString(output.ToArray());
+            using var envelope = System.Text.Json.JsonDocument.Parse(raw);
+            if (envelope.RootElement.TryGetProperty("tid", out _) || envelope.RootElement.TryGetProperty("items", out _))
+            { error = "Use Raid Monitors for AH1 callouts."; return false; }
+            bundle = JsonConvert.DeserializeObject<Bundle>(raw,
                 new JsonSerializerSettings { TypeNameHandling = TypeNameHandling.None });
             if (bundle?.Groups is null || bundle.Auras is null) { error = "Invalid import."; return false; }
 
             var map = new Dictionary<Guid, Guid>();
             bundle.Timelines ??= new();
+            bundle.Timelines.RemoveAll(t => !LocalAccess.Visible(t));
+            var selectedId = bundle.SelectedTimelineId;
+            var selected = bundle.Timelines.Find(t => t.Id == selectedId);
             foreach (var chart in bundle.Timelines) chart.PrepareImport();
+            bundle.SelectedTimelineId = selected?.Id ?? Guid.Empty;
             if (bundle.Settings?.Samurai is { } samurai)
             {
                 samurai.LethalSound = ImportedSound(samurai.LethalSound);

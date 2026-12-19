@@ -17,15 +17,43 @@ public sealed unsafe partial class TriggerEngine
     internal readonly RaidClock Raid = new();
     internal readonly RaidHistory RaidLog = new();
     internal readonly List<RaidPulse> Pulses = new();
-    internal RaidTimeline? EditingRaid, Simulation;
-    internal float RaidSpeed = 1;
-    internal bool RaidPaused;
+    internal RaidTimeline? EditingRaid;
+    internal RaidTimeline? Simulation { get; private set; }
+
     internal uint RaidJob;
     internal PartyRole RaidRole;
-    internal RaidTimeline? PreviewChart;
-    internal bool RaidPreview => Simulation != null || PreviewChart != null;
+#if AURAHUD_ADMIN
+    internal float RaidSpeed = 1;
+    internal bool RaidPaused, IgnoreSimJob;
+    internal RaidReplay? Replay { get; private set; }
+    internal bool CanSimulate => LocalAccess.Active && cfg.Enabled && !condition[ConditionFlag.InCombat];
+    internal void StopTools()
+    {
+        if (Simulation != null) { ResetRaid(); Raid.Reset(); }
+        IgnoreSimJob = false;
+        RaidSpeed = 1;
+        diagnosticsUntil = -1;
+        diagnostics = null;
+        if (EditingRaid != null && LocalAccess.Practice(EditingRaid)) EditingRaid = null;
+    }
+#endif
+    internal bool RaidPreview => Simulation != null;
+
+    internal string PlayerJob => liveJob;
+    private string liveJob = "";
+
+    internal void RefreshPlan(RaidTimeline chart)
+    {
+        if (RaidPreview) { ResetRaid(); return; }
+        if (Raid.Chart != chart) return;
+        Pulses.Clear();
+        lastCue.Clear();
+        Raid.ChangePlan();
+    }
+    private uint liveJobId;
+    private PartyRole liveRole;
     private uint raidArea;
-    private float lastRaidTick, nextRaidPoll, previewEnd;
+    private float lastRaidTick, nextRaidPoll;
     private bool raidError, baseline;
     private volatile bool raidDutyReset;
     private readonly Dictionary<Guid, float> lastCue = new();
@@ -36,7 +64,7 @@ public sealed unsafe partial class TriggerEngine
     private readonly Queue<uint> sequenceOrder = new();
     private readonly Queue<string> raidLines = new();
     private readonly List<IBattleChara> raidActors = new(32);
-    private readonly HashSet<uint> localEffects = new();
+    private HashSet<uint> localEffects = new(), currentEffects = new();
     private int poll;
     private sealed class BossSample
     {
@@ -66,43 +94,59 @@ public sealed unsafe partial class TriggerEngine
 
     internal void ResetRaid(bool manual = true)
     {
-        Simulation = PreviewChart = null;
+        Simulation = null;
+#if AURAHUD_ADMIN
+        Replay = null;
+        RaidPaused = false;
+#endif
+        Raid.JobName = liveJob;
+        Raid.IgnoreJob = false;
+        RaidJob = liveJobId;
+        RaidRole = liveRole;
         bool combat = condition[ConditionFlag.InCombat];
         Raid.Reset(Raid.Chart, combat && !manual);
         Pulses.Clear();
         lastCue.Clear();
         ClearRaidSamples();
         lastRaidTick = Now;
-        RaidPaused = false;
     }
 
     private void ClearRaidSamples()
     {
+        RaidLog.ResetDedup();
         bosses.Clear(); sequences.Clear(); sequenceOrder.Clear(); localEffects.Clear();
         lock (raidLines) raidLines.Clear();
         baseline = true;
         nextRaidPoll = 0;
     }
 
-    internal void SimulateRaid(RaidTimeline chart, float time, bool paused)
+#if AURAHUD_ADMIN
+    internal void SimulateRaid(RaidTimeline chart, float time, bool paused, string job, RaidReplay? replay = null)
     {
+        if (!CanSimulate) return;
         ResetRaid();
         Simulation = chart;
+        Replay = replay;
         raidArea = client.TerritoryType;
         Raid.Reset(chart);
-        Raid.Seek(time, time == 0);
+        Raid.JobName = job;
+        if (JobData.FindAbbr(job) is { } info)
+        {
+            RaidJob = info.Id;
+            RaidRole = info.Role switch
+            {
+                JobRole.Tank => PartyRole.Tank,
+                JobRole.Healer => PartyRole.Healer,
+                _ => PartyRole.Dps
+            };
+        }
+        Raid.IgnoreJob = replay == null && IgnoreSimJob;
+        if (replay != null) replay.Seek(Raid, time, RaidJob, RaidRole);
+        else Raid.Seek(time, time == 0);
         RaidPaused = paused;
     }
 
-    internal void PreviewRaid(RaidTimeline chart, RaidCue cue)
-    {
-        PreviewChart = chart;
-        previewEnd = Now + 3;
-        Pulses.RemoveAll(p => p.Cue == cue);
-        Pulses.Add(new(cue, previewEnd));
-        sound.TryAlert(cue.Sound, Now);
-    }
-
+#endif
     private void UpdateRaid(IPlayerCharacter? self, bool loading)
     {
         if (cfg.Timelines.Count == 0 && Raid.Chart == null && !RaidPreview) return;
@@ -115,7 +159,9 @@ public sealed unsafe partial class TriggerEngine
         }
         for (int i = Pulses.Count - 1; i >= 0; --i)
             if (Pulses[i].Until <= now) Pulses.RemoveAt(i);
-        if (now >= previewEnd) PreviewChart = null;
+#if AURAHUD_ADMIN
+        if (Simulation != null && !CanSimulate) ResetRaid();
+#endif
         if (raidArea != client.TerritoryType || !cfg.Enabled)
         {
             if (Raid.Chart != null || RaidPreview) { ResetRaid(false); Raid.Reset(); }
@@ -124,17 +170,28 @@ public sealed unsafe partial class TriggerEngine
         }
         if (loading || self == null) return;
         var job = self.ClassJob;
-        if (RaidJob != job.RowId)
+        if (liveJobId != job.RowId)
         {
-            RaidJob = job.RowId;
-            RaidRole = job.ValueNullable is { } j ? PartyMemberInfo.FromRow(j.Role) : PartyRole.Any;
-            Pulses.Clear();
+            liveJobId = job.RowId;
+            liveJob = JobData.Find(liveJobId)?.Abbr ?? "";
+            liveRole = job.ValueNullable is { } j ? PartyMemberInfo.FromRow(j.Role) : PartyRole.Any;
+            if (Simulation == null)
+            {
+                Raid.JobName = liveJob;
+                RaidJob = liveJobId;
+                RaidRole = liveRole;
+                Pulses.Clear();
+            }
         }
+        int beforeJump = Raid.JumpSerial;
+#if AURAHUD_ADMIN
+        Raid.IgnoreJob = Simulation != null && Replay == null && IgnoreSimJob;
+#endif
         if (Simulation == null)
         {
             RaidTimeline? chart = null;
             foreach (var candidate in cfg.Timelines)
-                if (candidate.Enabled && candidate.Territory == raidArea) { chart = candidate; break; }
+                if (LocalAccess.Live(candidate) && candidate.Territory == raidArea) { chart = candidate; break; }
             if (chart != Raid.Chart)
             {
                 ClearRaidSamples();
@@ -146,9 +203,7 @@ public sealed unsafe partial class TriggerEngine
             Raid.Combat(condition[ConditionFlag.InCombat]);
             if (!Raid.Running) return;
             if (!wasRunning) { ClearRaidSamples(); dt = 0; }
-            Raid.Advance(dt, RaidJob, RaidRole);
-            DeliverRaidCues(now);
-            // Re-evaluate the small interval crossed by positive anchor corrections.
+            Raid.Step(dt);
             lock (raidLines)
                 while (raidLines.TryDequeue(out var line)) RecordRaid(RaidEvent.Dialogue, 0, line);
             if (now >= nextRaidPoll)
@@ -156,21 +211,47 @@ public sealed unsafe partial class TriggerEngine
                 nextRaidPoll = now + .08f;
                 SampleRaid(self, now);
             }
-            Raid.Advance(0, RaidJob, RaidRole);
+            Raid.Collect(RaidJob, RaidRole);
         }
+#if AURAHUD_ADMIN
         else
         {
-            if (RaidPaused) return;
-            Raid.Advance(dt * RaidSpeed, RaidJob, RaidRole);
+            if (Replay is { Complete: true })
+            {
+                Raid.Cards.Active.Clear();
+                Pulses.Clear();
+                return;
+            }
+            if (RaidPaused)
+            {
+                Raid.Cards.Sample(Raid.View ?? Simulation, Raid.Display, Raid.JobName, Raid.IgnoreJob, false, Replay?.Position);
+                return;
+            }
+            if (Replay != null) Replay.Advance(Raid, dt * RaidSpeed, RaidJob, RaidRole);
+            else Raid.Advance(dt * RaidSpeed, RaidJob, RaidRole);
         }
+        float? audioTime = Simulation == null ? now : Replay?.Position;
+#else
+        float? audioTime = now;
+#endif
+        if (beforeJump != Raid.JumpSerial) Pulses.Clear();
         DeliverRaidCues(now);
+        if (Raid.View is { } active)
+        {
+            Raid.Cards.Sample(active, Raid.Display, Raid.JobName, Raid.IgnoreJob, !cfg.Unlocked || Simulation != null,
+                audioTime);
+            foreach (var key in Raid.Cards.Ticks)
+                if (cfg.Cards.Slots.TryGetValue(key, out var slot)) sound.TryAlert(slot, now);
+        }
     }
 
     private void DeliverRaidCues(float now)
     {
         if (cfg.Unlocked && Simulation == null) return;
+        if (Raid.Chart?.ReferenceCues != true) return;
         foreach (var cue in Raid.Crossed)
         {
+            if (Raid.Chart?.Covers(cue.NodeKey, Raid.JobName, Raid.IgnoreJob) == true) continue;
             Pulses.Add(new(cue, now + 3));
             if (cue.Sound.Source != SoundSource.None &&
                 (!lastCue.TryGetValue(cue.Id, out float then) || now - then >= cue.Sound.MinInterval))
@@ -180,10 +261,11 @@ public sealed unsafe partial class TriggerEngine
         }
     }
 
-    private void RecordRaid(RaidEvent kind, uint id, string text = "")
+    private void RecordRaid(RaidEvent kind, uint id, string text = "", float remaining = 0, float elapsed = 0)
     {
         if (!RaidLog.Record(kind, id, text, Raid.Time, Now, raidArea)) return;
-        Raid.Sync(kind, id, text);
+        Raid.Sync(kind, id, text, remaining, elapsed);
+        if (Raid.Chart is { } chart) Raid.Cards.Observe(chart, kind, id, remaining, Now);
     }
 
     private void RaidAbility(uint sequence, uint action)
@@ -192,6 +274,19 @@ public sealed unsafe partial class TriggerEngine
         sequenceOrder.Enqueue(sequence);
         if (sequenceOrder.Count > 512) sequences.Remove(sequenceOrder.Dequeue());
         if (!baseline) RecordRaid(RaidEvent.Ability, action);
+    }
+
+    private static bool IsRaidEffect(RaidTimeline chart, uint id)
+    {
+        foreach (var node in chart.Nodes)
+            if (node.Matches(RaidEvent.GainsEffect, id, "")) return true;
+        foreach (var plan in chart.Plans)
+        {
+            if (!chart.IsActive(plan)) continue;
+            foreach (var item in plan.items)
+                if (item.ev is { type: "status" } ev && Array.IndexOf(ev.ids, id) >= 0) return true;
+        }
+        return false;
     }
 
     private void SampleRaid(IPlayerCharacter self, float now)
@@ -218,7 +313,7 @@ public sealed unsafe partial class TriggerEngine
                 {
                     if (state.Cast != 0 && state.Remaining > now - state.Sampled + .35f)
                         RecordRaid(RaidEvent.Cancel, state.Cast);
-                    if (cast != 0) RecordRaid(RaidEvent.StartsUsing, cast);
+                    if (cast != 0) RecordRaid(RaidEvent.StartsUsing, cast, remaining: actor.TotalCastTime - elapsed, elapsed: elapsed);
                 }
                 state.Cast = cast;
                 state.CastTime = elapsed;
@@ -251,18 +346,15 @@ public sealed unsafe partial class TriggerEngine
             }
             // Some anchors describe an effect gained by the local player (e.g. FRU rewind).
             var own = self.StatusList;
-            foreach (var node in Raid.Chart!.Nodes)
+            currentEffects.Clear();
+            for (int i = 0; i < own.Length; ++i)
             {
-                if (node.Kind != RaidEvent.GainsEffect) continue;
-                foreach (uint id in node.Ids)
-                {
-                    bool present = false;
-                    for (int i = 0; i < own.Length; ++i)
-                        if (own[i]?.StatusId == id) { present = true; break; }
-                    if (!present) localEffects.Remove(id);
-                    else if (localEffects.Add(id) && !baseline) RecordRaid(RaidEvent.GainsEffect, id);
-                }
+                if (own[i] is not { StatusId: > 0 } effect) continue;
+                uint id = effect.StatusId;
+                if (!currentEffects.Add(id) || localEffects.Contains(id) || baseline) continue;
+                if (IsRaidEffect(Raid.Chart!, id)) RecordRaid(RaidEvent.GainsEffect, id);
             }
+            (localEffects, currentEffects) = (currentEffects, localEffects);
             staleBosses.Clear();
             foreach (var entry in bosses)
                 if (entry.Value.Poll != poll) staleBosses.Add(entry.Key);

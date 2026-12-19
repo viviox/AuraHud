@@ -18,6 +18,9 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] private static IObjectTable ObjectTable { get; set; } = null!;
     [PluginService] private static ITargetManager TargetManager { get; set; } = null!;
     [PluginService] private static IDataManager DataManager { get; set; } = null!;
+#if AURAHUD_ADMIN
+    [PluginService] private static ITextureReadbackProvider Readback { get; set; } = null!;
+#endif
     [PluginService] private static ITextureProvider TextureProvider { get; set; } = null!;
     [PluginService] private static ICondition Condition { get; set; } = null!;
     [PluginService] private static IPartyList PartyList { get; set; } = null!;
@@ -47,7 +50,13 @@ public sealed class Plugin : IDalamudPlugin
         Loc.Apply(config.Language, ClientState.ClientLanguage);
 
         fonts = new FontManager(PluginInterface, Log);
+        foreach (var t in config.Timelines.Where(LocalAccess.Practice)) t.Enabled = false;
+#if AURAHUD_ADMIN
+        LocalAccess.Initialize(Path.Combine(PluginInterface.ConfigDirectory.FullName, "local-access.hash"));
+        gameData = new GameData(DataManager, TextureProvider, Log) { Readback = Readback, ExportRoot = Path.Combine(PluginInterface.ConfigDirectory.FullName, "web_export") };
+#else
         gameData = new GameData(DataManager, TextureProvider, Log);
+#endif
         sound = new SoundService(Log);
         engine = new TriggerEngine(config, gameData, sound, Framework, ObjectTable, TargetManager, Condition, JobGauges, ClientState, Log, PartyList, DutyState, Chat);
         overlay = new OverlayRenderer(config, engine, gameData, fonts);
@@ -56,10 +65,13 @@ public sealed class Plugin : IDalamudPlugin
             () => ClientState.ClientLanguage,
             () => ObjectTable.LocalPlayer?.ClassJob.RowId ?? 0u);
         windows.AddWindow(configWindow);
+#if AURAHUD_ADMIN
+        LocalAccess.OnLock = configWindow.LeaveTools;
+#endif
 
         CommandManager.AddHandler(Command, new CommandInfo(OnCommand)
         {
-            HelpMessage = "/aurahud - settings | unlock - toggle edit layout | lock - leave edit layout | toggle - enable/disable overlay | tlreset - reset timeline",
+            HelpMessage = LocalAccess.Help,
         });
 
         PluginInterface.UiBuilder.Draw += Draw;
@@ -78,6 +90,9 @@ public sealed class Plugin : IDalamudPlugin
 
     private void OnCommand(string command, string args)
     {
+#if AURAHUD_ADMIN
+        if (LocalAccess.Command(args)) return;
+#endif
         switch (args.Trim().ToLowerInvariant())
         {
             case "tlreset":
@@ -93,7 +108,7 @@ public sealed class Plugin : IDalamudPlugin
                 config.Enabled = !config.Enabled;
                 config.Save();
                 break;
-            default:
+            case "":
                 ToggleConfig();
                 break;
         }
@@ -101,6 +116,10 @@ public sealed class Plugin : IDalamudPlugin
 
     public void Dispose()
     {
+#if AURAHUD_ADMIN
+        LocalAccess.Lock();
+        LocalAccess.OnLock = null;
+#endif
         PluginInterface.UiBuilder.Draw -= Draw;
         PluginInterface.UiBuilder.OpenConfigUi -= ToggleConfig;
         PluginInterface.UiBuilder.OpenMainUi -= ToggleConfig;

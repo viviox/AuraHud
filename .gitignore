@@ -47,3 +47,19 @@ AuraHud*.json.bak
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+local-access.hash
+artifacts/Phase2/
+
+# Server secrets, virtual environments, database and local diagnostics
+deploy.env
+logs/
+.venv/
+server/runtime/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.p12

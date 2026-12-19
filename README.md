@@ -3,10 +3,10 @@
 AuraHud 把《最终幻想 XIV》里你最关心的战斗提醒放到视线附近，让你少盯技能栏和状态栏。
 
 - **自定义监控**　用图标、进度条或声音提醒技能冷却、充能、增益、目标减益和职业量谱变化。
-- **即将就绪提醒组**　快转好的技能按出现顺序排队，提醒结束后自动让位。
 - **自身状态监控**　把增益和减益分成两行，鼠标悬停就能看说明。
 - **队友监控**　只在小队有人需要驱散、急救或注意易伤时显示提醒。
 - **PvP 监控**　选中敌方武士时留意地天和斩铁剑，也可以让不同监控组随 PvE、PvP 场景自动切换。
+- **高难监控**　导入个人提醒，按职业查看倒数和技能图标。
 
 ## 安装与更新
 
@@ -38,7 +38,27 @@ https://raw.githubusercontent.com/viviox/AuraHud/main/pluginmaster.json
 
 ## 更新记录
 
-这里列出最近三版，完整历史见 [GitHub Releases](https://github.com/viviox/AuraHud/releases)。
+这里列出最近四版，完整历史见 [GitHub Releases](https://github.com/viviox/AuraHud/releases)。
+
+### 1.0.2.0
+
+#### 新增
+
+- 「高难监控」支持[绝龙诗](timelines/dsr.json)和[绝伊甸](timelines/fru.json)，导入时间轴后可按副本、打法和职业切换个人提醒。
+- 提醒卡片能显示走位指令、技能图标和搭档备注，最后几秒可跟着大数字倒数行动。
+- 从团队安排生成自己的提醒后，可用个人时间轴文件或 AH1 提醒码带进游戏。
+
+#### 优化
+
+- 同一职业可以保留多套打法，旧提醒码会归入默认时间轴。
+- 排轴时可以标记预计跳过的机制，实战中如果首领照常读条，时间轴会根据识别到的读条调整。
+- 日常界面只保留实战和配置功能，演练和开发工具移到维护版。
+
+#### 升级注意
+
+- 更新前请先全量备份，原有布局会沿用，无需重复导入。
+- 第一次使用提醒码时，先导入对应副本的时间轴，再核对职业和进本开关。
+- 跳过安排仅供参考，实战请以实际读条和队伍情况为准。
 
 ### 1.0.1.0
 
@@ -140,7 +160,7 @@ dotnet run --project tests/RoundTrip.csproj -c Release
 
 ```sh
 git pull --ff-only origin main
-python3 scripts/release.py publish 1.0.1.1
+python3 scripts/release.py publish 1.0.2.1
 ```
 
 脚本同步项目与清单版本，提交并原子推送 main 和对应版本标签。普通分支推送不会发版，也可在 Actions 的 Release AuraHud 中手动运行。工作流在 Windows 上使用 .NET 10 和经校验的 Dalamud 15.0.4.3，优先按锁文件还原，仅遇到 `NU1004` 时在运行器内重新计算依赖。

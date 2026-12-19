@@ -349,6 +349,8 @@ catch (InvalidDataException) { checks++; }
 PartyTests.Run(Check, Compare, Parse, Encode);
 SamuraiTests.Run(Check, Compare, Parse, Encode);
 RaidTests.Run(Check, Parse);
+AccessTests.Run(Check);
+CalloutTests.Run(Check);
 Console.WriteLine($"PASS {checks} checks. Fixture {bytes} bytes. 1000 default auras {largeBytes} bytes.");
 
 namespace Dalamud.Configuration { public interface IPluginConfiguration { int Version { get; set; } } }

@@ -1,6 +1,8 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <!-- API 15 selects net10.0-windows and supplies the game references and packager. -->
   <PropertyGroup>
+    <AuraHudAdminFeatures Condition="'$(AuraHudAdminFeatures)' == ''">false</AuraHudAdminFeatures>
+    <DefineConstants Condition="'$(AuraHudAdminFeatures)' == 'true'">$(DefineConstants);AURAHUD_ADMIN</DefineConstants>
     <Version>1.0.1.0</Version>
     <Authors>himarabit</Authors>
     <Description>Custom cooldown, status and job gauge alerts for PvE and PvP.</Description>
@@ -8,13 +10,15 @@
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
     <IsPackable>false</IsPackable>
     <RootNamespace>AuraHud</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Required for ActionManager* / FFXIVClientStructs pointer access -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="tests/**/*.cs" />
+    <Compile Include="src/**/*.cs" />
+    <Compile Remove="src/Features/Raid/RaidReplay.cs" Condition="'$(AuraHudAdminFeatures)' != 'true'" />
     <Content Include="images/icon.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

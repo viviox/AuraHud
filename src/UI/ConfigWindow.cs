@@ -39,7 +39,9 @@ public sealed partial class ConfigWindow : Window, IDisposable
     private Aura? pickerOwner;
     private bool setPvPOnly;
     private bool presetPvEOnly = true;
+#if AURAHUD_ADMIN
     private int? gaugeFailures;
+#endif
     private string pickerQuery = "";
     private string pickerLastQuery = "\0";
     private int pickerLastCount = -1;
@@ -784,11 +786,16 @@ public sealed partial class ConfigWindow : Window, IDisposable
     private void DrawSettingsTab()
     {
         Check(Loc.T("set.enabled") + "##set.enabled", ref cfg.Enabled);
-        if (ImGui.Button(Loc.T("set.check") + "##gaugeCheck"))
-            gaugeFailures = engine.CheckGauges();
-        if (gaugeFailures is int failures)
-            ImGui.TextWrapped(Loc.TF("set.report", TriggerEngine.Gauges.Length, failures));
+#if AURAHUD_ADMIN
+        if (LocalAccess.Active)
+        {
+            if (ImGui.Button(Loc.T("set.check") + "##gaugeCheck"))
+                gaugeFailures = engine.CheckGauges();
+            if (gaugeFailures is int failures)
+                ImGui.TextWrapped(Loc.TF("set.report", TriggerEngine.Gauges.Length, failures));
 
+        }
+#endif
         var lang = cfg.Language;
         if (EnumCombo(Loc.T("set.language") + "##lang", ref lang))
         {
@@ -818,7 +825,14 @@ public sealed partial class ConfigWindow : Window, IDisposable
             status = Loc.TF("alert.applied", count);
         }
         ImGui.TextWrapped(Loc.T("alert.applyhint"));
+        DrawLocalCardSettings();
+#if AURAHUD_ADMIN
+        if (LocalAccess.Active)
+        {
+            DrawDictionaryExport();
 
+        }
+#endif
         ImGui.Spacing(); ImGui.Separator(); ImGui.Spacing();
         if (ImGui.Button(Loc.T("set.exportall") + "##set.exportall")) ExportToClipboard();
         ImGui.SameLine();
@@ -828,6 +842,9 @@ public sealed partial class ConfigWindow : Window, IDisposable
 
         ImGui.Spacing();
         ImGui.TextDisabled(Loc.T("set.cmdhint"));
+#if AURAHUD_ADMIN
+        DrawVersion();
+#endif
     }
 
     private void ExportToClipboard(IEnumerable<Aura>? auras = null)

@@ -35,19 +35,32 @@ Evaluation and rendering are decoupled through `AuraState` objects stored in `Tr
 
 ```
 AuraHud/
-├── AuraHud.csproj          SDK project (Dalamud.NET.Sdk/15.0.0)
-├── AuraHud.json            Plugin manifest (DalamudApiLevel 15)
-├── PROJECT_OVERVIEW.md     This document
-├── Plugin.cs               Composition root, commands, draw hookup
-├── Configuration.cs        Enums, data models, root config, import/export
-├── Localization.cs         Loc (en-US / zh-CN) + FontManager (CJK merge)
-├── JobData.cs              Combat job roster (roles, bilingual names) + curated preset ID arrays
-├── GameData.cs             Lumina caches, job/category index, preset resolution, icons
-├── TriggerEngine.cs        AuraState, gauge registry, evaluation, edge detection
-├── SoundService.cs         Game UI sound + WAV playback
-├── OverlayRenderer.cs      Live drawing, edit canvas, effects
-└── ConfigWindow.cs         Settings UI, picker, presets drawer
+├── AuraHud.csproj          Build entry point (Dalamud.NET.Sdk/15.0.0)
+├── AuraHud.json            Plugin manifest
+├── pluginmaster.json       Public plugin repository index
+├── packages.lock.json      Locked build dependencies
+├── src/
+│   ├── Plugin.cs           Plugin services, commands and draw hooks
+│   ├── Core/               Configuration, import/export, trigger engine and sound
+│   ├── Data/               Lumina index, job presets and gauge icon mappings
+│   ├── UI/                 Shared controls, layout, rendering and localization
+│   └── Features/
+│       ├── SelfStatus/     Personal status bars and tooltips
+│       ├── Party/          Party alerts and recent status history
+│       ├── PvP/            Samurai threat tracking
+│       └── Raid/           Timelines, sync and advance alerts
+├── tests/                  Offline regression tests and timeline converter
+├── timelines/              JSON presets, attribution and license
+├── images/                 Plugin icon and design alternatives
+├── scripts/                Packaging and release tools
+├── .github/workflows/      GitHub Actions
+├── bin/ and obj/           Local build outputs and intermediate files
+└── artifacts/              Local test packages, releases and archives
 ```
+
+Run the build and tests from the repository root. The plugin compiles `src/**/*.cs`. Keep each monitor's model, framework sampling, editor and overlay together under `src/Features/`. The offline project links selected source files directly, so update [its project file](tests/RoundTrip.csproj) when moving them.
+
+Keep public links to [the icon](images/icon.png), [gauge mappings](GAUGE_ICONS.md) and [timeline presets](timelines/) stable. Local packages go under `artifacts/AuraHud-<commit>/` for test builds and `artifacts/v<version>/` for releases. Use `artifacts/legacy/` for older packages without a known version or commit.
 
 ### 1.3 Data flow
 
@@ -93,48 +106,48 @@ AuraHud/
 ### `AuraHud.json`
 The manifest identifies himarabit as the author, links to the [repository](https://github.com/viviox/AuraHud) and declares API 15. Keep the generated manifest beside the DLL.
 
-### `Plugin.cs`
+### [`Plugin.cs`](src/Plugin.cs)
 - `Plugin : IDalamudPlugin`, the composition root. `[PluginService]` static properties (injected before the constructor body runs) supply the Dalamud services; everything else receives its dependencies through constructors.
 - Constructs, in order: `Configuration` (loaded) → `Loc.Apply` → `FontManager` → `GameData` → `SoundService` → `TriggerEngine` → `OverlayRenderer` → `ConfigWindow`.
 - Hooks `UiBuilder.Draw`, `OpenConfigUi`, `OpenMainUi`; registers `/aurahud` (`unlock`, `lock`, `toggle`, default = config window).
 - `Dispose` unhooks everything, disposes windows/engine/fonts and saves the config.
 
-### `Configuration.cs`
+### [`Configuration.cs`](src/Core/Configuration.cs)
 - **Enums:** `LanguageSetting`, `TriggerType`, `ShowWhen`, `Comparison`, `DisplayMode`, `SweepStyle`, `GroupDirection`, `CombatRequirement`, `DutyRequirement`, `PvpRequirement`, `GroupSort`, `GlowStyle`, `SoundSource`, `HighlightKind`.
 - **Models (public fields, so ImGui can `ref` them and Newtonsoft serializes them without attributes):** `TriggerConfig`, `HighlightCondition`, `HighlightConfig`, `SoundConfig`, `DisplayConfig`, `LoadConditions`, `AuraGroup`, `Aura`.
 - **`Configuration : IPluginConfiguration`:** `Enabled`, `Language`, `SnapToGrid`, `GridSize`, `Auras`, `Groups` (persisted); `Unlocked`, `SelectedAura`, `SelectedGroup`, `RequestedTab` (`[JsonIgnore]`, runtime only). `Save()` via `IDalamudPluginInterface`.
 - **`AuraIO`:** export/import (`"AH1:"` + Base64(Deflate(JSON))), `Clone`. See [3.5](#35-config-picker-presets-and-localization).
 - `HighlightConfig.LegacyGlow` is a write-only private property that maps an old `Glow: false` to `GlowStyle.None` on load and is never written back.
 
-### `Localization.cs`
+### [`Localization.cs`](src/UI/Localization.cs)
 - **`Loc`:** `Apply(setting, clientLanguage)`, `T(key)`, `TF(key, args)`, `Enum<T>(value)` (key = `TypeName.Value`). ~180 keys in one in-code table of `(en, zh)` tuples; missing keys return the key itself.
 - **`FontManager`:** builds an `IFontHandle` that merges CJK glyph ranges into Dalamud's default font from the first available system font (`msyh.ttc`, `msyh.ttf`, `simhei.ttf`, `simsun.ttc`, `msjh.ttc`); otherwise keeps the default font. `Push()` returns a scope (no-op if the handle is unavailable). Used by both `ConfigWindow` and `OverlayRenderer`.
 
-### `JobData.cs`
+### [`JobData.cs`](src/Data/JobData.cs)
 - `JobRole` enum, `JobInfo` record (`Id`, `Abbr`, `Role`, English/Chinese names, localized `Name`).
 - `JobData.Roster`: 21 combat jobs + BLU, grouped by role. `Find(id)`, `FindAbbr(abbr)`.
 - `PresetSet` stores three arrays of row IDs for each role and job. These reference cooldown actions, self statuses and target statuses respectively. Names in comments are for review only.
 
-### `GameData.cs`
+### [`GameData.cs`](src/Data/GameData.cs)
 - `GameEntry(Id, Name, Icon, Category)`, `PresetKind`, `ResolvedPreset`.
 - Constructor (main thread): reads `ClassJob` for abbreviations and parent classes.
 - `BuildIndex()` reads client-language sheets on a worker. It links GeneralAction to Action, includes PvP follow-ups, and allows verified PvE transformations with no hotbar assignment. Sprint uses Action 3 in PvE and 29057 in PvP.
 - `MatchesJob(category, job)` (base-class aware; categories covering > 24 jobs are ignored as non-job-specific), `GetPresets(job)`, `PresetStatusIds(job)`, fallback preset builder, per-id `Action()/Status()` caches, `GetIcon(iconId)`.
 
-### `TriggerEngine.cs`
+### [`TriggerEngine.cs`](src/Core/TriggerEngine.cs)
 - **`AuraState`:** per-aura snapshot (visibility, active, highlight, timers, stacks, charges, icon, label) plus edge-detection/effect-timing fields that survive `Reset()` (`Primed`, `PrevCharges`, `PrevActive`, `TriggerTime`, `LastSoundTime`, `DummyCycle`).
 - **Gauge system:** `GaugeKind`, `GaugeDef` record, `TriggerEngine.Gauges` registry (90 metrics, 21 jobs), `FindGauge`, reflection-based `TryReadGauge`.
 - **Evaluation:** `Evaluate` → `EvalCooldown` / `EvalTargetHp` / `EvalTargetCast` / `EvalStatus` / `EvalGauge`, `EvalHighlight`, `LoadOk`, `CheckTriggerEdge`, `FillDummy` (edit-mode previews), `Now` (engine clock shared with the renderer).
 - Dependencies: `GameData`, `SoundService`, Dalamud services, `ActionManager`.
 
-### `SoundService.cs`
+### [`SoundService.cs`](src/Core/SoundService.cs)
 `Play(SoundConfig)`, `PlayGame(id)` (`UIGlobals.PlaySoundEffect`, try/catch, disables itself after one failure), `PlayFile(path)` (WinMM `PlaySoundW`, `SND_ASYNC`), `IsValidWav(path)`.
 
-### `OverlayRenderer.cs`
+### [`OverlayRenderer.cs`](src/UI/OverlayRenderer.cs)
 - **Live mode:** `DrawLive` + `BuildLayout` (group layout) → `DrawAura` → `DrawIcon` / `DrawBar` + effects (`DrawRadialSweep`, `DrawMarchingAnts`, `DrawSparks`, `DrawHalo`, `DrawFlash`).
 - **Edit mode:** `DrawEditMode` (canvas window) → interaction pass (`InteractAura`, `InteractGroup`, `HandleHits`) and draw pass (`DrawEditAura`, `DrawEditGroup`, `DrawChrome`, `DrawBanner`). Drag state machine, snapping, aspect locks, selection sync.
 
-### `ConfigWindow.cs`
+### [`ConfigWindow.cs`](src/UI/ConfigWindow.cs)
 `Window` subclass. Top bar (edit toggle, snap/grid), manual tab strip (Auras / Groups / Settings), aura list + editor (Trigger, Display, Highlight, Load, Sound tabs), group editor, settings, import/export via clipboard, modal Action/Status **picker** (job filter) and modal **presets drawer**.
 
 ---
@@ -308,5 +321,7 @@ The manifest identifies himarabit as the author, links to the [repository](https
 - `RaidTimeline.cs` 读取单轴 JSON 和 Cactbot 文本子集，按阶段、事件、ID（无 ID 时用标题）和出现序号生成局部键。基础节点与自定义提示分开保存。更新基础轴时保留提醒、布局和补过的锚点，重复锚点数量变化时将不确定的绑定留给用户核对。全量备份和单轴分享都限制为 4 MiB，重新生成时间轴和提示的 GUID，保留轴内引用并清理 WAV 路径。一个副本同时启用一条轴。
 - `RaidClock.cs` 只处理时间、窗口、跳转与提醒边沿。单参数窗口为总宽度，缺省为前后各 2.5 秒。整体偏移只改变显示及提醒时间。普通校准不重复播放，明确回跳可重开一轮。拖动模拟进度不补播跨过的提醒。
 - `RaidSnapshots.cs` 在匹配副本进入战斗时启动，每约 80 毫秒轮询可见战斗对象，包括不可选中单位。只读读条、动作回执、命中效果和状态变化，另收取进入 NPC 聊天频道的台词。以动作序列和短时间窗口去重。仅保留最近 200 条内存记录。副本团灭、重新开始、完成、切图或手动重置时清理计时，转场和脱战本身不清零。
-- `RaidEditor.cs` 负责文件、编辑和模拟，`RaidOverlay.cs` 仅用绘制列表显示提醒，只有布局解锁时使用现有拖动和吸附逻辑。普通战斗没有点击交互或场地标记。
+- `RaidEditor.cs` 负责导入、选择方案与模拟，`RaidOverlay.cs` 仅用绘制列表显示提醒，只有布局解锁时使用现有拖动和吸附逻辑。普通战斗没有点击交互或场地标记。
+- 高难时间轴的机制、锚点、底表提示和个人提醒统一在网页编辑。完整 JSON 通过“导入新时间轴”加载，AH1 只同步个人方案和跳过范围。本机卡片与音效保留在设置中。
+- `RaidReplay.cs` 按选中的跳过段构造临时读条与结算，交由实战使用的 `RaidClock.Sync` 和卡片时钟处理。回放不写入战斗记录和存档。双分支用例见 [演练样例](tests/fixtures/FRU-Rehearsal.json) 和 `tests/ReplayTests.cs`。
 - 原轴出处、转换说明和授权见 [timelines/NOTICE.md](timelines/NOTICE.md)。更新预设时核对上游版本后运行 `dotnet run --project tests/RoundTrip.csproj -- --convert-raid dragonsongs_reprise_ultimate.txt futures_rewritten.txt timelines`，检查待补行，重跑不带参数的离线测试。正式版更新说明按第 6 节编写。

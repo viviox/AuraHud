@@ -1,0 +1,170 @@
+{
+  "Id": "85c1a804-8287-4516-93d7-104b9eb1c77b",
+  "Name": "主城演练 · 绝伊甸 P5 双分支",
+  "Source": "Adapted from OverlayPlugin/cactbot @36b206c78a6615bbedfaa9e0b74be24e0d2a9175 · futures_rewritten.txt · Apache-2.0 · see NOTICE.md and LICENSE · 中文机制名与 AuraHud 提前提示 · 演练节选，原轴时间减 1023.6 秒。仅用于测试，非实战攻略。",
+  "Territory": 1238,
+  "Enabled": false,
+  "Debug": false,
+  "Position": {
+    "X": 70.0,
+    "Y": 250.0
+  },
+  "Scale": 1.0,
+  "Opacity": 0.95,
+  "Offset": 0.0,
+  "Highlight": 5.0,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-CFCDBC3D5C7B18FB1878198A#1",
+      "Name": "可选中",
+      "Phase": "P5",
+      "Original": "",
+      "Phrase": "",
+      "Time": 6.0,
+      "Duration": 0.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-CD73A5349BB675DCC6702436#1",
+      "Name": "同步",
+      "Phase": "P5",
+      "Original": "",
+      "Phrase": "",
+      "Time": 11.2,
+      "Duration": 0.0,
+      "Before": 1034.8,
+      "After": 5.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        40306
+      ]
+    },
+    {
+      "Key": "txt-4BEFBF8EC86CCCA928F3DD2C#1",
+      "Name": "光尘之剑",
+      "Phase": "P5",
+      "Original": "",
+      "Phrase": "",
+      "Time": 17.2,
+      "Duration": 0.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        40306
+      ]
+    },
+    {
+      "Key": "txt-8864817C3A2B04ADD7FC7875#1",
+      "Name": "暗之波动＋光之波动",
+      "Phase": "P5",
+      "Original": "",
+      "Phrase": "",
+      "Time": 28.4,
+      "Duration": 20.4,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        40118
+      ]
+    }
+  ],
+  "Cues": [],
+  "KeepCues": false,
+  "ShowPlans": true,
+  "Plans": [
+    {
+      "v": 1,
+      "tid": "85c1a804-8287-4516-93d7-104b9eb1c77b",
+      "ter": 1238,
+      "job": "ALL",
+      "items": [
+        {
+          "id": "demo0",
+          "k": "txt-CFCDBC3D5C7B18FB1878198A#1",
+          "ev": null,
+          "src": "usr",
+          "slot": "H1",
+          "lead": 5,
+          "cd": 3,
+          "txt": "准备 · 节制",
+          "orig": 1,
+          "act": [
+            16536
+          ],
+          "p": "两种回放都会显示这张卡",
+          "tier": 2,
+          "col": "#387bae",
+          "fl": 0,
+          "snd": "321"
+        },
+        {
+          "id": "demo2",
+          "k": "txt-4BEFBF8EC86CCCA928F3DD2C#1",
+          "ev": null,
+          "src": "usr",
+          "slot": "H1",
+          "lead": 5,
+          "cd": 3,
+          "txt": "没压掉 · 全大赦",
+          "orig": 1,
+          "act": [
+            7433
+          ],
+          "p": "读条已出现，确认时间轴恢复",
+          "tier": 2,
+          "col": "#ecac48",
+          "fl": 0,
+          "snd": "321"
+        },
+        {
+          "id": "demo3",
+          "k": "txt-8864817C3A2B04ADD7FC7875#1",
+          "ev": null,
+          "src": "usr",
+          "slot": "H1",
+          "lead": 5,
+          "cd": 3,
+          "txt": "接续 · 神祝祷",
+          "orig": 1,
+          "act": [
+            7432
+          ],
+          "p": "压掉时提前，没压掉时按原时间出现",
+          "tier": 2,
+          "col": "#50bc96",
+          "fl": 0,
+          "snd": "321"
+        }
+      ],
+      "skips": [
+        {
+          "from": "txt-4BEFBF8EC86CCCA928F3DD2C#1",
+          "resume": "txt-8864817C3A2B04ADD7FC7875#1",
+          "gap": 11.2
+        }
+      ]
+    }
+  ]
+}

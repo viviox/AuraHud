@@ -2,19 +2,25 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Exe</OutputType>
+    <DefineConstants>$(DefineConstants);AURAHUD_ADMIN</DefineConstants>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../Configuration.cs" Link="Configuration.cs" />
-    <Compile Include="../StatusBars.cs" Link="StatusBars.cs" />
-    <Compile Include="../PartyAlerts.cs" Link="PartyAlerts.cs" />
-    <Compile Include="../SamuraiThreat.cs" Link="SamuraiThreat.cs" />
-    <Compile Include="../RaidTimeline.cs" Link="RaidTimeline.cs" />
-    <Compile Include="../RaidClock.cs" Link="RaidClock.cs" />
+    <Compile Include="../src/Core/LocalAccess.cs" Link="LocalAccess.cs" />
+    <Compile Include="../src/Core/Configuration.cs" Link="Configuration.cs" />
+    <Compile Include="../src/Features/SelfStatus/StatusBars.cs" Link="StatusBars.cs" />
+    <Compile Include="../src/Features/Party/PartyAlerts.cs" Link="PartyAlerts.cs" />
+    <Compile Include="../src/Features/PvP/SamuraiThreat.cs" Link="SamuraiThreat.cs" />
+    <Compile Include="../src/Features/Raid/Callouts.cs" Link="Callouts.cs" />
+    <Compile Include="../src/Features/Raid/RaidTimeline.cs" Link="RaidTimeline.cs" />
+    <Compile Include="../src/Features/Raid/RaidRoute.cs" Link="RaidRoute.cs" />
+    <Compile Include="../src/Features/Raid/RaidClock.cs" Link="RaidClock.cs" />
+    <Compile Include="../src/Features/Raid/RaidReplay.cs" Link="RaidReplay.cs" />
+    <None Include="fixtures/FRU-Rehearsal.json" Link="FRU-Rehearsal.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../timelines/*.json" Link="timelines/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <Compile Include="../GaugeIcons.cs" Link="GaugeIcons.cs" />
-    <Compile Include="../StatusText.cs" Link="StatusText.cs" />
+    <Compile Include="../src/Data/GaugeIcons.cs" Link="GaugeIcons.cs" />
+    <Compile Include="../src/Features/SelfStatus/StatusText.cs" Link="StatusText.cs" />
     <Reference Include="Lumina" HintPath="$(DALAMUD_HOME)/Lumina.dll" />
     <Reference Include="Newtonsoft.Json" HintPath="$(DALAMUD_HOME)/Newtonsoft.Json.dll" />
   </ItemGroup>

@@ -48,6 +48,52 @@ public static class Loc
 
     private static readonly Dictionary<string, (string en, string zh)> Table = new()
     {
+#if AURAHUD_ADMIN
+        ["raid.access"] = ("Local access", "本机维护"),
+        ["raid.secret"] = ("Passphrase", "口令"),
+        ["raid.leaveTools"] = ("Exit maintenance", "退出维护"),
+        ["raid.denied"] = ("Access denied. After five failures wait 30 seconds.", "未能解锁，连续失败五次后请等待 30 秒。"),
+#endif
+#if AURAHUD_ADMIN
+        ["raid.dictionary"] = ("Export planner action dictionary", "导出排轴技能字典"),
+        ["raid.png"] = ("Include PNG icons", "同时导出 PNG 图标"),
+#endif
+        ["raid.building"] = ("Working, please wait", "处理中，请稍候"),
+#if AURAHUD_ADMIN
+        ["raid.exportDone"] = ("{0} actions, {1} missing PNGs", "已导出 {0} 项技能，{1} 个图标失败"),
+        ["raid.cardDemo"] = ("Simulate callout", "模拟这条提醒"),
+#endif
+        ["raid.cards"] = ("Personal callouts", "个人提醒"),
+        ["raid.dragCard"] = ("Drag to move, resize from the corner", "拖动卡片定位，右下角缩放"),
+        ["raid.plansOn"] = ("Personal cards", "启用个人提醒"),
+        ["raid.keepCues"] = ("Keep default cues on matching nodes", "同节点保留底表提示"),
+        ["raid.pasteCode"] = ("Paste AH1: code", "粘贴 AH1: 码导入"),
+        ["raid.copyCode"] = ("Copy current callouts", "导出当前个人提醒码"),
+        ["raid.noPlan"] = ("No callouts for this job", "该职业暂无个人提醒"),
+        ["raid.copied"] = ("Copied", "已复制"),
+        ["raid.summary"] = ("Import preview", "导入预览"),
+        ["raid.skipImport"] = ("Replace skip settings ({0} segments). Boss casts can restore skipped mechanics.", "将同步跳过设置（{0} 段）。若 Boss 照常读条，本次战斗会恢复对应机制。"),
+        ["raid.skipPlan"] = ("Planned skips: {0}", "计划跳过 {0} 段"),
+        ["raid.routeOnly"] = ("Apply skip settings only", "仅同步跳过设置"),
+        ["raid.clearSkips"] = ("Clear skips", "取消跳过"),
+        ["raid.skipLive"] = ("Restored this pull: {0}", "本次战斗已恢复 {0} 段"),
+        ["raid.matches"] = ("{0} · {1} matched · {2} skipped · {3} live events · {4} existing", "{0} · 命中 {1} · 跳过 {2} · 实战事件 {3}· 当前已有 {4} 条"),
+        ["raid.overwrite"] = ("Replace job", "覆盖该职业"),
+        ["raid.merge"] = ("Merge by ID", "按条目 ID 合并"),
+        ["raid.addCard"] = ("+ Callout", "+ 提醒"),
+        ["raid.editCard"] = ("Edit callout", "编辑提醒"),
+        ["raid.event"] = ("Live event", "实战事件"),
+        ["raid.partner"] = ("Partner notes", "搭档备注"),
+        ["raid.digits"] = ("Countdown seconds", "逐秒倒数"),
+        ["raid.tier"] = ("Priority", "高亮等级"),
+        ["raid.original"] = ("Original name", "原机制名"),
+        ["raid.slotSound"] = ("Sound slot", "音效槽位"),
+        ["raid.actQuery"] = ("Find skill by name or ID", "搜索技能名或 ID"),
+        ["raid.removePlanItem"] = ("Delete callout", "删除个人提醒"),
+        ["raid.localCard"] = ("Card and audio on this PC", "本机卡片与音效"),
+#if AURAHUD_ADMIN
+        ["raid.anyJob"] = ("Simulation ignores job filters", "模拟时忽略职业过滤"),
+#endif
         // Tabs & buttons
         ["tab.auras"] = ("Custom Monitors", "自定义监控"),
         ["tab.groups"] = ("Groups", "分组"),
@@ -67,6 +113,38 @@ public static class Loc
         ["RaidIcon.None"] = ("None", "无"),
         ["RaidIcon.Action"] = ("Action", "技能图标"),
         ["RaidIcon.Status"] = ("Status", "状态图标"),
+        ["raid.webHint"] = ("Edit timelines and callouts in the web planner. Import a JSON timeline or paste an AH1 code here.", "在网页排轴器编辑机制和提醒。首次导入时间轴 JSON，已有时间轴可粘贴 AH1 码。"),
+        ["raid.manage"] = ("Timeline files", "时间轴管理"),
+        ["raid.txtDuty"] = ("Cactbot TXT duty", "导入 TXT 时选择副本"),
+        ["raid.simJob"] = ("Job", "职业"),
+        ["raid.dutySelect"] = ("Duty", "副本"),
+        ["raid.defaultPlan"] = ("Default timeline", "默认时间轴"),
+        ["raid.nameInput"] = ("Save as", "归档轴名"),
+        ["raid.archiveTo"] = ("Existing timeline", "选择已有轴"),
+        ["raid.allJobs"] = ("All jobs", "通用 / ALL"),
+        ["raid.playerJob"] = ("Current job · {0}", "当前职业 · {0}"),
+        ["raid.useJob"] = ("Select my job", "选中当前职业"),
+        ["raid.liveHint"] = ("Combat uses your current job and common alerts.", "实战按自身职业和通用提醒触发。"),
+        ["raid.reference"] = ("Include original cues", "参考底表提示"),
+        ["raid.badPlanName"] = ("Use 1–64 characters without control characters or double hashes.", "轴名限 1–64 个字符，请勿包含控制字符或连续井号。"),
+        ["raid.needBase"] = ("Import the matching timeline JSON first.", "请先导入与提醒码匹配的时间轴 JSON。"),
+        ["raid.savePlan"] = ("Save plan", "保存方案"),
+        ["raid.planSummary"] = ("{0} · {1} callouts · {2} cuts", "{0} · {1} 条提醒 · {2} 段跳过"),
+#if AURAHUD_ADMIN
+        ["raid.practice"] = ("Practice outside combat", "主城模拟"),
+        ["raid.practiceBlocked"] = ("Enable AuraHud and leave combat to practice.", "请启用 AuraHud 并在脱战后模拟。"),
+        ["raid.section"] = ("Skip segment", "演练段落"),
+        ["raid.push"] = ("Simulate skip", "模拟压掉"),
+        ["raid.miss"] = ("Simulate cast", "模拟没压掉"),
+        ["raid.planned"] = ("Playing the shortened timeline", "按压缩时间轴接续"),
+        ["raid.waiting"] = ("Waiting for simulated boss action", "等待模拟 Boss 技能"),
+        ["raid.recovered"] = ("Simulated · restored", "模拟 · 已恢复原段"),
+        ["raid.notRecovered"] = ("Event seen, no clear match", "已收到模拟事件，未能明确匹配"),
+        ["raid.done"] = ("Finished", "回放结束"),
+        ["raid.noSignal"] = ("Check the range and its cast or action IDs in the web planner.", "请在网页检查跳过范围及其中的读条或技能 ID，当前无法模拟此分支。"),
+        ["raid.needRoute"] = ("For both branches, import a plan with skips and personal cards enabled.", "导入含跳过设置且启用个人提醒的方案后，可模拟压掉和没压掉两种情况。"),
+#endif
+        ["raid.tail"] = ("End", "结束"),
         ["raid.timeline"] = ("Timeline & advance alerts", "时间轴与提前提示"),
         ["raid.area"] = ("New / TXT duty", "新建或 TXT 所属副本"),
         ["raid.new"] = ("Create timeline", "手动建轴"),
@@ -76,7 +154,7 @@ public static class Loc
         ["raid.enabled"] = ("Enable in duty", "进本启用"),
         ["raid.export"] = ("Export JSON", "导出单轴 JSON"),
         ["raid.replace"] = ("Update base timeline", "更新当前基础轴"),
-        ["raid.loaded"] = ("Timeline imported. Check pending anchors and bindings.", "导入完成，请检查待补锚点和待核对绑定。"),
+        ["raid.loaded"] = ("Imported.", "导入完成。"),
         ["raid.failed"] = ("Could not read or save the timeline.", "时间轴读取或保存失败。"),
         ["raid.saved"] = ("Timeline saved.", "时间轴已保存。"),
         ["raid.stats"] = ("{0} nodes · {1} ID anchors · {2} pending · {3} unbound alerts", "{0} 个节点 · {1} 个 ID 锚点 · {2} 个待补锚点 · {3} 条待核对绑定"),
@@ -90,21 +168,29 @@ public static class Loc
         ["raid.scale"] = ("Scale", "尺寸缩放"),
         ["raid.opacity"] = ("Opacity", "不透明度"),
         ["raid.highlight"] = ("Highlight within (s)", "即将到来高亮（秒）"),
+#if AURAHUD_ADMIN
         ["raid.debug"] = ("Show last sync", "显示最近同步锚点"),
+#endif
         ["raid.backup"] = ("Full backups include timelines and alerts, up to 4 MiB uncompressed. Export each timeline separately for sharing. WAV paths and history stay private.", "全量备份包含时间轴和提醒，解压上限 4 MiB。分享时可单独导出一条时间轴。近期记录和自定义音效路径不会导出。"),
         ["raid.delete"] = ("Delete timeline", "删除时间轴"),
         ["raid.deleteHint"] = ("Delete the timeline and all its alerts?", "确认删除整条时间轴及其所有提前提示？"),
         ["raid.confirm"] = ("Confirm deletion", "确认删除"),
         ["raid.cancel"] = ("Cancel", "取消"),
-        ["raid.simulate"] = ("Start simulation", "开始模拟"),
+#if AURAHUD_ADMIN
+        ["raid.simulate"] = ("Play from start", "从头回放"),
+#endif
         ["raid.live"] = ("In combat", "实战运行中"),
         ["raid.idle"] = ("Waiting for pull", "等待开战"),
+#if AURAHUD_ADMIN
         ["raid.resume"] = ("Resume", "继续"),
         ["raid.pause"] = ("Pause", "暂停"),
         ["raid.stop"] = ("End simulation", "结束模拟"),
         ["raid.speed"] = ("Speed", "模拟倍速"),
+#endif
         ["raid.reset"] = ("Reset", "重置"),
+#if AURAHUD_ADMIN
         ["raid.seek"] = ("Simulation time (s)", "模拟进度（秒）"),
+#endif
         ["raid.offset"] = ("Offset (+ earlier, s)", "整体偏移（正数提前，秒）"),
         ["raid.last"] = ("Last sync", "最近同步"),
         ["raid.search"] = ("Search by name or ID", "搜索名称或 ID"),
@@ -112,7 +198,9 @@ public static class Loc
         ["raid.addNode"] = ("New node", "添加节点"),
         ["raid.node"] = ("Mechanic", "新机制"),
         ["raid.bind"] = ("Add alert to selected node", "给所选机制添加提示"),
+#if AURAHUD_ADMIN
         ["raid.near"] = ("Simulate from 12s before", "从前 12 秒模拟"),
+#endif
         ["raid.dropNode"] = ("Remove node", "移除节点"),
         ["raid.phase"] = ("Phase", "阶段"),
         ["raid.seconds"] = ("Mechanic time (s)", "机制时间（秒）"),
@@ -131,7 +219,9 @@ public static class Loc
         ["raid.selected"] = ("Selected node", "所选机制"),
         ["raid.orphan"] = ("Review binding", "绑定待核对"),
         ["raid.enabledCue"] = ("Enabled", "启用提醒"),
+#if AURAHUD_ADMIN
         ["raid.preview"] = ("Preview with sound", "预览与试听"),
+#endif
         ["raid.dropCue"] = ("Delete alert", "删除这条提示"),
         ["raid.rebind"] = ("Bind to selected node", "重新绑定所选机制"),
         ["raid.text"] = ("Reminder text", "提示文案"),
@@ -145,17 +235,21 @@ public static class Loc
         ["raid.icon"] = ("Optional icon", "可选图标"),
         ["raid.audio"] = ("Sound", "音效提醒"),
         ["raid.sound"] = ("Each threshold fires once. Turn off center, edge and sound for a list highlight only.", "每次跨过提醒时间只触发一次。关闭中央警告、边缘闪光及音效即可只高亮时间轴条。"),
-        ["raid.logHint"] = ("Select a node first. Set anchor replaces its current sync rule. Last 200 events in memory only.", "先在「机制与同步」选一个节点。「设为锚点」会替换它的同步条件。仅在内存中保留最近 200 条记录。"),
+        ["raid.logHint"] = ("Copy observed IDs to the web planner. Last 200 live events only.", "复制 ID 后到网页修改同步条件。仅记录最近 200 条实战事件。"),
         ["raid.clear"] = ("Clear history", "清空记录"),
         ["raid.copy"] = ("Copy", "复制"),
         ["raid.use"] = ("Set anchor", "设为锚点"),
+#if AURAHUD_ADMIN
         ["raid.demo"] = ("PREVIEW", "模拟预览"),
+#endif
         ["sam.module"] = ("Enemy Samurai · Chiten / Zantetsuken", "敌方武士 · 地天/斩铁剑威胁"),
         ["sam.enable"] = ("Enable Samurai alerts", "启用武士威胁提醒"),
         ["sam.den"] = ("Include Wolves' Den Pier", "包含狼狱停船场"),
         ["sam.clear"] = ("Clear match history", "清空本局追踪记录"),
         ["sam.tracked"] = ("Samurai observed this match  {0}", "本局已观测武士  {0} 名"),
+#if AURAHUD_ADMIN
         ["sam.debug"] = ("Live diagnostics", "实时诊断"),
+#endif
         ["sam.moduleState"] = ("Monitor · {0}", "模块 · {0}"),
         ["sam.off"] = ("Plugin disabled", "插件总开关关闭"),
         ["sam.disabled"] = ("Samurai monitor disabled", "武士监控未启用"),
@@ -163,7 +257,9 @@ public static class Loc
         ["sam.excluded"] = ("Wolves’ Den excluded", "已排除狼狱停船场"),
         ["sam.loading"] = ("Loading or no local player", "切图中或本地玩家不可用"),
         ["sam.running"] = ("Active", "已激活"),
+#if AURAHUD_ADMIN
         ["sam.previewing"] = ("Layout editing or preview is overriding the live display.", "解锁或预览中，屏幕显示与下方实时判定可能不同。"),
+#endif
         ["sam.readError"] = ("Incomplete sample. Retrying next frame. See /xllog.", "本帧读取不完整，将自动重试，详见 /xllog。"),
         ["sam.table"] = ("Resolved by matching EntityId", "按 EntityId 从对象表补查"),
         ["sam.direct"] = ("Direct target", "直接读取当前目标"),
@@ -194,14 +290,18 @@ public static class Loc
         ["sam.noTag"] = ("No monitored target · no LB or Chiten tag", "无有效监控目标，隐藏 LB 和地天标签"),
         ["sam.sheets"] = ("Installed Lumina rows (— unavailable)", "本机 Lumina 表（— 表示未读到）"),
         ["sam.hint"] = ("Estimates only. The enemy LB gauge is hidden. Out-of-range attacks can be missed and a green timer can end early. Only your target and Kuzushi on you are shown.", "仅供估算，无法读取敌方 LB 槽。远处动作可能漏记，绿灯期间也可能提前充满。仅显示当前目标和自身崩破。"),
+#if AURAHUD_ADMIN
         ["sam.preview"] = ("Silent preview · 6 s. Unlock to drag the warning and tag.", "静音预览 6 秒。解锁后可分别拖动警告文字与状态标签。"),
+#endif
         ["sam.lethal"] = ("Lethal combo", "致命组合"),
         ["sam.kuzushi"] = ("Kuzushi", "崩破警戒"),
         ["sam.silent"] = ("Chiten + LB cooling", "地天生效 + LB 冷却（静默）"),
         ["sam.red"] = ("Unknown", "红灯 · 未知"),
         ["sam.yellow"] = ("Soon", "黄灯 · 临期"),
         ["sam.green"] = ("Cooling", "绿灯 · 冷却"),
+#if AURAHUD_ADMIN
         ["sam.stop"] = ("End preview", "结束预览"),
+#endif
         ["sam.low"] = ("Low flash · slow breathing", "低闪烁模式（缓慢呼吸）"),
         ["sam.always"] = ("Warn on Chiten even during estimated LB cooldown", "LB 估算冷却中仍对地天弹警告"),
         ["sam.fallback"] = ("Check other or unknown Kuzushi sources when target differs", "崩破来源与目标不符或未知时也警戒"),
@@ -368,7 +468,7 @@ public static class Loc
         ["bar.debuffWrap"] = ("Debuffs per line", "减益每行数量"),
         ["bar.debuffLimit"] = ("Debuff limit", "减益总数上限"),
         ["bar.name"] = ("Status bar {0}", "自身状态栏 {0}"),
-        ["bar.hint"] = ("Create or select a bar to track your statuses. Unlock the layout to move a preview.", "新建或选中状态栏即可监控自身状态。解锁后可拖动模拟预览进行定位。"),
+        ["bar.hint"] = ("Create or select a bar to track your statuses. Unlock the layout to move a preview.", "新建或选中状态栏即可监控自身状态。解锁后可拖动预览进行定位。"),
         ["bar.hover"] = ("Show details on hover", "启用鼠标悬浮详情"),
         ["bar.key"] = ("Required modifier", "悬浮修饰键"),
         ["bar.delay"] = ("Hover delay", "悬浮延迟秒数"),
@@ -512,15 +612,15 @@ public static class Loc
         // Settings
         ["set.enabled"] = ("Enable overlay", "启用覆盖层"),
         ["set.language"] = ("Language", "语言"),
-        ["set.unlock"] = ("Unlock / test mode", "解锁 / 测试模式"),
+        ["set.unlock"] = ("Edit layout", "解锁布局"),
         ["set.unlock.tip"] = ("Shows every monitor with dummy timers. Drag to move, drag the corner to resize.",
-                              "使用模拟计时显示所有监控项。拖动移动，拖动角落缩放。"),
+                              "显示所有监控项以便调整布局。拖动移动，拖动角落缩放。"),
         ["set.exportall"] = ("Copy full backup", "全量导出到剪贴板"),
         ["set.importclip"] = ("Append from clipboard", "从剪贴板追加导入"),
         ["set.importhint"] = ("Full backups include empty groups, self status bars, party panels, PvP settings, timelines and alerts (4 MiB uncompressed). Import appends items. Global and PvP settings apply only to an empty layout. WAV paths are excluded.",
                               "全量备份含空组、自身状态栏、队友面板、PvP 设置、时间轴和提醒，解压上限 4 MiB。导入会追加副本。仅在布局和时间轴均为空时恢复全局及 PvP 设置。不会分享 WAV 路径。"),
-        ["set.cmdhint"] = ("Commands: /aurahud (settings), /aurahud unlock, /aurahud toggle, /aurahud tlreset",
-                           "命令：/aurahud（设置）、/aurahud unlock、/aurahud toggle、/aurahud tlreset"),
+        ["set.cmdhint"] = ("Commands: /aurahud (settings), /aurahud unlock, /aurahud lock, /aurahud toggle, /aurahud tlreset",
+                           "命令：/aurahud（设置）、/aurahud unlock、/aurahud lock、/aurahud toggle、/aurahud tlreset"),
         ["status.copied"] = ("Copied. Uncompressed: {0:N0} / {1:N0} bytes.", "已复制，解压后占用 {0:N0} / {1:N0} 字节。"),
         ["status.exportlarge"] = ("Backup exceeds 4 MiB. Clipboard unchanged. Export monitors separately.", "备份超过 4 MiB，剪贴板未改动。请分开导出监控项。"),
         ["status.imported"] = ("Appended {0} monitor(s), {1} group(s), {2} status bar(s), {3} party panel(s) and {4} timeline(s).", "已追加 {0} 个监控项、{1} 个群组、{2} 条状态栏、{3} 个小队面板、{4} 条时间轴。"),
@@ -542,8 +642,10 @@ public static class Loc
         ["load.overridden"] = ("The group overrides this area setting with {0}.", "所属群组已覆盖此设置，当前生效范围为「{0}」。"),
         ["grp.areaHint"] = ("Any keeps each member's area filter. A specific area overrides it even without group management. PvP includes the Wolves' Den Pier.",
                             "不限时沿用成员自身的区域条件。指定区域后，即使未开启统一接管也会覆盖成员设置。PvP 包含狼狱停船场。"),
+#if AURAHUD_ADMIN
         ["set.check"] = ("Check job gauge members", "自检职业量谱成员"),
         ["set.report"] = ("Checked {0} metrics. Missing or incompatible: {1}. Details in /xllog.", "已检查 {0} 个指标，缺失或不匹配 {1} 个。详情见 /xllog。"),
+#endif
         ["trig.missingGauge"] = ("Metric {0} is unavailable. Select a different metric.", "量谱指标 {0} 已不可用，请重新选择。"),
         ["preset.loading"] = ("Loading game data...", "正在加载游戏数据..."),
         ["preset.none"] = ("No presets found for this job.", "此职业没有可用预设。"),
@@ -589,7 +691,7 @@ public static class Loc
         ["snd.valid"] = ("File found.", "已找到文件。"),
         ["snd.invalid"] = ("Needs an existing, absolute path ending in .wav", "需要存在的绝对路径，且以 .wav 结尾"),
         ["snd.interval"] = ("Minimum interval (s)", "最小间隔（秒）"),
-        ["snd.test"] = ("Test sound", "试听"),
+        ["snd.test"] = ("Listen", "试听"),
 
         // Effects
         ["hl.needenable"] = ("Cooldown alerts, flash and Ready Pop also work without highlight conditions.",

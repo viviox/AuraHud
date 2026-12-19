@@ -18,14 +18,17 @@ public sealed partial class OverlayRenderer
     private void DrawRaid(ImDrawListPtr dl, float t, bool edit)
     {
         var clock = engine.Raid;
-        var chart = engine.PreviewChart ?? engine.Simulation ??
-            (edit ? engine.EditingRaid ?? cfg.Timelines.FirstOrDefault() : clock.Running ? clock.Chart : null);
-        if (chart == null || !cfg.Timelines.Contains(chart)) return;
+#if AURAHUD_ADMIN
+        if (!edit && engine.Replay is { Complete: true }) return;
+#endif
+        var chart = engine.Simulation ??
+            (edit ? engine.EditingRaid ?? cfg.Timelines.FirstOrDefault(LocalAccess.Visible) : clock.Running ? clock.Chart : null);
+        if (chart == null || !LocalAccess.Visible(chart) || !cfg.Timelines.Contains(chart)) return;
         var vp = ImGui.GetMainViewport();
         float now = clock.Chart == chart && clock.Running ? clock.Display : 0;
         float k = Math.Clamp(chart.Scale, .5f, 3), alpha = Math.Clamp(chart.Opacity, .1f, 1);
         int limit = Math.Clamp(chart.Rows, 1, 15);
-        bool debug = chart.Debug;
+        bool debug = LocalAccess.Debug(chart);
         float header = (debug ? 46 : 26) * k, rowH = 40 * k;
         Vector2 size = new(320 * k, header + rowH * limit);
         Vector2 pos = ClampToScreen(chart.Position, size);
@@ -46,20 +49,17 @@ public sealed partial class OverlayRenderer
             if (raidRows.Count > limit) raidRows.RemoveAt(limit);
         }
 
-        bool flash = false, low = true;
-        int center = 0;
+        bool flash = DrawCards(dl, chart, t, edit), low = !flash;
+        if (clock.Chart == chart && clock.Running && (!edit || engine.Simulation != null))
+            foreach (var c in clock.Cards.Active)
+                Insert(new(c.Node.Time, c.Node.Time, c.Item.txt.Length == 0 ? c.Node.Name : c.Item.txt, null, true));
+        var view = clock.Chart == chart && clock.Running ? clock.View! : chart;
         foreach (var pulse in engine.Pulses)
         {
             var cue = pulse.Cue;
-            if (!chart.Cues.Contains(cue)) continue;
+            if (!view.Cues.Contains(cue)) continue;
             Insert(new(now, now, cue.Text, cue, true));
             if (cue.Flash) { flash = true; low &= cue.LowFlash; }
-            if (!cue.Center || center >= 3) continue;
-            float font = 34 * k;
-            font *= Math.Min(1, vp.Size.X * .82f / Math.Max(1, Measure(cue.Text, font).X));
-            var at = vp.Pos + vp.Size * new Vector2(.5f, .31f) - Measure(cue.Text, font) / 2 + new Vector2(0, 48 * k * center++);
-            if (cue.Icon != RaidIcon.None) RaidImage(dl, cue, at - new Vector2(font + 6, 0), font, alpha);
-            DrawText(dl, cue.Text, at, font, U32(new(1, .81f, .35f, 1), alpha));
         }
         if (flash)
         {
@@ -67,33 +67,40 @@ public sealed partial class OverlayRenderer
             raidEdge.EdgeAlpha = .48f * alpha;
             DrawEdges(dl, vp, raidEdge, true, t);
         }
-        string phase = chart.Nodes.FirstOrDefault()?.Phase ?? "—";
-        foreach (var n in chart.Nodes)
+        string phase = view.Nodes.FirstOrDefault()?.Phase ?? "—";
+        foreach (var n in view.Nodes)
         {
             if (n.Time <= now) phase = n.Phase;
             if (n.Time + n.Duration < now) continue;
             if (raidRows.Count == limit && n.Time > now) break;
             RaidCue? attached = null;
             float next = float.MaxValue;
-            foreach (var cue in chart.Cues)
+            if (chart.ReferenceCues && !chart.Covers(n.Key, clock.JobName, clock.IgnoreJob))
+            foreach (var cue in view.Cues)
             {
-                if (cue.NodeKey != n.Key || !cue.Allows(engine.RaidJob, engine.RaidRole)) continue;
+                if (cue.NodeKey != n.Key || !(clock.IgnoreJob ? cue.Enabled : cue.Allows(engine.RaidJob, engine.RaidRole))) continue;
                 float at = n.Time - cue.Lead;
                 if (at >= now && at < next) { next = at; attached = cue; }
             }
             if (n.Hidden && attached == null) continue;
             Insert(new(n.Time, n.Time + n.Duration, n.Name, attached, false));
         }
-        foreach (var cue in chart.Cues)
+        if (chart.ReferenceCues)
+        foreach (var cue in view.Cues)
             if (cue.NodeKey == "" && cue.Time >= now && cue.Allows(engine.RaidJob, engine.RaidRole))
                 Insert(new(cue.Time, cue.Time, cue.Text, cue, false));
-        if (!edit && raidRows.Count == 0 && !debug) return;
+        if (!edit && raidRows.Count == 0 && !debug && !engine.RaidPreview) return;
 
         var accent = U32(new(.47f, .9f, 1, 1), alpha);
         dl.AddRectFilled(pos, pos + new Vector2(size.X, header), U32(new(.045f, .11f, .16f, .93f), alpha), 4);
         dl.PushClipRect(pos, pos + size, true);
         string title = $"{phase}    {(int)Math.Max(0, now) / 60:00}:{Math.Max(0, now) % 60:00.0}    {chart.Offset:+0.0;-0.0;0.0}s";
-        if (engine.RaidPreview) title += "    " + Loc.T("raid.demo");
+#if AURAHUD_ADMIN
+        if (engine.Replay is { } trial)
+            title = $"{phase}   {now:0.0}s   " + Loc.T(trial.Recovered ? "raid.recovered" :
+                trial.Missed ? "raid.miss" : "raid.push");
+        else if (engine.RaidPreview) title += "    " + Loc.T("raid.demo");
+#endif
         DrawText(dl, title, pos + new Vector2(8, 4) * k, 16 * k, accent);
         if (debug)
             DrawText(dl, Loc.T("raid.last") + " " + (clock.LastAnchor is { } sync

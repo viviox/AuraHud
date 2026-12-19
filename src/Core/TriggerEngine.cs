@@ -277,9 +277,11 @@ public sealed unsafe partial class TriggerEngine : IDisposable
         return readers[def.Key] = r;
     }
 
+#if AURAHUD_ADMIN
     // Validate the actual loaded assembly without accessing an inactive job's gauge memory.
     public int CheckGauges()
     {
+        if (!LocalAccess.Active) return -1;
         var errors = new List<string>();
         foreach (var def in Gauges)
             if (GetReader(def, quiet: true).Error is { } error) errors.Add($"{def.Key}: {error}");
@@ -289,6 +291,7 @@ public sealed unsafe partial class TriggerEngine : IDisposable
         return errors.Count;
     }
 
+#endif
     /// <summary>
     /// Reads a gauge metric (timers in seconds). Only meaningful while the local player is on the gauge's job.
     /// Returns false when the metric does not exist in this Dalamud version or the read fails.

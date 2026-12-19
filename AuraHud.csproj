@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AuraHudAdminFeatures Condition="'$(AuraHudAdminFeatures)' == ''">false</AuraHudAdminFeatures>
     <DefineConstants Condition="'$(AuraHudAdminFeatures)' == 'true'">$(DefineConstants);AURAHUD_ADMIN</DefineConstants>
-    <Version>1.0.1.0</Version>
+    <Version>1.0.2.0</Version>
     <Authors>himarabit</Authors>
     <Description>Custom cooldown, status and job gauge alerts for PvE and PvP.</Description>
     <PackageProjectUrl>https://github.com/viviox/AuraHud</PackageProjectUrl>

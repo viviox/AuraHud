@@ -1,0 +1,1727 @@
+{
+  "Id": "ac093876-7fd7-504f-9f38-2e0dbbc8f888",
+  "Name": "零式万魔殿 荒天之狱3",
+  "Source": "Adapted & translated from https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p11s.txt (Apache-2.0, see NOTICE.md and LICENSE) · thewakingsands/ffxiv-datamining-cn @8e2848311c2b15a0c675752ab234851cd866a34c",
+  "Territory": 1152,
+  "Enabled": true,
+  "Debug": false,
+  "Position": {
+    "X": 70,
+    "Y": 250
+  },
+  "Scale": 1,
+  "Opacity": 0.95,
+  "Offset": 0,
+  "Highlight": 5,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-E515FABA6EAA11FBA71F0916#1",
+      "Name": "重置",
+      "Phase": "P1",
+      "Original": "0.0 \"--Reset--\" ActorControl { command: \"4000000F\" } window 0,100000 jump 0",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 100000.0,
+      "Jump": 0.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 7,
+      "Ids": []
+    },
+    {
+      "Key": "txt-B4B2B1DC7ED00D2E301F3BC4#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "0.0 \"--sync--\" InCombat { inGameCombat: \"1\" } window 0,1",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 1.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 6,
+      "Ids": []
+    },
+    {
+      "Key": "txt-A8278444B2EAB1BF4A3AA177#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "11.0 \"--sync--\" StartsUsing { id: \"822B\", source: \"Themis\" } window 12,10",
+      "Phrase": "",
+      "Time": 11.0,
+      "Duration": 0,
+      "Before": 12.0,
+      "After": 10.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        33323
+      ]
+    },
+    {
+      "Key": "txt-C8E8FFCE1B70187D2175DBB9#1",
+      "Name": "秩序",
+      "Phase": "P1",
+      "Original": "16.0 \"Eunomia\" Ability { id: \"822B\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 16.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33323
+      ]
+    },
+    {
+      "Key": "txt-764F79904D39F8D3863CD97E#1",
+      "Name": "正义 1",
+      "Phase": "P1",
+      "Original": "26.1 \"Dike 1\" Ability { id: \"822D\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 26.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33325
+      ]
+    },
+    {
+      "Key": "txt-6B837192AE2B8B24AEA7717B#1",
+      "Name": "正义 2",
+      "Phase": "P1",
+      "Original": "29.2 \"Dike 2\" Ability { id: \"822E\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 29.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33326
+      ]
+    },
+    {
+      "Key": "txt-1328CD47193607B96649EE3F#1",
+      "Name": "陪审团否决",
+      "Phase": "P1",
+      "Original": "42.3 \"Jury Overruling\" Ability { id: [\"81E6\", \"81E7\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 42.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33254,
+        33255
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#1",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "48.3 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 48.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-AB29CB55A64861596F74BC8E#1",
+      "Name": "维持否决",
+      "Phase": "P1",
+      "Original": "61.7 \"Upheld Overruling\" Ability { id: [\"87D3\", \"87D4\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 61.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34771,
+        34772
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#2",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "66.3 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 66.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-194C92FD7875597475709B4E#1",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "70.3 \"--middle--\" Ability { id: \"867F\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 70.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34431
+      ]
+    },
+    {
+      "Key": "txt-2C3652B1E714E011E69AB705#1",
+      "Name": "分歧否决",
+      "Phase": "P1",
+      "Original": "79.9 \"Divisive Overruling\" Ability { id: [\"81EC\", \"81ED\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 79.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33260,
+        33261
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#3",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "84.5 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 84.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-4C41718DD4232106090BDDA0#1",
+      "Name": "仇恨 x5",
+      "Phase": "P1",
+      "Original": "93.7 \"Styx x5\" Ability { id: \"8217\", source: \"Themis\" } duration 4.4",
+      "Phrase": "",
+      "Time": 93.7,
+      "Duration": 4.4,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33303
+      ]
+    },
+    {
+      "Key": "txt-194C92FD7875597475709B4E#2",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "105.2 \"--middle--\" Ability { id: \"867F\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 105.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34431
+      ]
+    },
+    {
+      "Key": "txt-7987B33C06EAA07FCD012334#1",
+      "Name": "魔法阵展开",
+      "Phase": "P1",
+      "Original": "113.3 \"Arcane Revelation\" Ability { id: [\"820D\", \"820E\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 113.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33293,
+        33294
+      ]
+    },
+    {
+      "Key": "txt-9C45704ED2338040C41252DF#1",
+      "Name": "驳回否决",
+      "Phase": "P1",
+      "Original": "120.4 \"Dismissal Overruling\" Ability { id: [\"8784\", \"8785\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 120.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34692,
+        34693
+      ]
+    },
+    {
+      "Key": "txt-A3658D4E72FC24F338FF2E30#1",
+      "Name": "始基",
+      "Phase": "P1",
+      "Original": "122.8 \"Arche\" Ability { id: [\"8213\", \"8214\"], source: \"Arcane Sphere\" }",
+      "Phrase": "",
+      "Time": 122.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33299,
+        33300
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#4",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "125.8 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 125.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-194C92FD7875597475709B4E#3",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "145.5 \"--middle--\" Ability { id: \"867F\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 145.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34431
+      ]
+    },
+    {
+      "Key": "txt-F4BA067B81C7A95702D4BEE5#1",
+      "Name": "戒律幻奏",
+      "Phase": "P1",
+      "Original": "152.6 \"Shadowed Messengers\" Ability { id: \"8219\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 152.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33305
+      ]
+    },
+    {
+      "Key": "txt-5682DD2794ED635F73D7334C#1",
+      "Name": "驳回判决",
+      "Phase": "P1",
+      "Original": "166.9 \"Divisive Ruling\" Ability { id: \"821C\", source: \"Illusory Themis\" }",
+      "Phrase": "",
+      "Time": 166.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33308
+      ]
+    },
+    {
+      "Key": "txt-17B6870AA349B2AC63641994#1",
+      "Name": "分歧否决",
+      "Phase": "P1",
+      "Original": "169.6 \"Divisive Overruling\" Ability { id: [\"87B3\", \"87B4\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 169.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34739,
+        34740
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#5",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "174.1 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 174.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-BCE42C5177B9B7896B472133#1",
+      "Name": "维持判决",
+      "Phase": "P1",
+      "Original": "179.5 \"Upheld Ruling\" Ability { id: \"8221\", source: \"Illusory Themis\" }",
+      "Phrase": "",
+      "Time": 179.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33313
+      ]
+    },
+    {
+      "Key": "txt-E711D439C5D898C59FD0D36A#1",
+      "Name": "光爆破",
+      "Phase": "P1",
+      "Original": "183.5 \"Lightburst\" Ability { id: \"8224\", source: \"Illusory Themis\" }",
+      "Phrase": "",
+      "Time": 183.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33316
+      ]
+    },
+    {
+      "Key": "txt-D1252779FA1D1AA1B2D8166D#1",
+      "Name": "黑暗回环",
+      "Phase": "P1",
+      "Original": "183.5 \"Dark Perimeter\" Ability { id: \"8225\", source: \"Illusory Themis\" }",
+      "Phrase": "",
+      "Time": 183.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33317
+      ]
+    },
+    {
+      "Key": "txt-1328CD47193607B96649EE3F#2",
+      "Name": "陪审团否决",
+      "Phase": "P1",
+      "Original": "189.2 \"Jury Overruling\" Ability { id: [\"81E6\", \"81E7\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 189.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33254,
+        33255
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#6",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "195.2 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 195.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-4C41718DD4232106090BDDA0#2",
+      "Name": "仇恨 x6",
+      "Phase": "P1",
+      "Original": "203.3 \"Styx x6\" Ability { id: \"8217\", source: \"Themis\" } duration 5.5",
+      "Phrase": "",
+      "Time": 203.3,
+      "Duration": 5.5,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33303
+      ]
+    },
+    {
+      "Key": "txt-6103474A7450F944D319B81A#1",
+      "Name": "光明奔流 (咏唱)",
+      "Phase": "P1",
+      "Original": "220.9 \"Lightstream (cast)\" Ability { id: \"8203\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 220.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33283
+      ]
+    },
+    {
+      "Key": "txt-194C92FD7875597475709B4E#4",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "230.6 \"--sync--\" Ability { id: \"867F\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 230.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34431
+      ]
+    },
+    {
+      "Key": "txt-5015D4129ADC8DD5917DF5B7#1",
+      "Name": "光明奔流 x7",
+      "Phase": "P1",
+      "Original": "233.2 \"Lightstream x7\" Ability { id: \"8207\", source: \"Arcane Cylinder\" } duration 6.1",
+      "Phrase": "",
+      "Time": 233.2,
+      "Duration": 6.1,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33287
+      ]
+    },
+    {
+      "Key": "txt-2C3652B1E714E011E69AB705#2",
+      "Name": "分歧否决",
+      "Phase": "P1",
+      "Original": "240.1 \"Divisive Overruling\" Ability { id: [\"81EC\", \"81ED\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 240.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33260,
+        33261
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#7",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "244.7 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 244.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-C8E8FFCE1B70187D2175DBB9#2",
+      "Name": "秩序",
+      "Phase": "P1",
+      "Original": "256.8 \"Eunomia\" Ability { id: \"822B\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 256.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33323
+      ]
+    },
+    {
+      "Key": "txt-AB29CB55A64861596F74BC8E#2",
+      "Name": "维持否决",
+      "Phase": "P1",
+      "Original": "271.2 \"Upheld Overruling\" Ability { id: [\"87D3\", \"87D4\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 271.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34771,
+        34772
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#8",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "275.6 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 275.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-194C92FD7875597475709B4E#5",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "286.6 \"--middle--\" Ability { id: \"867F\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 286.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34431
+      ]
+    },
+    {
+      "Key": "txt-6C4763FD99E43E33B74AED4B#1",
+      "Name": "光与暗的调停",
+      "Phase": "P1",
+      "Original": "293.9 \"Dark and Light\" Ability { id: \"81FE\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 293.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33278
+      ]
+    },
+    {
+      "Key": "txt-079BDBBADF46E41F61E9A7B2#1",
+      "Name": "魔法阵展开",
+      "Phase": "P1",
+      "Original": "307.0 \"Arcane Revelation\" Ability { id: [\"820F\", \"8210\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 307.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33295,
+        33296
+      ]
+    },
+    {
+      "Key": "txt-A4725C2B4FFA01A77FD0BFDE#1",
+      "Name": "魔爆",
+      "Phase": "P1",
+      "Original": "316.7 \"Unlucky Lot\" Ability { id: [\"8215\", \"8216\"], source: \"Arcane Sphere\" }",
+      "Phrase": "",
+      "Time": 316.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33301,
+        33302
+      ]
+    },
+    {
+      "Key": "txt-1328CD47193607B96649EE3F#3",
+      "Name": "陪审团否决",
+      "Phase": "P1",
+      "Original": "323.1 \"Jury Overruling\" Ability { id: [\"81E6\", \"81E7\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 323.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33254,
+        33255
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#9",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "329.1 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 329.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-2C3652B1E714E011E69AB705#3",
+      "Name": "分歧否决",
+      "Phase": "P1",
+      "Original": "341.5 \"Divisive Overruling\" Ability { id: [\"81EC\", \"81ED\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 341.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33260,
+        33261
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#10",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "346.1 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 346.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-222BBED1346DBDAA44BCA211#1",
+      "Name": "调停者之意",
+      "Phase": "P1",
+      "Original": "353.2 \"Emissary's Will\" Ability { id: \"8202\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 353.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33282
+      ]
+    },
+    {
+      "Key": "txt-4C41718DD4232106090BDDA0#3",
+      "Name": "仇恨 x7",
+      "Phase": "P1",
+      "Original": "361.4 \"Styx x7\" Ability { id: \"8217\", source: \"Themis\" } duration 6.6",
+      "Phrase": "",
+      "Time": 361.4,
+      "Duration": 6.6,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33303
+      ]
+    },
+    {
+      "Key": "txt-764F79904D39F8D3863CD97E#2",
+      "Name": "正义 1",
+      "Phase": "P1",
+      "Original": "380.2 \"Dike 1\" Ability { id: \"822D\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 380.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33325
+      ]
+    },
+    {
+      "Key": "txt-6B837192AE2B8B24AEA7717B#2",
+      "Name": "正义 2",
+      "Phase": "P1",
+      "Original": "383.3 \"Dike 2\" Ability { id: \"822E\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 383.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33326
+      ]
+    },
+    {
+      "Key": "txt-194C92FD7875597475709B4E#6",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "395.4 \"--middle--\" Ability { id: \"867F\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 395.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34431
+      ]
+    },
+    {
+      "Key": "txt-F5B6A6519DFDF7ED43C48AF1#1",
+      "Name": "黑暗奔流 (咏唱)",
+      "Phase": "P1",
+      "Original": "402.5 \"Dark Current (cast)\" Ability { id: \"8204\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 402.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33284
+      ]
+    },
+    {
+      "Key": "txt-D124515598DC24E654E77181#1",
+      "Name": "黑暗奔流 x8",
+      "Phase": "P1",
+      "Original": "410.6 \"Dark Current x8\" Ability { id: \"8209\", source: \"Themis\" } duration 7",
+      "Phrase": "",
+      "Time": 410.6,
+      "Duration": 7.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33289
+      ]
+    },
+    {
+      "Key": "txt-D120683BF5E95D06610206E7#1",
+      "Name": "光弹",
+      "Phase": "P1",
+      "Original": "412.5 \"Blinding Light\" Ability { id: \"8229\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 412.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33321
+      ]
+    },
+    {
+      "Key": "txt-1328CD47193607B96649EE3F#4",
+      "Name": "陪审团否决",
+      "Phase": "P1",
+      "Original": "426.6 \"Jury Overruling\" Ability { id: [\"81E6\", \"81E7\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 426.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33254,
+        33255
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#11",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "432.6 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 432.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-AB29CB55A64861596F74BC8E#3",
+      "Name": "维持否决",
+      "Phase": "P1",
+      "Original": "446.0 \"Upheld Overruling\" Ability { id: [\"87D3\", \"87D4\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 446.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34771,
+        34772
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#12",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "450.4 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 450.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-194C92FD7875597475709B4E#7",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "456.4 \"--middle--\" Ability { id: \"867F\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 456.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34431
+      ]
+    },
+    {
+      "Key": "txt-2C3652B1E714E011E69AB705#4",
+      "Name": "分歧否决",
+      "Phase": "P1",
+      "Original": "466.2 \"Divisive Overruling\" Ability { id: [\"81EC\", \"81ED\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 466.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33260,
+        33261
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#13",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "470.8 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 470.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-C8E8FFCE1B70187D2175DBB9#3",
+      "Name": "秩序",
+      "Phase": "P1",
+      "Original": "483.9 \"Eunomia\" Ability { id: \"822B\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 483.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33323
+      ]
+    },
+    {
+      "Key": "txt-194C92FD7875597475709B4E#8",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "503.1 \"--middle--\" Ability { id: \"867F\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 503.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34431
+      ]
+    },
+    {
+      "Key": "txt-2505FF613AB8733A2BAC319F#1",
+      "Name": "理法幻奏",
+      "Phase": "P1",
+      "Original": "510.2 \"Letter of the Law\" Ability { id: \"87D2\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 510.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34770
+      ]
+    },
+    {
+      "Key": "txt-F7D6B5CB02426B084AE8CA2A#1",
+      "Name": "魔法阵双重展开",
+      "Phase": "P1",
+      "Original": "517.3 \"Twofold Revelation\" Ability { id: [\"8211\", \"8212\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 517.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33297,
+        33298
+      ]
+    },
+    {
+      "Key": "txt-FC848150FA0B1ED97407D64B#1",
+      "Name": "刑律波动",
+      "Phase": "P1",
+      "Original": "526.4 \"Heart of Judgment\" Ability { id: \"8226\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 526.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33318
+      ]
+    },
+    {
+      "Key": "txt-A3658D4E72FC24F338FF2E30#2",
+      "Name": "始基",
+      "Phase": "P1",
+      "Original": "527.0 \"Arche\" Ability { id: [\"8213\", \"8214\"], source: \"Arcane Sphere\" }",
+      "Phrase": "",
+      "Time": 527.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33299,
+        33300
+      ]
+    },
+    {
+      "Key": "txt-A4725C2B4FFA01A77FD0BFDE#2",
+      "Name": "魔爆",
+      "Phase": "P1",
+      "Original": "527.0 \"Unlucky Lot\" Ability { id: [\"8215\", \"8216\"], source: \"Arcane Sphere\" }",
+      "Phrase": "",
+      "Time": 527.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33301,
+        33302
+      ]
+    },
+    {
+      "Key": "txt-BCE42C5177B9B7896B472133#2",
+      "Name": "维持判决",
+      "Phase": "P1",
+      "Original": "529.5 \"Upheld Ruling\" Ability { id: \"8221\", source: \"Illusory Themis\" }",
+      "Phrase": "",
+      "Time": 529.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33313
+      ]
+    },
+    {
+      "Key": "txt-E711D439C5D898C59FD0D36A#2",
+      "Name": "光爆破",
+      "Phase": "P1",
+      "Original": "533.5 \"Lightburst\" Ability { id: \"8224\", source: \"Illusory Themis\" }",
+      "Phrase": "",
+      "Time": 533.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33316
+      ]
+    },
+    {
+      "Key": "txt-D1252779FA1D1AA1B2D8166D#2",
+      "Name": "黑暗回环",
+      "Phase": "P1",
+      "Original": "533.5 \"Dark Perimeter\" Ability { id: \"8225\", source: \"Illusory Themis\" }",
+      "Phrase": "",
+      "Time": 533.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33317
+      ]
+    },
+    {
+      "Key": "txt-6EE49EECF8FAF10857CF07FF#1",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "538.4 \"Explosion\" Ability { id: \"8227\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 538.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33319
+      ]
+    },
+    {
+      "Key": "txt-5682DD2794ED635F73D7334C#2",
+      "Name": "驳回判决",
+      "Phase": "P1",
+      "Original": "541.8 \"Divisive Ruling\" Ability { id: \"821C\", source: \"Illusory Themis\" }",
+      "Phrase": "",
+      "Time": 541.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33308
+      ]
+    },
+    {
+      "Key": "txt-9C45704ED2338040C41252DF#2",
+      "Name": "驳回否决",
+      "Phase": "P1",
+      "Original": "547.4 \"Dismissal Overruling\" Ability { id: [\"8784\", \"8785\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 547.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34692,
+        34693
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#14",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "553.0 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 553.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-4C41718DD4232106090BDDA0#4",
+      "Name": "仇恨 x8",
+      "Phase": "P1",
+      "Original": "561.6 \"Styx x8\" Ability { id: \"8217\", source: \"Themis\" } duration 7.7",
+      "Phrase": "",
+      "Time": 561.6,
+      "Duration": 7.7,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33303
+      ]
+    },
+    {
+      "Key": "txt-6103474A7450F944D319B81A#2",
+      "Name": "光明奔流 (咏唱)",
+      "Phase": "P1",
+      "Original": "580.4 \"Lightstream (cast)\" Ability { id: \"8203\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 580.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33283
+      ]
+    },
+    {
+      "Key": "txt-194C92FD7875597475709B4E#9",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "589.5 \"--sync--\" Ability { id: \"867F\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 589.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34431
+      ]
+    },
+    {
+      "Key": "txt-5015D4129ADC8DD5917DF5B7#2",
+      "Name": "光明奔流 x7",
+      "Phase": "P1",
+      "Original": "592.6 \"Lightstream x7\" Ability { id: \"8207\", source: \"Arcane Cylinder\" } duration 6.1",
+      "Phrase": "",
+      "Time": 592.6,
+      "Duration": 6.1,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33287
+      ]
+    },
+    {
+      "Key": "txt-2C3652B1E714E011E69AB705#5",
+      "Name": "分歧否决",
+      "Phase": "P1",
+      "Original": "598.9 \"Divisive Overruling\" Ability { id: [\"81EC\", \"81ED\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 598.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33260,
+        33261
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#15",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "603.4 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 603.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-764F79904D39F8D3863CD97E#3",
+      "Name": "正义 1",
+      "Phase": "P1",
+      "Original": "619.5 \"Dike 1\" Ability { id: \"822D\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 619.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33325
+      ]
+    },
+    {
+      "Key": "txt-6B837192AE2B8B24AEA7717B#3",
+      "Name": "正义 2",
+      "Phase": "P1",
+      "Original": "622.6 \"Dike 2\" Ability { id: \"822E\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 622.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33326
+      ]
+    },
+    {
+      "Key": "txt-1328CD47193607B96649EE3F#5",
+      "Name": "陪审团否决",
+      "Phase": "P1",
+      "Original": "638.7 \"Jury Overruling\" Ability { id: [\"81E6\", \"81E7\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 638.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33254,
+        33255
+      ]
+    },
+    {
+      "Key": "txt-31C5833FA4525C0A7668C937#16",
+      "Name": "追加律法/追加刑罚",
+      "Phase": "P1",
+      "Original": "644.7 \"Inevitable Law/Inevitable Sentence\" Ability { id: [\"81FC\", \"81FD\"], source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 644.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33276,
+        33277
+      ]
+    },
+    {
+      "Key": "txt-C8E8FFCE1B70187D2175DBB9#4",
+      "Name": "秩序",
+      "Phase": "P1",
+      "Original": "655.8 \"Eunomia\" Ability { id: \"822B\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 655.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33323
+      ]
+    },
+    {
+      "Key": "txt-1F4CCDDA28E2EDDCDE4D4E99#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "662.5 \"--sync--\" StartsUsing { id: \"822C\", source: \"Themis\" } window 30,10",
+      "Phrase": "",
+      "Time": 662.5,
+      "Duration": 0,
+      "Before": 30.0,
+      "After": 10.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        33324
+      ]
+    },
+    {
+      "Key": "txt-80DDBE4CADD09C8904755BDA#1",
+      "Name": "究极调停 (狂暴)",
+      "Phase": "P1",
+      "Original": "672.5 \"Ultimate Verdict (enrage)\" Ability { id: \"822C\", source: \"Themis\" }",
+      "Phrase": "",
+      "Time": 672.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33324
+      ]
+    }
+  ],
+  "Cues": []
+}

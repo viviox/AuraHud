@@ -1,0 +1,2143 @@
+{
+  "Id": "85a32a5d-6cd5-5ac0-a9c6-77a7e6eab86c",
+  "Name": "阿卡狄亚零式登天斗技场 轻量级2",
+  "Source": "Adapted & translated from https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r2s.txt (Apache-2.0, see NOTICE.md and LICENSE) · thewakingsands/ffxiv-datamining-cn @8e2848311c2b15a0c675752ab234851cd866a34c",
+  "Territory": 1228,
+  "Enabled": true,
+  "Debug": false,
+  "Position": {
+    "X": 70,
+    "Y": 250
+  },
+  "Scale": 1,
+  "Opacity": 0.95,
+  "Offset": 0,
+  "Highlight": 5,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-DBDF6ED1661226175B56DAC4#1",
+      "Name": "重置",
+      "Phase": "P1",
+      "Original": "0.0 \"--Reset--\" ActorControl { command: \"4000000F\" } window 0,100000 jump 0",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 100000.0,
+      "Jump": 0.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 7,
+      "Ids": []
+    },
+    {
+      "Key": "txt-AF981AD42297D82C4674B84E#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "0.0 \"--sync--\" InCombat { inGameCombat: \"1\" } window 0,1",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 1.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 6,
+      "Ids": []
+    },
+    {
+      "Key": "txt-79C7D82BA9650A0A9D11E36C#1",
+      "Name": "甜言蜜语",
+      "Phase": "P1",
+      "Original": "10.6 \"Call Me Honey\" Ability { id: \"9183\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 10.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37251
+      ]
+    },
+    {
+      "Key": "txt-B539937EB526D8CFF0960F6A#1",
+      "Name": "毒液雨/毒液滴落 (咏唱)",
+      "Phase": "P1",
+      "Original": "17.7 \"Splash of Venom/Drop of Venom (cast)\" Ability { id: [\"9184\", \"9185\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 17.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37252,
+        37253
+      ]
+    },
+    {
+      "Key": "txt-CE25C53F0969DE0D47E2457B#1",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "19.8 \"--middle--\" Ability { id: \"9163\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 19.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37219
+      ]
+    },
+    {
+      "Key": "txt-E1A639B7DFD918B43750EC8A#1",
+      "Name": "甜心烈风/甜心旋风 (咏唱)",
+      "Phase": "P1",
+      "Original": "28.8 \"Honey Beeline/Tempting Twist (cast)\" Ability { id: [\"9186\", \"9187\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 28.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37254,
+        37255
+      ]
+    },
+    {
+      "Key": "txt-79F10498ABA4E19B3435629F#1",
+      "Name": "甜心烈风/甜心旋风 (伤害)",
+      "Phase": "P1",
+      "Original": "29.6 \"Honey Beeline/Tempting Twist (damage)\" Ability { id: [\"9AC9\", \"9ACA\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 29.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39625,
+        39626
+      ]
+    },
+    {
+      "Key": "txt-280871F2C46BBBD383A55651#1",
+      "Name": "毒液雨/毒液滴落 (伤害)",
+      "Phase": "P1",
+      "Original": "34.0 \"Splash of Venom/Drop of Venom (damage)\" Ability { id: [\"9189\", \"918A\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 34.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37257,
+        37258
+      ]
+    },
+    {
+      "Key": "txt-737B6D1FCDC3E31F74AEC820#1",
+      "Name": "毒液滴落/毒液雨 (咏唱)",
+      "Phase": "P1",
+      "Original": "40.0 \"Drop of Venom/Splash of Venom (cast)\" Ability { id: [\"9185\", \"9184\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 40.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37253,
+        37252
+      ]
+    },
+    {
+      "Key": "txt-25353930721BAFE60DB948CF#1",
+      "Name": "甜心旋风/甜心烈风 (咏唱)",
+      "Phase": "P1",
+      "Original": "47.7 \"Tempting Twist/Honey Beeline (cast)\" Ability { id: [\"9187\", \"9186\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 47.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37255,
+        37254
+      ]
+    },
+    {
+      "Key": "txt-CA868EB351490ADAD13AF4E4#1",
+      "Name": "甜心旋风/甜心烈风 (伤害)",
+      "Phase": "P1",
+      "Original": "48.4 \"Tempting Twist/Honey Beeline (damage)\" Ability { id: [\"9ACA\", \"9AC9\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 48.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39626,
+        39625
+      ]
+    },
+    {
+      "Key": "txt-B4CF744CA2532D2031126D6C#1",
+      "Name": "毒液滴落/毒液雨 (伤害)",
+      "Phase": "P1",
+      "Original": "53.0 \"Drop of Venom/Splash of Venom (damage)\" Ability { id: [\"918A\", \"9189\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 53.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37258,
+        37257
+      ]
+    },
+    {
+      "Key": "txt-E38CB9BC604DA7F364364D43#1",
+      "Name": "杀人针/杀人斩 (咏唱)",
+      "Phase": "P1",
+      "Original": "60.0 \"Killer Sting/Stinging Slash (cast)\" Ability { id: [\"919C\", \"919B\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 60.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37276,
+        37275
+      ]
+    },
+    {
+      "Key": "txt-B8D0D406947742D0DD7F62C0#1",
+      "Name": "杀人针/杀人斩 (伤害)",
+      "Phase": "P1",
+      "Original": "61.2 \"Killer Sting/Stinging Slash (damage)\" Ability { id: [\"919E\", \"919D\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 61.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37278,
+        37277
+      ]
+    },
+    {
+      "Key": "txt-CE25C53F0969DE0D47E2457B#2",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "69.1 \"--middle--\" Ability { id: \"9163\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 69.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37219
+      ]
+    },
+    {
+      "Key": "txt-FF25EB4F774D10FEA4D6F567#1",
+      "Name": "蜂蜂演唱会【首演】 (咏唱)",
+      "Phase": "P1",
+      "Original": "73.2 \"Honey B. Live: 1st Beat (cast)\" Ability { id: \"9C24\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 73.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39972
+      ]
+    },
+    {
+      "Key": "txt-15EA8688F76D4FF93014E62A#1",
+      "Name": "蜂蜂演唱会【首演】 (伤害)",
+      "Phase": "P1",
+      "Original": "79.5 \"Honey B. Live: 1st Beat (damage)\" Ability { id: \"9A7F\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 79.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39551
+      ]
+    },
+    {
+      "Key": "txt-2E5C0B94241280A468C62C36#1",
+      "Name": "环环心连心/圆圆心连心",
+      "Phase": "P1",
+      "Original": "87.4 \"Centerstage Combo/Outerstage Combo\" Ability { id: [\"91AC\", \"91AD\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 87.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37292,
+        37293
+      ]
+    },
+    {
+      "Key": "txt-43D3FEDCA489D74DC86F0ADE#1",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "88.6 \"Laceration\" Ability { id: \"91B3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 88.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37299
+      ]
+    },
+    {
+      "Key": "txt-8CCAB7D4DEE2A1F1916C3D6C#1",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "91.6 \"Laceration\" Ability { id: \"91B2\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 91.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37298
+      ]
+    },
+    {
+      "Key": "txt-43D3FEDCA489D74DC86F0ADE#2",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "94.9 \"Laceration\" Ability { id: \"91B3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 94.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37299
+      ]
+    },
+    {
+      "Key": "txt-2631F95BB96891241AD7E6E5#1",
+      "Name": "温柔地爱我",
+      "Phase": "P1",
+      "Original": "103.0 \"Love Me Tender\" Ability { id: \"919F\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 103.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37279
+      ]
+    },
+    {
+      "Key": "txt-F8785B64DB404E4B4582A1D6#1",
+      "Name": "炸裂",
+      "Phase": "P1",
+      "Original": "113.2 \"Fracture\" Ability { id: \"91A3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 113.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37283
+      ]
+    },
+    {
+      "Key": "txt-F8785B64DB404E4B4582A1D6#2",
+      "Name": "炸裂",
+      "Phase": "P1",
+      "Original": "117.2 \"Fracture\" Ability { id: \"91A3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 117.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37283
+      ]
+    },
+    {
+      "Key": "txt-F8785B64DB404E4B4582A1D6#3",
+      "Name": "炸裂",
+      "Phase": "P1",
+      "Original": "121.2 \"Fracture\" Ability { id: \"91A3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 121.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37283
+      ]
+    },
+    {
+      "Key": "txt-F8785B64DB404E4B4582A1D6#4",
+      "Name": "炸裂",
+      "Phase": "P1",
+      "Original": "125.2 \"Fracture\" Ability { id: \"91A3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 125.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37283
+      ]
+    },
+    {
+      "Key": "txt-F8785B64DB404E4B4582A1D6#5",
+      "Name": "炸裂",
+      "Phase": "P1",
+      "Original": "129.2 \"Fracture\" Ability { id: \"91A3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 129.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37283
+      ]
+    },
+    {
+      "Key": "txt-F8785B64DB404E4B4582A1D6#6",
+      "Name": "炸裂",
+      "Phase": "P1",
+      "Original": "133.2 \"Fracture\" Ability { id: \"91A3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 133.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37283
+      ]
+    },
+    {
+      "Key": "txt-BF104A7710B37536D1168026#1",
+      "Name": "求爱 (咏唱)",
+      "Phase": "P1",
+      "Original": "136.3 \"Loveseeker (cast)\" Ability { id: \"9B7D\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 136.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39805
+      ]
+    },
+    {
+      "Key": "txt-92FDEA0B4C3F55F4CA591B28#1",
+      "Name": "求爱 (伤害)",
+      "Phase": "P1",
+      "Original": "137.3 \"Loveseeker (damage)\" Ability { id: \"9B7E\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 137.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39806
+      ]
+    },
+    {
+      "Key": "txt-2631F95BB96891241AD7E6E5#2",
+      "Name": "温柔地爱我",
+      "Phase": "P1",
+      "Original": "150.4 \"Love Me Tender\" Ability { id: \"919F\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 150.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37279
+      ]
+    },
+    {
+      "Key": "txt-044B6246930DE71098F2EC8E#1",
+      "Name": "心病",
+      "Phase": "P1",
+      "Original": "158.5 \"Heartsick\" Ability { id: \"91A0\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 158.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37280
+      ]
+    },
+    {
+      "Key": "txt-2E5C0B94241280A468C62C36#2",
+      "Name": "环环心连心/圆圆心连心",
+      "Phase": "P1",
+      "Original": "168.6 \"Centerstage Combo/Outerstage Combo\" Ability { id: [\"91AC\", \"91AD\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 168.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37292,
+        37293
+      ]
+    },
+    {
+      "Key": "txt-43D3FEDCA489D74DC86F0ADE#3",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "169.8 \"Laceration\" Ability { id: \"91B3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 169.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37299
+      ]
+    },
+    {
+      "Key": "txt-8CCAB7D4DEE2A1F1916C3D6C#2",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "172.8 \"Laceration\" Ability { id: \"91B2\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 172.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37298
+      ]
+    },
+    {
+      "Key": "txt-43D3FEDCA489D74DC86F0ADE#4",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "176.1 \"Laceration\" Ability { id: \"91B3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 176.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37299
+      ]
+    },
+    {
+      "Key": "txt-4357DC14ED4D49188D92EBC9#1",
+      "Name": "蜂蜂落幕曲",
+      "Phase": "P1",
+      "Original": "187.2 \"Honey B. Finale\" Ability { id: \"918F\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 187.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37263
+      ]
+    },
+    {
+      "Key": "txt-E38CB9BC604DA7F364364D43#2",
+      "Name": "杀人针/杀人斩 (咏唱)",
+      "Phase": "P1",
+      "Original": "201.4 \"Killer Sting/Stinging Slash (cast)\" Ability { id: [\"919C\", \"919B\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 201.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37276,
+        37275
+      ]
+    },
+    {
+      "Key": "txt-B8D0D406947742D0DD7F62C0#2",
+      "Name": "杀人针/杀人斩 (伤害)",
+      "Phase": "P1",
+      "Original": "202.4 \"Killer Sting/Stinging Slash (damage)\" Ability { id: [\"919E\", \"919D\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 202.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37278,
+        37277
+      ]
+    },
+    {
+      "Key": "txt-81AB9501F51C2B2A204457ED#1",
+      "Name": "告警信息素",
+      "Phase": "P1",
+      "Original": "209.6 \"Alarm Pheromones\" Ability { id: \"917D\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 209.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37245
+      ]
+    },
+    {
+      "Key": "txt-EFA3081237FB951AD7700CF5#1",
+      "Name": "盲目的爱",
+      "Phase": "P1",
+      "Original": "220.2 \"Blinding Love\" duration 17.5",
+      "Phrase": "",
+      "Time": 220.2,
+      "Duration": 17.5,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-CE25C53F0969DE0D47E2457B#3",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "243.3 \"--middle--\" Ability { id: \"9163\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 243.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37219
+      ]
+    },
+    {
+      "Key": "txt-EDA447D61BE3790B1B49B332#1",
+      "Name": "蜂蜂演唱会【再演】",
+      "Phase": "P1",
+      "Original": "247.6 \"Honey B. Live: 2nd Beat\" Ability { id: \"9C25\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 247.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39973
+      ]
+    },
+    {
+      "Key": "txt-6AA08A303F8671A67C39C3BC#1",
+      "Name": "蜂蜂演唱会【再演】",
+      "Phase": "P1",
+      "Original": "253.9 \"Honey B. Live: 2nd Beat\" Ability { id: \"9C27\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 253.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39975
+      ]
+    },
+    {
+      "Key": "txt-B1E4DD7C3834F0012A0B3907#1",
+      "Name": "爱之雨/爱之滴 (咏唱)",
+      "Phase": "P1",
+      "Original": "261.8 \"Spread Love/Drop of Love (cast)\" Ability { id: [\"9B08\", \"9B09\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 261.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39688,
+        39689
+      ]
+    },
+    {
+      "Key": "txt-2631F95BB96891241AD7E6E5#3",
+      "Name": "温柔地爱我",
+      "Phase": "P1",
+      "Original": "271.9 \"Love Me Tender\" Ability { id: \"919F\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 271.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37279
+      ]
+    },
+    {
+      "Key": "txt-9D64DCFE50689DCD46126BB1#1",
+      "Name": "心震",
+      "Phase": "P1",
+      "Original": "276.0 \"Heart-Struck\" #Ability { id: \"91A7\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 276.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-9D64DCFE50689DCD46126BB1#2",
+      "Name": "心震",
+      "Phase": "P1",
+      "Original": "278.0 \"Heart-Struck\" #Ability { id: \"91A7\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 278.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-9D64DCFE50689DCD46126BB1#3",
+      "Name": "心震",
+      "Phase": "P1",
+      "Original": "280.0 \"Heart-Struck\" #Ability { id: \"91A7\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 280.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-044B6246930DE71098F2EC8E#2",
+      "Name": "心病",
+      "Phase": "P1",
+      "Original": "280.0 \"Heartsick\" Ability { id: \"91A0\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 280.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37280
+      ]
+    },
+    {
+      "Key": "txt-9D64DCFE50689DCD46126BB1#4",
+      "Name": "心震",
+      "Phase": "P1",
+      "Original": "282.0 \"Heart-Struck\" #Ability { id: \"91A7\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 282.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-9D64DCFE50689DCD46126BB1#5",
+      "Name": "心震",
+      "Phase": "P1",
+      "Original": "284.0 \"Heart-Struck\" #Ability { id: \"91A7\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 284.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-F6B468CCB7E146DD0C9BD959#1",
+      "Name": "心伤",
+      "Phase": "P1",
+      "Original": "286.0 \"Heartsore\" Ability { id: \"91A1\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 286.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37281
+      ]
+    },
+    {
+      "Key": "txt-F8785B64DB404E4B4582A1D6#7",
+      "Name": "炸裂",
+      "Phase": "P1",
+      "Original": "287.0 \"Fracture\" Ability { id: \"91A3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 287.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37283
+      ]
+    },
+    {
+      "Key": "txt-9DB9FB5DECC94FB5439D1B67#1",
+      "Name": "甜心旋风/甜心烈风 (咏唱)",
+      "Phase": "P1",
+      "Original": "296.0 \"Tempting Twist/Honey Beeline (cast)\" Ability { id: [\"9B0C\", \"9B0D\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 296.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39692,
+        39693
+      ]
+    },
+    {
+      "Key": "txt-3CCA4978CFFABF712F6B0989#1",
+      "Name": "甜心旋风/甜心烈风 (伤害)",
+      "Phase": "P1",
+      "Original": "296.8 \"Tempting Twist/Honey Beeline (damage)\" Ability { id: [\"9B10\", \"9B11\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 296.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39696,
+        39697
+      ]
+    },
+    {
+      "Key": "txt-6E29AE3BF94D3F4B69076618#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "297.0 \"--sync--\" Ability { id: \"9B0A\", source: \"Sweetheart\" }",
+      "Phrase": "",
+      "Time": 297.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39690
+      ]
+    },
+    {
+      "Key": "txt-1BBC9F68F781023F3A0120F7#1",
+      "Name": "爱之雨/爱之滴 (咏唱)",
+      "Phase": "P1",
+      "Original": "301.2 \"Spread Love/Drop of Love (cast)\" Ability { id: [\"9B0E\", \"9B0F\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 301.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39694,
+        39695
+      ]
+    },
+    {
+      "Key": "txt-8CEE89851CB2BBD3572A1A5F#1",
+      "Name": "碎裂",
+      "Phase": "P1",
+      "Original": "301.3 \"Splinter\" Ability { id: \"9B0B\", source: \"Sweetheart\" }",
+      "Phrase": "",
+      "Time": 301.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39691
+      ]
+    },
+    {
+      "Key": "txt-09BB64CCA7C65E7168DE35BB#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "301.6 \"--sync--\" Ability { id: \"918E\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 301.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37262
+      ]
+    },
+    {
+      "Key": "txt-4357DC14ED4D49188D92EBC9#2",
+      "Name": "蜂蜂落幕曲",
+      "Phase": "P1",
+      "Original": "310.2 \"Honey B. Finale\" Ability { id: \"918F\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 310.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37263
+      ]
+    },
+    {
+      "Key": "txt-CE25C53F0969DE0D47E2457B#4",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "321.4 \"--middle--\" Ability { id: \"9163\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 321.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37219
+      ]
+    },
+    {
+      "Key": "txt-B539937EB526D8CFF0960F6A#2",
+      "Name": "毒液雨/毒液滴落 (咏唱)",
+      "Phase": "P1",
+      "Original": "328.5 \"Splash of Venom/Drop of Venom (cast)\" Ability { id: [\"9184\", \"9185\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 328.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37252,
+        37253
+      ]
+    },
+    {
+      "Key": "txt-81AB9501F51C2B2A204457ED#2",
+      "Name": "告警信息素",
+      "Phase": "P1",
+      "Original": "333.6 \"Alarm Pheromones\" Ability { id: \"917D\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 333.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37245
+      ]
+    },
+    {
+      "Key": "txt-56D9EA297975C0EB22B4F582#1",
+      "Name": "毒针 (咏唱)",
+      "Phase": "P1",
+      "Original": "341.5 \"Poison Sting (cast)\" Ability { id: \"9194\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 341.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37268
+      ]
+    },
+    {
+      "Key": "txt-36DB346A5FB491D17E5C9C67#1",
+      "Name": "毒针 (放圈)",
+      "Phase": "P1",
+      "Original": "341.7 \"Poison Sting (drop)\" Ability { id: \"9195\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 341.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37269
+      ]
+    },
+    {
+      "Key": "txt-EFA3081237FB951AD7700CF5#2",
+      "Name": "盲目的爱",
+      "Phase": "P1",
+      "Original": "343.0 \"Blinding Love\" duration 25",
+      "Phrase": "",
+      "Time": 343.0,
+      "Duration": 25.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-36DB346A5FB491D17E5C9C67#2",
+      "Name": "毒针 (放圈)",
+      "Phase": "P1",
+      "Original": "346.7 \"Poison Sting (drop)\" Ability { id: \"9195\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 346.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37269
+      ]
+    },
+    {
+      "Key": "txt-36DB346A5FB491D17E5C9C67#3",
+      "Name": "毒针 (放圈)",
+      "Phase": "P1",
+      "Original": "351.7 \"Poison Sting (drop)\" Ability { id: \"9195\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 351.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37269
+      ]
+    },
+    {
+      "Key": "txt-36DB346A5FB491D17E5C9C67#4",
+      "Name": "毒针 (放圈)",
+      "Phase": "P1",
+      "Original": "356.8 \"Poison Sting (drop)\" Ability { id: \"9195\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 356.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37269
+      ]
+    },
+    {
+      "Key": "txt-17F07F53B08E9F5D8568AC61#1",
+      "Name": "小蜂刺 (咏唱)",
+      "Phase": "P1",
+      "Original": "367.0 \"Bee Sting (cast)\" Ability { id: \"91A8\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 367.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37288
+      ]
+    },
+    {
+      "Key": "txt-5DABB88EDABBA7C65815746E#1",
+      "Name": "小蜂刺 (伤害)",
+      "Phase": "P1",
+      "Original": "368.0 \"Bee Sting (damage)\" Ability { id: \"91A9\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 368.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37289
+      ]
+    },
+    {
+      "Key": "txt-E38CB9BC604DA7F364364D43#3",
+      "Name": "杀人针/杀人斩 (咏唱)",
+      "Phase": "P1",
+      "Original": "375.0 \"Killer Sting/Stinging Slash (cast)\" Ability { id: [\"919C\", \"919B\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 375.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37276,
+        37275
+      ]
+    },
+    {
+      "Key": "txt-B8D0D406947742D0DD7F62C0#3",
+      "Name": "杀人针/杀人斩 (伤害)",
+      "Phase": "P1",
+      "Original": "376.2 \"Killer Sting/Stinging Slash (damage)\" Ability { id: [\"919E\", \"919D\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 376.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37278,
+        37277
+      ]
+    },
+    {
+      "Key": "txt-25353930721BAFE60DB948CF#2",
+      "Name": "甜心旋风/甜心烈风 (咏唱)",
+      "Phase": "P1",
+      "Original": "388.2 \"Tempting Twist/Honey Beeline (cast)\" Ability { id: [\"9187\", \"9186\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 388.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37255,
+        37254
+      ]
+    },
+    {
+      "Key": "txt-CA868EB351490ADAD13AF4E4#2",
+      "Name": "甜心旋风/甜心烈风 (伤害)",
+      "Phase": "P1",
+      "Original": "389.0 \"Tempting Twist/Honey Beeline (damage)\" Ability { id: [\"9ACA\", \"9AC9\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 389.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39626,
+        39625
+      ]
+    },
+    {
+      "Key": "txt-280871F2C46BBBD383A55651#2",
+      "Name": "毒液雨/毒液滴落 (伤害)",
+      "Phase": "P1",
+      "Original": "393.4 \"Splash of Venom/Drop of Venom (damage)\" Ability { id: [\"9189\", \"918A\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 393.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37257,
+        37258
+      ]
+    },
+    {
+      "Key": "txt-CE25C53F0969DE0D47E2457B#5",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "402.4 \"--middle--\" Ability { id: \"9163\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 402.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37219
+      ]
+    },
+    {
+      "Key": "txt-39009B2FA6A1E0709B755BBE#1",
+      "Name": "蜂蜂演唱会【三演】",
+      "Phase": "P1",
+      "Original": "406.5 \"Honey B. Live: 3rd Beat\" Ability { id: \"9C26\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 406.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39974
+      ]
+    },
+    {
+      "Key": "txt-8E5138B1C78727A0DC6E4F81#1",
+      "Name": "蜂蜂演唱会【三演】",
+      "Phase": "P1",
+      "Original": "412.8 \"Honey B. Live: 3rd Beat\" Ability { id: \"9C28\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 412.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39976
+      ]
+    },
+    {
+      "Key": "txt-B1E4DD7C3834F0012A0B3907#2",
+      "Name": "爱之雨/爱之滴 (咏唱)",
+      "Phase": "P1",
+      "Original": "419.7 \"Spread Love/Drop of Love (cast)\" Ability { id: [\"9B08\", \"9B09\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 419.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39688,
+        39689
+      ]
+    },
+    {
+      "Key": "txt-2E5C0B94241280A468C62C36#3",
+      "Name": "环环心连心/圆圆心连心",
+      "Phase": "P1",
+      "Original": "426.8 \"Centerstage Combo/Outerstage Combo\" Ability { id: [\"91AC\", \"91AD\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 426.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37292,
+        37293
+      ]
+    },
+    {
+      "Key": "txt-43D3FEDCA489D74DC86F0ADE#5",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "428.0 \"Laceration\" Ability { id: \"91B3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 428.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37299
+      ]
+    },
+    {
+      "Key": "txt-8CCAB7D4DEE2A1F1916C3D6C#3",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "431.0 \"Laceration\" Ability { id: \"91B2\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 431.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37298
+      ]
+    },
+    {
+      "Key": "txt-43D3FEDCA489D74DC86F0ADE#6",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "434.3 \"Laceration\" Ability { id: \"91B3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 434.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37299
+      ]
+    },
+    {
+      "Key": "txt-2F21F79CE81A9A7A83133C5A#1",
+      "Name": "大爆炸",
+      "Phase": "P1",
+      "Original": "438.9 \"Big Burst\" Ability { id: \"91B6\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 438.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37302
+      ]
+    },
+    {
+      "Key": "txt-F8785B64DB404E4B4582A1D6#8",
+      "Name": "炸裂",
+      "Phase": "P1",
+      "Original": "442.2 \"Fracture\" Ability { id: \"91A3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 442.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37283
+      ]
+    },
+    {
+      "Key": "txt-2E5C0B94241280A468C62C36#4",
+      "Name": "环环心连心/圆圆心连心",
+      "Phase": "P1",
+      "Original": "446.4 \"Centerstage Combo/Outerstage Combo\" Ability { id: [\"91AC\", \"91AD\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 446.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37292,
+        37293
+      ]
+    },
+    {
+      "Key": "txt-43D3FEDCA489D74DC86F0ADE#7",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "447.6 \"Laceration\" Ability { id: \"91B3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 447.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37299
+      ]
+    },
+    {
+      "Key": "txt-8CCAB7D4DEE2A1F1916C3D6C#4",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "450.6 \"Laceration\" Ability { id: \"91B2\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 450.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37298
+      ]
+    },
+    {
+      "Key": "txt-43D3FEDCA489D74DC86F0ADE#8",
+      "Name": "斩击",
+      "Phase": "P1",
+      "Original": "453.9 \"Laceration\" Ability { id: \"91B3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 453.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37299
+      ]
+    },
+    {
+      "Key": "txt-2F21F79CE81A9A7A83133C5A#2",
+      "Name": "大爆炸",
+      "Phase": "P1",
+      "Original": "458.9 \"Big Burst\" Ability { id: \"91B6\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 458.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37302
+      ]
+    },
+    {
+      "Key": "txt-F8785B64DB404E4B4582A1D6#9",
+      "Name": "炸裂",
+      "Phase": "P1",
+      "Original": "461.9 \"Fracture\" Ability { id: \"91A3\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 461.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37283
+      ]
+    },
+    {
+      "Key": "txt-9DB9FB5DECC94FB5439D1B67#2",
+      "Name": "甜心旋风/甜心烈风 (咏唱)",
+      "Phase": "P1",
+      "Original": "471.7 \"Tempting Twist/Honey Beeline (cast)\" Ability { id: [\"9B0C\", \"9B0D\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 471.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39692,
+        39693
+      ]
+    },
+    {
+      "Key": "txt-3CCA4978CFFABF712F6B0989#2",
+      "Name": "甜心旋风/甜心烈风 (伤害)",
+      "Phase": "P1",
+      "Original": "472.5 \"Tempting Twist/Honey Beeline (damage)\" Ability { id: [\"9B10\", \"9B11\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 472.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39696,
+        39697
+      ]
+    },
+    {
+      "Key": "txt-6E29AE3BF94D3F4B69076618#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "472.7 \"--sync--\" Ability { id: \"9B0A\", source: \"Sweetheart\" }",
+      "Phrase": "",
+      "Time": 472.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39690
+      ]
+    },
+    {
+      "Key": "txt-1BBC9F68F781023F3A0120F7#2",
+      "Name": "爱之雨/爱之滴 (咏唱)",
+      "Phase": "P1",
+      "Original": "476.9 \"Spread Love/Drop of Love (cast)\" Ability { id: [\"9B0E\", \"9B0F\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 476.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39694,
+        39695
+      ]
+    },
+    {
+      "Key": "txt-8CEE89851CB2BBD3572A1A5F#2",
+      "Name": "碎裂",
+      "Phase": "P1",
+      "Original": "477.0 \"Splinter\" Ability { id: \"9B0B\", source: \"Sweetheart\" }",
+      "Phrase": "",
+      "Time": 477.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39691
+      ]
+    },
+    {
+      "Key": "txt-4357DC14ED4D49188D92EBC9#3",
+      "Name": "蜂蜂落幕曲",
+      "Phase": "P1",
+      "Original": "484.9 \"Honey B. Finale\" Ability { id: \"918F\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 484.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37263
+      ]
+    },
+    {
+      "Key": "txt-E38CB9BC604DA7F364364D43#4",
+      "Name": "杀人针/杀人斩 (咏唱)",
+      "Phase": "P1",
+      "Original": "498.0 \"Killer Sting/Stinging Slash (cast)\" Ability { id: [\"919C\", \"919B\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 498.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37276,
+        37275
+      ]
+    },
+    {
+      "Key": "txt-B8D0D406947742D0DD7F62C0#4",
+      "Name": "杀人针/杀人斩 (伤害)",
+      "Phase": "P1",
+      "Original": "499.2 \"Killer Sting/Stinging Slash (damage)\" Ability { id: [\"919E\", \"919D\"], source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 499.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37278,
+        37277
+      ]
+    },
+    {
+      "Key": "txt-CE25C53F0969DE0D47E2457B#6",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "508.2 \"--middle--\" Ability { id: \"9163\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 508.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37219
+      ]
+    },
+    {
+      "Key": "txt-D894006CE8516CEE5AC6DF88#1",
+      "Name": "黑心 (咏唱)",
+      "Phase": "P1",
+      "Original": "511.3 \"Rotten Heart (cast)\" Ability { id: \"91AA\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 511.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37290
+      ]
+    },
+    {
+      "Key": "txt-E4DFC991BB302B17AB709FC2#1",
+      "Name": "黑心 (伤害)",
+      "Phase": "P1",
+      "Original": "515.0 \"Rotten Heart (damage)\" Ability { id: \"91D2\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 515.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37330
+      ]
+    },
+    {
+      "Key": "txt-79C7D82BA9650A0A9D11E36C#2",
+      "Name": "甜言蜜语",
+      "Phase": "P1",
+      "Original": "531.5 \"Call Me Honey\" Ability { id: \"9183\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 531.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37251
+      ]
+    },
+    {
+      "Key": "txt-79C7D82BA9650A0A9D11E36C#3",
+      "Name": "甜言蜜语",
+      "Phase": "P1",
+      "Original": "548.6 \"Call Me Honey\" Ability { id: \"9183\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 548.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37251
+      ]
+    },
+    {
+      "Key": "txt-79C7D82BA9650A0A9D11E36C#4",
+      "Name": "甜言蜜语",
+      "Phase": "P1",
+      "Original": "565.7 \"Call Me Honey\" Ability { id: \"9183\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 565.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37251
+      ]
+    },
+    {
+      "Key": "txt-79C7D82BA9650A0A9D11E36C#5",
+      "Name": "甜言蜜语",
+      "Phase": "P1",
+      "Original": "582.9 \"Call Me Honey\" Ability { id: \"9183\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 582.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37251
+      ]
+    },
+    {
+      "Key": "txt-75E14EBFBCF3472CB429805D#1",
+      "Name": "骤然心痛 (眩晕 狂暴)",
+      "Phase": "P1",
+      "Original": "604.9 \"Sheer Heart Attack (stun for enrage)\" Ability { id: \"91B7\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 604.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37303
+      ]
+    },
+    {
+      "Key": "txt-675BB4679102CB5ABB5AD9E7#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "605.9 \"--sync--\" Ability { id: \"9703\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 605.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38659
+      ]
+    },
+    {
+      "Key": "txt-C5FF0AAD1EC2CAE1EC17BECA#1",
+      "Name": "蜂蜂落幕曲 (狂暴)",
+      "Phase": "P1",
+      "Original": "608.1 \"Honey B. Finale (enrage)\" Ability { id: \"91B8\", source: \"Honey B. Lovely\" }",
+      "Phrase": "",
+      "Time": 608.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37304
+      ]
+    }
+  ],
+  "Cues": []
+}

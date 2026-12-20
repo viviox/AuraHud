@@ -1,0 +1,3217 @@
+{
+  "Id": "2bca5009-a65e-582d-9ec5-c083051c523f",
+  "Name": "阿卡狄亚零式登天斗技场 轻量级1",
+  "Source": "Adapted & translated from https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r1s.txt (Apache-2.0, see NOTICE.md and LICENSE) · thewakingsands/ffxiv-datamining-cn @8e2848311c2b15a0c675752ab234851cd866a34c",
+  "Territory": 1226,
+  "Enabled": true,
+  "Debug": false,
+  "Position": {
+    "X": 70,
+    "Y": 250
+  },
+  "Scale": 1,
+  "Opacity": 0.95,
+  "Offset": 0,
+  "Highlight": 5,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-D47C8F5C236D2759D09E5237#1",
+      "Name": "重置",
+      "Phase": "P1",
+      "Original": "0.0 \"--Reset--\" ActorControl { command: \"4000000F\" } window 0,100000 jump 0",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 100000.0,
+      "Jump": 0.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 7,
+      "Ids": []
+    },
+    {
+      "Key": "txt-F3E48518DA65345A8197E12D#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "0.0 \"--sync--\" InCombat { inGameCombat: \"1\" } window 0,1",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 1.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 6,
+      "Ids": []
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#1",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "5.2 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" } window 6,5",
+      "Phrase": "",
+      "Time": 5.2,
+      "Duration": 0,
+      "Before": 6.0,
+      "After": 5.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-A86EB7CF138044BCCDD43F67#1",
+      "Name": "四连尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "13.3 \"Quadruple Crossing (cast)\" Ability { id: \"943C\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 13.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37948
+      ]
+    },
+    {
+      "Key": "txt-E375A8B1C53A03B63B756F29#1",
+      "Name": "四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "14.1 \"Quadruple Crossing (damage)\" Ability { id: \"943F\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 14.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37951
+      ]
+    },
+    {
+      "Key": "txt-E375A8B1C53A03B63B756F29#2",
+      "Name": "四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "17.1 \"Quadruple Crossing (damage)\" Ability { id: \"943F\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 17.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37951
+      ]
+    },
+    {
+      "Key": "txt-322E7878B08EAAA8ADA6B220#1",
+      "Name": "四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "20.0 \"Quadruple Crossing (damage)\" Ability { id: \"9440\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 20.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37952
+      ]
+    },
+    {
+      "Key": "txt-322E7878B08EAAA8ADA6B220#2",
+      "Name": "四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "23.0 \"Quadruple Crossing (damage)\" Ability { id: \"9440\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 23.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37952
+      ]
+    },
+    {
+      "Key": "txt-338CBD4AE236B2DD80436895#1",
+      "Name": "踩奶 (一)",
+      "Phase": "P1",
+      "Original": "32.4 \"Biscuit Maker (First)\" Ability { id: \"9495\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 32.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38037
+      ]
+    },
+    {
+      "Key": "txt-517CED74F06025D0CDD69183#1",
+      "Name": "踩奶 (二)",
+      "Phase": "P1",
+      "Original": "34.4 \"Biscuit Maker (Second)\" Ability { id: \"9496\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 34.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38038
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#2",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "44.4 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 44.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-ED123E4C9ACF1E288F07B764#1",
+      "Name": "猫生九命",
+      "Phase": "P1",
+      "Original": "49.4 \"Nine Lives\" Ability { id: \"9461\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 49.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37985
+      ]
+    },
+    {
+      "Key": "txt-D240CAD4E147E474EE10AA9E#1",
+      "Name": "二连尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "56.4 \"One-two Paw (cast)\" Ability { id: [\"9439\", \"9436\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 56.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37945,
+        37942
+      ]
+    },
+    {
+      "Key": "txt-DBF1988EA5C30866E4B0DAAB#1",
+      "Name": "二连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "57.4 \"One-two Paw (damage)\" Ability { id: [\"943B\", \"9437\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 57.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37947,
+        37943
+      ]
+    },
+    {
+      "Key": "txt-53D03DA64EFE68C743A6C969#1",
+      "Name": "二连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "60.4 \"One-two Paw (damage)\" Ability { id: [\"943A\", \"9438\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 60.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37946,
+        37944
+      ]
+    },
+    {
+      "Key": "txt-9D0F1BBC1B4C15D92CB04C8A#1",
+      "Name": "灵魂之影",
+      "Phase": "P1",
+      "Original": "64.4 \"Soulshade\" Ability { id: \"9462\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 64.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37986
+      ]
+    },
+    {
+      "Key": "txt-F208E39AEA7694D57DC9D6F4#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "69.7 \"--sync--\" Ability { id: \"9463\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 69.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37987
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#3",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "72.7 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 72.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-ED123E4C9ACF1E288F07B764#2",
+      "Name": "猫生九命",
+      "Phase": "P1",
+      "Original": "78.7 \"Nine Lives\" Ability { id: \"9461\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 78.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37985
+      ]
+    },
+    {
+      "Key": "txt-2085B50E32D5DC2B1493947E#1",
+      "Name": "二连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "81.7 \"One-two Paw (damage)\" Ability { id: [\"9467\", \"9465\"], source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 81.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37991,
+        37989
+      ]
+    },
+    {
+      "Key": "txt-9C61FF1987FC727DBE0EDFB1#1",
+      "Name": "二连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "84.7 \"One-two Paw (damage)\" Ability { id: [\"9468\", \"9466\"], source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 84.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37992,
+        37990
+      ]
+    },
+    {
+      "Key": "txt-903658805132FF3026BE90C3#1",
+      "Name": "四重利爪/双重利爪 (咏唱)",
+      "Phase": "P1",
+      "Original": "86.7 \"Quadruple Swipe/Double Swipe (cast)\" Ability { id: [\"945D\", \"945F\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 86.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37981,
+        37983
+      ]
+    },
+    {
+      "Key": "txt-0A2E76E73347BA8B1F2453B4#1",
+      "Name": "四重利爪/双重利爪 (伤害)",
+      "Phase": "P1",
+      "Original": "87.7 \"Quadruple Swipe/Double Swipe (damage)\" Ability { id: [\"945E\", \"9460\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 87.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37982,
+        37984
+      ]
+    },
+    {
+      "Key": "txt-9D0F1BBC1B4C15D92CB04C8A#2",
+      "Name": "灵魂之影",
+      "Phase": "P1",
+      "Original": "92.7 \"Soulshade\" Ability { id: \"9462\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 92.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37986
+      ]
+    },
+    {
+      "Key": "txt-7F92CE77C26E0E767DEE00CB#1",
+      "Name": "猫跳四连尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "99.7 \"Leaping Quadruple Crossing (cast)\" Ability { id: [\"9457\", \"982F\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 99.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37975,
+        38959
+      ]
+    },
+    {
+      "Key": "txt-F208E39AEA7694D57DC9D6F4#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "100.1 \"--sync--\" Ability { id: \"9463\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 100.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37987
+      ]
+    },
+    {
+      "Key": "txt-1B32FFA78673E69519E61022#1",
+      "Name": "猫跳四连尖甲 (跳)",
+      "Phase": "P1",
+      "Original": "100.8 \"Leaping Quadruple Crossing (jump)\" Ability { id: \"9458\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 100.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37976
+      ]
+    },
+    {
+      "Key": "txt-4A4EB607DE504851F20A4434#1",
+      "Name": "猫跳四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "101.6 \"Leaping Quadruple Crossing (damage)\" Ability { id: \"945B\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 101.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37979
+      ]
+    },
+    {
+      "Key": "txt-4A4EB607DE504851F20A4434#2",
+      "Name": "猫跳四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "104.5 \"Leaping Quadruple Crossing (damage)\" Ability { id: \"945B\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 104.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37979
+      ]
+    },
+    {
+      "Key": "txt-001443C1E713D3EB208700DA#1",
+      "Name": "猫跳四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "107.4 \"Leaping Quadruple Crossing (damage)\" Ability { id: \"945C\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 107.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37980
+      ]
+    },
+    {
+      "Key": "txt-001443C1E713D3EB208700DA#2",
+      "Name": "猫跳四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "110.2 \"Leaping Quadruple Crossing (damage)\" Ability { id: \"945C\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 110.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37980
+      ]
+    },
+    {
+      "Key": "txt-4E624BC52E654B34DB1AB409#1",
+      "Name": "四重利爪/双重利爪",
+      "Phase": "P1",
+      "Original": "111.1 \"Quadruple Swipe/Double Swipe\" Ability { id: [\"9480\", \"9482\"], source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 111.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38016,
+        38018
+      ]
+    },
+    {
+      "Key": "txt-E6C94741C7A049CC3926833C#1",
+      "Name": "血腥抓挠",
+      "Phase": "P1",
+      "Original": "121.8 \"Bloody Scratch\" Ability { id: \"9494\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 121.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38036
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#4",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "131.9 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 131.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-40A2CA5F1AA64B65F9FBC709#1",
+      "Name": "捕鼠 (预兆)",
+      "Phase": "P1",
+      "Original": "135.3 \"Mouser (telegraphs)\" StartsUsing { id: \"9441\", source: \"Black Cat\" } duration 9.7",
+      "Phrase": "",
+      "Time": 135.3,
+      "Duration": 9.7,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        37953
+      ]
+    },
+    {
+      "Key": "txt-D693A39D9816A8F7A49E4ACB#1",
+      "Name": "捕鼠 (命中)",
+      "Phase": "P1",
+      "Original": "145.0 \"Mouser (hits)\" Ability { id: \"9441\", source: \"Black Cat\" } duration 10.4",
+      "Phrase": "",
+      "Time": 145.0,
+      "Duration": 10.4,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37953
+      ]
+    },
+    {
+      "Key": "txt-D7E3EE627F563CF96BC7A5F4#1",
+      "Name": "模仿之猫",
+      "Phase": "P1",
+      "Original": "166.0 \"Copycat\" Ability { id: \"9445\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 166.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37957
+      ]
+    },
+    {
+      "Key": "txt-A41C783A52EA83BD490ABD5F#1",
+      "Name": "腾身开膛 (咏唱)",
+      "Phase": "P1",
+      "Original": "175.9 \"Elevate and Eviscerate (cast)\" Ability { id: [\"9446\", \"9448\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 175.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37958,
+        37960
+      ]
+    },
+    {
+      "Key": "txt-D8898009A9162ED4373EFCD0#1",
+      "Name": "腾身开膛 (命中)",
+      "Phase": "P1",
+      "Original": "178.3 \"Elevate and Eviscerate (hit)\" Ability { id: [\"9447\", \"9449\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 178.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37959,
+        37961
+      ]
+    },
+    {
+      "Key": "txt-9517339FE242ACE92AA8E01F#1",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "179.2 \"Shockwave\" Ability { id: \"944A\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 179.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37962
+      ]
+    },
+    {
+      "Key": "txt-AA4669EF947A0BFA98F0BB0D#1",
+      "Name": "冲击",
+      "Phase": "P1",
+      "Original": "182.1 \"Impact\" Ability { id: [\"9953\", \"9954\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 182.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39251,
+        39252
+      ]
+    },
+    {
+      "Key": "txt-A41C783A52EA83BD490ABD5F#2",
+      "Name": "腾身开膛 (咏唱)",
+      "Phase": "P1",
+      "Original": "187.1 \"Elevate and Eviscerate (cast)\" Ability { id: [\"9446\", \"9448\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 187.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37958,
+        37960
+      ]
+    },
+    {
+      "Key": "txt-D8898009A9162ED4373EFCD0#2",
+      "Name": "腾身开膛 (命中)",
+      "Phase": "P1",
+      "Original": "189.5 \"Elevate and Eviscerate (hit)\" Ability { id: [\"9447\", \"9449\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 189.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37959,
+        37961
+      ]
+    },
+    {
+      "Key": "txt-9517339FE242ACE92AA8E01F#2",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "190.4 \"Shockwave\" Ability { id: \"944A\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 190.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37962
+      ]
+    },
+    {
+      "Key": "txt-AA4669EF947A0BFA98F0BB0D#2",
+      "Name": "冲击",
+      "Phase": "P1",
+      "Original": "193.3 \"Impact\" Ability { id: [\"9953\", \"9954\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 193.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39251,
+        39252
+      ]
+    },
+    {
+      "Key": "txt-A41C783A52EA83BD490ABD5F#3",
+      "Name": "腾身开膛 (咏唱)",
+      "Phase": "P1",
+      "Original": "198.3 \"Elevate and Eviscerate (cast)\" Ability { id: [\"9446\", \"9448\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 198.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37958,
+        37960
+      ]
+    },
+    {
+      "Key": "txt-D8898009A9162ED4373EFCD0#3",
+      "Name": "腾身开膛 (命中)",
+      "Phase": "P1",
+      "Original": "200.7 \"Elevate and Eviscerate (hit)\" Ability { id: [\"9447\", \"9449\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 200.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37959,
+        37961
+      ]
+    },
+    {
+      "Key": "txt-9517339FE242ACE92AA8E01F#3",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "201.6 \"Shockwave\" Ability { id: \"944A\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 201.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37962
+      ]
+    },
+    {
+      "Key": "txt-AA4669EF947A0BFA98F0BB0D#3",
+      "Name": "冲击",
+      "Phase": "P1",
+      "Original": "202.2 \"Impact\" Ability { id: [\"9953\", \"9954\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 202.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39251,
+        39252
+      ]
+    },
+    {
+      "Key": "txt-A41C783A52EA83BD490ABD5F#4",
+      "Name": "腾身开膛 (咏唱)",
+      "Phase": "P1",
+      "Original": "209.5 \"Elevate and Eviscerate (cast)\" Ability { id: [\"9446\", \"9448\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 209.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37958,
+        37960
+      ]
+    },
+    {
+      "Key": "txt-D8898009A9162ED4373EFCD0#4",
+      "Name": "腾身开膛 (命中)",
+      "Phase": "P1",
+      "Original": "211.9 \"Elevate and Eviscerate (hit)\" Ability { id: [\"9447\", \"9449\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 211.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37959,
+        37961
+      ]
+    },
+    {
+      "Key": "txt-9517339FE242ACE92AA8E01F#4",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "212.8 \"Shockwave\" Ability { id: \"944A\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 212.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37962
+      ]
+    },
+    {
+      "Key": "txt-AA4669EF947A0BFA98F0BB0D#4",
+      "Name": "冲击",
+      "Phase": "P1",
+      "Original": "213.4 \"Impact\" Ability { id: [\"9953\", \"9954\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 213.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39251,
+        39252
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#5",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "216.1 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 216.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-338CBD4AE236B2DD80436895#2",
+      "Name": "踩奶 (一)",
+      "Phase": "P1",
+      "Original": "223.2 \"Biscuit Maker (First)\" Ability { id: \"9495\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 223.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38037
+      ]
+    },
+    {
+      "Key": "txt-517CED74F06025D0CDD69183#2",
+      "Name": "踩奶 (二)",
+      "Phase": "P1",
+      "Original": "225.2 \"Biscuit Maker (Second)\" Ability { id: \"9496\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 225.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38038
+      ]
+    },
+    {
+      "Key": "txt-E06649EBB1DA2838B51264FC#1",
+      "Name": "冲击波 (咏唱)",
+      "Phase": "P1",
+      "Original": "235.2 \"Shockwave (cast)\" Ability { id: \"944B\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 235.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37963
+      ]
+    },
+    {
+      "Key": "txt-B9247B56576165BDC775C19A#1",
+      "Name": "冲击波 (命中)",
+      "Phase": "P1",
+      "Original": "236.2 \"Shockwave (hit)\" Ability { id: \"944C\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 236.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37964
+      ]
+    },
+    {
+      "Key": "txt-A1016AB1CB1D92352A0D910C#1",
+      "Name": "猫怪突风",
+      "Phase": "P1",
+      "Original": "240.0 \"Grimalkin Gale\" Ability { id: \"9B84\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 240.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39812
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#6",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "250.3 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 250.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-ED123E4C9ACF1E288F07B764#3",
+      "Name": "猫生九命",
+      "Phase": "P1",
+      "Original": "255.3 \"Nine Lives\" Ability { id: \"9461\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 255.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37985
+      ]
+    },
+    {
+      "Key": "txt-FF5CB956F1BC3ED9BBE6E56C#1",
+      "Name": "猫跳二连尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "262.3 \"Leaping One-two Paw (cast)\" Ability { id: [\"9450\", \"944F\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 262.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37968,
+        37967
+      ]
+    },
+    {
+      "Key": "txt-584FBB59488300F16CA89D62#1",
+      "Name": "猫跳二连尖甲 (跳)",
+      "Phase": "P1",
+      "Original": "263.3 \"Leaping One-two Paw (jump)\" Ability { id: [\"9454\", \"9451\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 263.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37972,
+        37969
+      ]
+    },
+    {
+      "Key": "txt-F6D6A792BEBFBCD42F8C089A#1",
+      "Name": "猫跳二连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "264.1 \"Leaping One-two Paw (damage)\" Ability { id: [\"9456\", \"9452\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 264.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37974,
+        37970
+      ]
+    },
+    {
+      "Key": "txt-5FFC5FBE8898298B7F2BBE6C#1",
+      "Name": "猫跳二连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "266.1 \"Leaping One-two Paw (damage)\" Ability { id: [\"9455\", \"9453\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 266.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37973,
+        37971
+      ]
+    },
+    {
+      "Key": "txt-9D0F1BBC1B4C15D92CB04C8A#3",
+      "Name": "灵魂之影",
+      "Phase": "P1",
+      "Original": "271.3 \"Soulshade\" Ability { id: \"9462\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 271.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37986
+      ]
+    },
+    {
+      "Key": "txt-ED123E4C9ACF1E288F07B764#4",
+      "Name": "猫生九命",
+      "Phase": "P1",
+      "Original": "276.3 \"Nine Lives\" Ability { id: \"9461\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 276.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37985
+      ]
+    },
+    {
+      "Key": "txt-310A8FFE6181D4B5521BDC8B#1",
+      "Name": "猫跳四连尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "283.5 \"Leaping Quadruple Crossing (cast)\" Ability { id: \"9457\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 283.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37975
+      ]
+    },
+    {
+      "Key": "txt-1B32FFA78673E69519E61022#2",
+      "Name": "猫跳四连尖甲 (跳)",
+      "Phase": "P1",
+      "Original": "284.5 \"Leaping Quadruple Crossing (jump)\" Ability { id: \"9458\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 284.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37976
+      ]
+    },
+    {
+      "Key": "txt-4A4EB607DE504851F20A4434#3",
+      "Name": "猫跳四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "285.3 \"Leaping Quadruple Crossing (damage)\" Ability { id: \"945B\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 285.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37979
+      ]
+    },
+    {
+      "Key": "txt-4A4EB607DE504851F20A4434#4",
+      "Name": "猫跳四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "288.2 \"Leaping Quadruple Crossing (damage)\" Ability { id: \"945B\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 288.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37979
+      ]
+    },
+    {
+      "Key": "txt-001443C1E713D3EB208700DA#3",
+      "Name": "猫跳四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "291.1 \"Leaping Quadruple Crossing (damage)\" Ability { id: \"945C\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 291.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37980
+      ]
+    },
+    {
+      "Key": "txt-001443C1E713D3EB208700DA#4",
+      "Name": "猫跳四连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "294.1 \"Leaping Quadruple Crossing (damage)\" Ability { id: \"945C\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 294.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37980
+      ]
+    },
+    {
+      "Key": "txt-9D0F1BBC1B4C15D92CB04C8A#4",
+      "Name": "灵魂之影",
+      "Phase": "P1",
+      "Original": "298.5 \"Soulshade\" Ability { id: \"9462\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 298.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37986
+      ]
+    },
+    {
+      "Key": "txt-F208E39AEA7694D57DC9D6F4#3",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "311.6 \"--sync--\" Ability { id: \"9463\", source: \"Soulshade\" } jump \"pattern2\"",
+      "Phrase": "",
+      "Time": 311.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": 400.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37987
+      ]
+    },
+    {
+      "Key": "txt-4AA94B607A7524CD6A916266#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "318.6 \"--sync--\" Ability { id: \"87A2\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 318.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34722
+      ]
+    },
+    {
+      "Key": "txt-45E945CEB344E9560DC6F5B8#1",
+      "Name": "暴风裂 (咏唱)",
+      "Phase": "P1",
+      "Original": "323.6 \"Tempestuous Tear (cast)\" Ability { id: \"9483\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 323.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38019
+      ]
+    },
+    {
+      "Key": "txt-110EB9686D86649BAA3DFF0E#1",
+      "Name": "猫跳二连尖甲",
+      "Phase": "P1",
+      "Original": "324.4 \"Leaping One-two Paw\" Ability { id: \"9478\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 324.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38008
+      ]
+    },
+    {
+      "Key": "txt-5FD4A6E31D3E9DD3EC86228C#1",
+      "Name": "暴风裂 (伤害)",
+      "Phase": "P1",
+      "Original": "324.4 \"Tempestuous Tear (damage)\" Ability { id: \"9484\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 324.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38020
+      ]
+    },
+    {
+      "Key": "txt-568856DD47AF3562CA158645#1",
+      "Name": "猫跳二连尖甲",
+      "Phase": "P1",
+      "Original": "326.4 \"Leaping One-two Paw\" Ability { id: \"9477\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 326.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38007
+      ]
+    },
+    {
+      "Key": "txt-F208E39AEA7694D57DC9D6F4#4",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "335.6 \"--sync--\" Ability { id: \"9463\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 335.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37987
+      ]
+    },
+    {
+      "Key": "txt-A2BCC7E554335CC67B1C208E#1",
+      "Name": "剪指甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "348.7 \"Nailchipper (cast)\" Ability { id: \"9485\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 348.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38021
+      ]
+    },
+    {
+      "Key": "txt-115883CD00F5361945B05C2A#1",
+      "Name": "猫跳四连尖甲",
+      "Phase": "P1",
+      "Original": "349.5 \"Leaping Quadruple Crossing\" Ability { id: \"947D\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 349.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38013
+      ]
+    },
+    {
+      "Key": "txt-16A09C4B100D5A754C264AFA#1",
+      "Name": "剪指甲 (伤害)",
+      "Phase": "P1",
+      "Original": "349.6 \"Nailchipper (damage)\" Ability { id: \"9486\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 349.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38022
+      ]
+    },
+    {
+      "Key": "txt-115883CD00F5361945B05C2A#2",
+      "Name": "猫跳四连尖甲",
+      "Phase": "P1",
+      "Original": "352.4 \"Leaping Quadruple Crossing\" Ability { id: \"947D\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 352.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38013
+      ]
+    },
+    {
+      "Key": "txt-8ABA3A6E66A8E02AA246E849#1",
+      "Name": "猫跳四连尖甲",
+      "Phase": "P1",
+      "Original": "355.3 \"Leaping Quadruple Crossing\" Ability { id: \"947E\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 355.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38014
+      ]
+    },
+    {
+      "Key": "txt-16A09C4B100D5A754C264AFA#2",
+      "Name": "剪指甲 (伤害)",
+      "Phase": "P1",
+      "Original": "358.3 \"Nailchipper (damage)\" Ability { id: \"9486\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 358.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38022
+      ]
+    },
+    {
+      "Key": "txt-8ABA3A6E66A8E02AA246E849#2",
+      "Name": "猫跳四连尖甲",
+      "Phase": "P1",
+      "Original": "358.3 \"Leaping Quadruple Crossing\" Ability { id: \"947E\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 358.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38014
+      ]
+    },
+    {
+      "Key": "txt-E6C94741C7A049CC3926833C#2",
+      "Name": "血腥抓挠",
+      "Phase": "P1",
+      "Original": "369.7 \"Bloody Scratch\" Ability { id: \"9494\", source: \"Black Cat\" } forcejump \"tiles2\"",
+      "Phrase": "",
+      "Time": 369.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": 500.0,
+      "Force": true,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38036
+      ]
+    },
+    {
+      "Key": "txt-F208E39AEA7694D57DC9D6F4#5",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "400.0 \"--sync--\" Ability { id: \"9463\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 400.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37987
+      ]
+    },
+    {
+      "Key": "txt-A2BCC7E554335CC67B1C208E#2",
+      "Name": "剪指甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "413.0 \"Nailchipper (cast)\" Ability { id: \"9485\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 413.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38021
+      ]
+    },
+    {
+      "Key": "txt-115883CD00F5361945B05C2A#3",
+      "Name": "猫跳四连尖甲",
+      "Phase": "P1",
+      "Original": "413.8 \"Leaping Quadruple Crossing\" Ability { id: \"947D\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 413.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38013
+      ]
+    },
+    {
+      "Key": "txt-16A09C4B100D5A754C264AFA#3",
+      "Name": "剪指甲 (伤害)",
+      "Phase": "P1",
+      "Original": "413.9 \"Nailchipper (damage)\" Ability { id: \"9486\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 413.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38022
+      ]
+    },
+    {
+      "Key": "txt-115883CD00F5361945B05C2A#4",
+      "Name": "猫跳四连尖甲",
+      "Phase": "P1",
+      "Original": "416.7 \"Leaping Quadruple Crossing\" Ability { id: \"947D\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 416.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38013
+      ]
+    },
+    {
+      "Key": "txt-8ABA3A6E66A8E02AA246E849#3",
+      "Name": "猫跳四连尖甲",
+      "Phase": "P1",
+      "Original": "419.7 \"Leaping Quadruple Crossing\" Ability { id: \"947E\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 419.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38014
+      ]
+    },
+    {
+      "Key": "txt-16A09C4B100D5A754C264AFA#4",
+      "Name": "剪指甲 (伤害)",
+      "Phase": "P1",
+      "Original": "422.6 \"Nailchipper (damage)\" Ability { id: \"9486\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 422.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38022
+      ]
+    },
+    {
+      "Key": "txt-8ABA3A6E66A8E02AA246E849#4",
+      "Name": "猫跳四连尖甲",
+      "Phase": "P1",
+      "Original": "422.6 \"Leaping Quadruple Crossing\" Ability { id: \"947E\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 422.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38014
+      ]
+    },
+    {
+      "Key": "txt-F208E39AEA7694D57DC9D6F4#6",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "430.9 \"--sync--\" Ability { id: \"9463\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 430.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37987
+      ]
+    },
+    {
+      "Key": "txt-4AA94B607A7524CD6A916266#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "438.0 \"--sync--\" Ability { id: \"87A2\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 438.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34722
+      ]
+    },
+    {
+      "Key": "txt-45E945CEB344E9560DC6F5B8#2",
+      "Name": "暴风裂 (咏唱)",
+      "Phase": "P1",
+      "Original": "443.0 \"Tempestuous Tear (cast)\" Ability { id: \"9483\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 443.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38019
+      ]
+    },
+    {
+      "Key": "txt-5FD4A6E31D3E9DD3EC86228C#2",
+      "Name": "暴风裂 (伤害)",
+      "Phase": "P1",
+      "Original": "443.9 \"Tempestuous Tear (damage)\" Ability { id: \"9484\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 443.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38020
+      ]
+    },
+    {
+      "Key": "txt-2A9FED898BBC8031B42C7F13#1",
+      "Name": "猫跳二连尖甲",
+      "Phase": "P1",
+      "Original": "443.9 \"Leaping One-two Paw\" Ability { id: \"9474\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 443.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38004
+      ]
+    },
+    {
+      "Key": "txt-52907AF7111A56B643973445#1",
+      "Name": "猫跳二连尖甲",
+      "Phase": "P1",
+      "Original": "445.9 \"Leaping One-two Paw\" Ability { id: \"9475\", source: \"Soulshade\" }",
+      "Phrase": "",
+      "Time": 445.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38005
+      ]
+    },
+    {
+      "Key": "txt-E6C94741C7A049CC3926833C#3",
+      "Name": "血腥抓挠",
+      "Phase": "P1",
+      "Original": "458.0 \"Bloody Scratch\" Ability { id: \"9494\", source: \"Black Cat\" } forcejump \"tiles2\"",
+      "Phrase": "",
+      "Time": 458.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": 500.0,
+      "Force": true,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38036
+      ]
+    },
+    {
+      "Key": "txt-E6C94741C7A049CC3926833C#4",
+      "Name": "血腥抓挠",
+      "Phase": "P1",
+      "Original": "500.0 \"Bloody Scratch\" Ability { id: \"9494\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 500.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38036
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#7",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "511.1 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 511.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-40A2CA5F1AA64B65F9FBC709#2",
+      "Name": "捕鼠 (预兆)",
+      "Phase": "P1",
+      "Original": "514.6 \"Mouser (telegraphs)\" StartsUsing { id: \"9441\", source: \"Black Cat\" } duration 9.7",
+      "Phrase": "",
+      "Time": 514.6,
+      "Duration": 9.7,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        37953
+      ]
+    },
+    {
+      "Key": "txt-D693A39D9816A8F7A49E4ACB#2",
+      "Name": "捕鼠 (命中)",
+      "Phase": "P1",
+      "Original": "524.3 \"Mouser (hits)\" Ability { id: \"9441\", source: \"Black Cat\" } duration 10.4",
+      "Phrase": "",
+      "Time": 524.3,
+      "Duration": 10.4,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37953
+      ]
+    },
+    {
+      "Key": "txt-D7E3EE627F563CF96BC7A5F4#2",
+      "Name": "模仿之猫",
+      "Phase": "P1",
+      "Original": "545.4 \"Copycat\" Ability { id: \"9445\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 545.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37957
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#8",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "551.6 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 551.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-565421562CC594F7A71CF799#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "553.6 \"--sync--\" Ability { id: \"6854\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 553.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        26708
+      ]
+    },
+    {
+      "Key": "txt-8AB225DEEB4F8C4FC1100CC8#1",
+      "Name": "腾身开膛 (咏唱)",
+      "Phase": "P1",
+      "Original": "555.2 \"Elevate and Eviscerate (cast)\" Ability { id: \"9448\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 555.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37960
+      ]
+    },
+    {
+      "Key": "txt-A9778F769BAE7AA4AFD6049F#1",
+      "Name": "腾身开膛 (命中)",
+      "Phase": "P1",
+      "Original": "557.6 \"Elevate and Eviscerate (hit)\" Ability { id: \"9449\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 557.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37961
+      ]
+    },
+    {
+      "Key": "txt-9517339FE242ACE92AA8E01F#5",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "558.5 \"Shockwave\" Ability { id: \"944A\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 558.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37962
+      ]
+    },
+    {
+      "Key": "txt-2CDFE6EC4B86176C9A2ED26C#1",
+      "Name": "超暗影/碎裂尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "558.7 \"Overshadow/Splintering Nails (cast)\" Ability { id: [\"9497\", \"9499\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 558.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38039,
+        38041
+      ]
+    },
+    {
+      "Key": "txt-79C4FF7FA6458EA9A545239B#1",
+      "Name": "超暗影/碎裂尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "558.9 \"Overshadow/Splintering Nails (damage)\" #Ability { id: [\"9498\", \"949A\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 558.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-AA4669EF947A0BFA98F0BB0D#5",
+      "Name": "冲击",
+      "Phase": "P1",
+      "Original": "558.9 \"Impact\" Ability { id: [\"9953\", \"9954\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 558.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39251,
+        39252
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#9",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "564.0 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 564.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-ABD719E672AECAE1020AAD7A#1",
+      "Name": "腾身开膛 (咏唱)",
+      "Phase": "P1",
+      "Original": "567.6 \"Elevate and Eviscerate (cast)\" Ability { id: \"9446\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 567.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37958
+      ]
+    },
+    {
+      "Key": "txt-E14F66EA9FE09B80B7BD530D#1",
+      "Name": "腾身开膛 (命中)",
+      "Phase": "P1",
+      "Original": "570.0 \"Elevate and Eviscerate (hit)\" Ability { id: \"9447\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 570.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37959
+      ]
+    },
+    {
+      "Key": "txt-9517339FE242ACE92AA8E01F#6",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "570.9 \"Shockwave\" Ability { id: \"944A\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 570.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37962
+      ]
+    },
+    {
+      "Key": "txt-2CDFE6EC4B86176C9A2ED26C#2",
+      "Name": "超暗影/碎裂尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "571.1 \"Overshadow/Splintering Nails (cast)\" Ability { id: [\"9497\", \"9499\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 571.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38039,
+        38041
+      ]
+    },
+    {
+      "Key": "txt-79C4FF7FA6458EA9A545239B#2",
+      "Name": "超暗影/碎裂尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "572.0 \"Overshadow/Splintering Nails (damage)\" #Ability { id: [\"9498\", \"949A\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 572.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-AA4669EF947A0BFA98F0BB0D#6",
+      "Name": "冲击",
+      "Phase": "P1",
+      "Original": "573.8 \"Impact\" Ability { id: [\"9953\", \"9954\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 573.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39251,
+        39252
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#10",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "576.5 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 576.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-8AB225DEEB4F8C4FC1100CC8#2",
+      "Name": "腾身开膛 (咏唱)",
+      "Phase": "P1",
+      "Original": "580.1 \"Elevate and Eviscerate (cast)\" Ability { id: \"9448\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 580.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37960
+      ]
+    },
+    {
+      "Key": "txt-A9778F769BAE7AA4AFD6049F#2",
+      "Name": "腾身开膛 (命中)",
+      "Phase": "P1",
+      "Original": "582.5 \"Elevate and Eviscerate (hit)\" Ability { id: \"9449\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 582.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37961
+      ]
+    },
+    {
+      "Key": "txt-9517339FE242ACE92AA8E01F#7",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "583.4 \"Shockwave\" Ability { id: \"944A\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 583.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37962
+      ]
+    },
+    {
+      "Key": "txt-2CDFE6EC4B86176C9A2ED26C#3",
+      "Name": "超暗影/碎裂尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "583.5 \"Overshadow/Splintering Nails (cast)\" Ability { id: [\"9497\", \"9499\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 583.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38039,
+        38041
+      ]
+    },
+    {
+      "Key": "txt-AA4669EF947A0BFA98F0BB0D#7",
+      "Name": "冲击",
+      "Phase": "P1",
+      "Original": "583.8 \"Impact\" Ability { id: [\"9953\", \"9954\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 583.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39251,
+        39252
+      ]
+    },
+    {
+      "Key": "txt-79C4FF7FA6458EA9A545239B#3",
+      "Name": "超暗影/碎裂尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "584.2 \"Overshadow/Splintering Nails (damage)\" #Ability { id: [\"9498\", \"949A\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 584.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#11",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "588.6 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 588.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-565421562CC594F7A71CF799#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "590.6 \"--sync--\" Ability { id: \"6854\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 590.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        26708
+      ]
+    },
+    {
+      "Key": "txt-ABD719E672AECAE1020AAD7A#2",
+      "Name": "腾身开膛 (咏唱)",
+      "Phase": "P1",
+      "Original": "592.2 \"Elevate and Eviscerate (cast)\" Ability { id: \"9446\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 592.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37958
+      ]
+    },
+    {
+      "Key": "txt-E14F66EA9FE09B80B7BD530D#2",
+      "Name": "腾身开膛 (命中)",
+      "Phase": "P1",
+      "Original": "594.6 \"Elevate and Eviscerate (hit)\" Ability { id: \"9447\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 594.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37959
+      ]
+    },
+    {
+      "Key": "txt-9517339FE242ACE92AA8E01F#8",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "595.5 \"Shockwave\" Ability { id: \"944A\", source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 595.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37962
+      ]
+    },
+    {
+      "Key": "txt-2CDFE6EC4B86176C9A2ED26C#4",
+      "Name": "超暗影/碎裂尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "595.7 \"Overshadow/Splintering Nails (cast)\" Ability { id: [\"9497\", \"9499\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 595.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38039,
+        38041
+      ]
+    },
+    {
+      "Key": "txt-79C4FF7FA6458EA9A545239B#4",
+      "Name": "超暗影/碎裂尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "595.9 \"Overshadow/Splintering Nails (damage)\" #Ability { id: [\"9498\", \"949A\"], source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 595.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-AA4669EF947A0BFA98F0BB0D#8",
+      "Name": "冲击",
+      "Phase": "P1",
+      "Original": "598.2 \"Impact\" Ability { id: [\"9953\", \"9954\"], source: \"Copy Cat\" }",
+      "Phrase": "",
+      "Time": 598.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39251,
+        39252
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#12",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "599.0 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 599.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-338CBD4AE236B2DD80436895#3",
+      "Name": "踩奶 (一)",
+      "Phase": "P1",
+      "Original": "606.0 \"Biscuit Maker (First)\" Ability { id: \"9495\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 606.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38037
+      ]
+    },
+    {
+      "Key": "txt-517CED74F06025D0CDD69183#3",
+      "Name": "踩奶 (二)",
+      "Phase": "P1",
+      "Original": "608.1 \"Biscuit Maker (Second)\" Ability { id: \"9496\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 608.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38038
+      ]
+    },
+    {
+      "Key": "txt-E06649EBB1DA2838B51264FC#2",
+      "Name": "冲击波 (咏唱)",
+      "Phase": "P1",
+      "Original": "619.1 \"Shockwave (cast)\" Ability { id: \"944B\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 619.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37963
+      ]
+    },
+    {
+      "Key": "txt-B9247B56576165BDC775C19A#2",
+      "Name": "冲击波 (击退)",
+      "Phase": "P1",
+      "Original": "620.1 \"Shockwave (knockback)\" Ability { id: \"944C\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 620.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37964
+      ]
+    },
+    {
+      "Key": "txt-A1016AB1CB1D92352A0D910C#2",
+      "Name": "猫怪突风",
+      "Phase": "P1",
+      "Original": "623.9 \"Grimalkin Gale\" Ability { id: \"9B84\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 623.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39812
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#13",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "634.2 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 634.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-27F13F01A3A24734452AA0B0#1",
+      "Name": "倾盆大猫 (咏唱)",
+      "Phase": "P1",
+      "Original": "643.3 \"Raining Cats (cast)\" Ability { id: \"9ABB\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 643.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39611
+      ]
+    },
+    {
+      "Key": "txt-AC57C67F642BE0DC0A66EFDB#1",
+      "Name": "倾盆大猫 (分摊)",
+      "Phase": "P1",
+      "Original": "644.1 \"Raining Cats (stacks)\" #Ability { id: \"949F\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 644.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-4D40B4156B300986B4E919AD#1",
+      "Name": "倾盆大猫 (连线)",
+      "Phase": "P1",
+      "Original": "644.1 \"Raining Cats (tethers)\" #Ability { id: \"949D\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 644.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-28F8E3BCDF3200C3C9729956#1",
+      "Name": "倾盆大猫 (咏唱)",
+      "Phase": "P1",
+      "Original": "649.3 \"Raining Cats (cast)\" Ability { id: \"9ABC\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 649.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39612
+      ]
+    },
+    {
+      "Key": "txt-AC57C67F642BE0DC0A66EFDB#2",
+      "Name": "倾盆大猫 (分摊)",
+      "Phase": "P1",
+      "Original": "650.1 \"Raining Cats (stacks)\" #Ability { id: \"949F\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 650.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-4D40B4156B300986B4E919AD#2",
+      "Name": "倾盆大猫 (连线)",
+      "Phase": "P1",
+      "Original": "650.1 \"Raining Cats (tethers)\" #Ability { id: \"949D\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 650.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-28F8E3BCDF3200C3C9729956#2",
+      "Name": "倾盆大猫 (咏唱)",
+      "Phase": "P1",
+      "Original": "655.3 \"Raining Cats (cast)\" Ability { id: \"9ABC\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 655.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39612
+      ]
+    },
+    {
+      "Key": "txt-AC57C67F642BE0DC0A66EFDB#3",
+      "Name": "倾盆大猫 (分摊)",
+      "Phase": "P1",
+      "Original": "656.1 \"Raining Cats (stacks)\" #Ability { id: \"949F\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 656.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-4D40B4156B300986B4E919AD#3",
+      "Name": "倾盆大猫 (连线)",
+      "Phase": "P1",
+      "Original": "656.1 \"Raining Cats (tethers)\" #Ability { id: \"949D\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 656.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-DFEBB6799A54C96D1747F975#1",
+      "Name": "倾盆大猫 (咏唱)",
+      "Phase": "P1",
+      "Original": "661.3 \"Raining Cats (cast)\" Ability { id: \"9ABD\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 661.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39613
+      ]
+    },
+    {
+      "Key": "txt-AC57C67F642BE0DC0A66EFDB#4",
+      "Name": "倾盆大猫 (分摊)",
+      "Phase": "P1",
+      "Original": "662.1 \"Raining Cats (stacks)\" #Ability { id: \"949F\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 662.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-4D40B4156B300986B4E919AD#4",
+      "Name": "倾盆大猫 (连线)",
+      "Phase": "P1",
+      "Original": "662.1 \"Raining Cats (tethers)\" #Ability { id: \"949D\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 662.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-D7E3EE627F563CF96BC7A5F4#3",
+      "Name": "模仿之猫",
+      "Phase": "P1",
+      "Original": "673.4 \"Copycat\" Ability { id: \"9445\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 673.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37957
+      ]
+    },
+    {
+      "Key": "txt-623127472DF859F91EEAB42F#1",
+      "Name": "迅猫急袭 (预兆)",
+      "Phase": "P1",
+      "Original": "678.5 \"Predaceous Pounce (telegraphs)\" StartsUsing { id: \"9AD3\", source: \"Copy Cat\" } duration 12.7",
+      "Phrase": "",
+      "Time": 678.5,
+      "Duration": 12.7,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        39635
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#14",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "688.6 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 688.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-685E3AC4962E06E1A524FEEF#1",
+      "Name": "迅猫急袭 (命中)",
+      "Phase": "P1",
+      "Original": "691.2 \"Predaceous Pounce (hits)\" Ability { id: \"9AD3\", source: \"Copy Cat\" } duration 4.8",
+      "Phrase": "",
+      "Time": 691.2,
+      "Duration": 4.8,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39635
+      ]
+    },
+    {
+      "Key": "txt-EF6CC07C405284A50E74B3E2#1",
+      "Name": "二连尖甲 (咏唱)",
+      "Phase": "P1",
+      "Original": "696.0 \"One-two Paw (cast)\" Ability { id: \"9439\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 696.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37945
+      ]
+    },
+    {
+      "Key": "txt-30988C4DA95185CFBFFD7E59#1",
+      "Name": "二连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "696.7 \"One-two Paw (damage)\" Ability { id: \"943B\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 696.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37947
+      ]
+    },
+    {
+      "Key": "txt-04274CB2B3073966836EC5BA#1",
+      "Name": "二连尖甲 (伤害)",
+      "Phase": "P1",
+      "Original": "699.7 \"One-two Paw (damage)\" Ability { id: \"943A\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 699.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37946
+      ]
+    },
+    {
+      "Key": "txt-A1E033F161CA757870D55565#15",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "710.7 \"--middle--\" Ability { id: \"9308\", source: \"Black Cat\" }",
+      "Phrase": "",
+      "Time": 710.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37640
+      ]
+    },
+    {
+      "Key": "txt-7694E49639DE854090DF0612#1",
+      "Name": "捕鼠 (咏唱)",
+      "Phase": "P1",
+      "Original": "713.8 \"Mouser (cast)\" StartsUsing { id: \"9B8E\", source: \"Black Cat\" } duration 8",
+      "Phrase": "",
+      "Time": 713.8,
+      "Duration": 8.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        39822
+      ]
+    },
+    {
+      "Key": "txt-E179FBD64A2B400C7DA9A353#1",
+      "Name": "捕鼠 (狂暴)",
+      "Phase": "P1",
+      "Original": "721.8 \"Mouser (enrage)\" Ability { id: \"9B8E\", source: \"Black Cat\" } duration 8.5",
+      "Phrase": "",
+      "Time": 721.8,
+      "Duration": 8.5,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39822
+      ]
+    }
+  ],
+  "Cues": []
+}

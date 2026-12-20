@@ -1,0 +1,2796 @@
+{
+  "Id": "8d69606e-a18a-5549-ba2d-ac633b478e69",
+  "Name": "零式万魔殿 荒天之狱1",
+  "Source": "Adapted & translated from https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p9s.txt (Apache-2.0, see NOTICE.md and LICENSE) · thewakingsands/ffxiv-datamining-cn @8e2848311c2b15a0c675752ab234851cd866a34c",
+  "Territory": 1148,
+  "Enabled": true,
+  "Debug": false,
+  "Position": {
+    "X": 70,
+    "Y": 250
+  },
+  "Scale": 1,
+  "Opacity": 0.95,
+  "Offset": 0,
+  "Highlight": 5,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-F619035ED9C0A7EEB940CA64#1",
+      "Name": "重置",
+      "Phase": "P1",
+      "Original": "0.0 \"--Reset--\" ActorControl { command: \"4000000F\" } window 0,100000 jump 0",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 100000.0,
+      "Jump": 0.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 7,
+      "Ids": []
+    },
+    {
+      "Key": "txt-91CB98A7EA25FBECCB193790#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "0.0 \"--sync--\" InCombat { inGameCombat: \"1\" } window 0,1",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 1.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 6,
+      "Ids": []
+    },
+    {
+      "Key": "txt-C6D87788667ED0F192DC24C8#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "7.2 \"--sync--\" StartsUsing { id: \"814C\", source: \"Kokytos\" } window 10,10",
+      "Phrase": "",
+      "Time": 7.2,
+      "Duration": 0,
+      "Before": 10.0,
+      "After": 10.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        33100
+      ]
+    },
+    {
+      "Key": "txt-FA96A02AA52F3E1AFEBA6A5E#1",
+      "Name": "暴食预兆",
+      "Phase": "P1",
+      "Original": "12.2 \"Gluttony's Augur\" Ability { id: \"814C\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 12.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33100
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#1",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "19.6 \"--middle--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 19.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-6B7450358A719C23ED4161D8#1",
+      "Name": "噬魂 (魔法师 #1)",
+      "Phase": "P1",
+      "Original": "25.3 \"Ravening (Mage #1)\" Ability { id: \"8118\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 25.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33048
+      ]
+    },
+    {
+      "Key": "txt-9BEF16BE10F2034108012596#1",
+      "Name": "灵魂涌动",
+      "Phase": "P1",
+      "Original": "32.0 \"Soul Surge\" Ability { id: \"811B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 32.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33051
+      ]
+    },
+    {
+      "Key": "txt-951E87269E233EF166332922#1",
+      "Name": "双重死亡",
+      "Phase": "P1",
+      "Original": "47.0 \"Duality of Death\" Ability { id: \"8151\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 47.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33105
+      ]
+    },
+    {
+      "Key": "txt-9C6A094C7E6E959022B0AFF1#1",
+      "Name": "飙风/炽炎 #1",
+      "Phase": "P1",
+      "Original": "47.9 \"Aero IV/Fire IV #1\" #Ability { id: [\"8152\", \"8153\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 47.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-F0826D954A5CB3954A204C9A#1",
+      "Name": "飙风/炽炎 #2",
+      "Phase": "P1",
+      "Original": "50.2 \"Aero IV/Fire IV #2\" #Ability { id: [\"8152\", \"8153\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 50.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-244B25AD51034FB6B720F002#1",
+      "Name": "双重咏唱 (火炎/冰结)",
+      "Phase": "P1",
+      "Original": "60.4 \"Dualspell (Fire/Ice)\" Ability { id: \"8154\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 60.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33108
+      ]
+    },
+    {
+      "Key": "txt-B54B5B38BFAB2D9075A430B1#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "63.7 \"--sync--\" Ability { id: [\"8122\", \"8123\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 63.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33058,
+        33059
+      ]
+    },
+    {
+      "Key": "txt-30D10B3335142A1A2687CAA5#1",
+      "Name": "冰封",
+      "Phase": "P1",
+      "Original": "68.1 \"Blizzard III\" Ability { id: [\"8157\", \"8159\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 68.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33111,
+        33113
+      ]
+    },
+    {
+      "Key": "txt-93C939B72046897580AB605F#1",
+      "Name": "烈火桩",
+      "Phase": "P1",
+      "Original": "68.1 \"Pile Pyre\" Ability { id: [\"8156\", \"8158\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 68.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33110,
+        33112
+      ]
+    },
+    {
+      "Key": "txt-F747580EBFA2C30ABFBAA6C1#1",
+      "Name": "双重咏唱 (闪雷/冰结)",
+      "Phase": "P1",
+      "Original": "73.4 \"Dualspell (Thunder/Ice)\" Ability { id: \"8155\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 73.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33109
+      ]
+    },
+    {
+      "Key": "txt-CACB022D6F8FEAE9F784D3BA#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "76.7 \"--sync--\" Ability { id: [\"8123\", \"815C\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 76.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33059,
+        33116
+      ]
+    },
+    {
+      "Key": "txt-30D10B3335142A1A2687CAA5#2",
+      "Name": "冰封",
+      "Phase": "P1",
+      "Original": "81.1 \"Blizzard III\" Ability { id: [\"8157\", \"8159\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 81.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33111,
+        33113
+      ]
+    },
+    {
+      "Key": "txt-5050BDDCE46E1647C3C57F2C#1",
+      "Name": "暴雷",
+      "Phase": "P1",
+      "Original": "81.1 \"Thunder III\" Ability { id: [\"815A\", \"815B\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 81.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33114,
+        33115
+      ]
+    },
+    {
+      "Key": "txt-244B25AD51034FB6B720F002#2",
+      "Name": "双重咏唱 (火炎/冰结)",
+      "Phase": "P1",
+      "Original": "86.4 \"Dualspell (Fire/Ice)\" Ability { id: \"8154\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 86.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33108
+      ]
+    },
+    {
+      "Key": "txt-B54B5B38BFAB2D9075A430B1#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "89.7 \"--sync--\" Ability { id: [\"8122\", \"8123\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 89.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33058,
+        33059
+      ]
+    },
+    {
+      "Key": "txt-30D10B3335142A1A2687CAA5#3",
+      "Name": "冰封",
+      "Phase": "P1",
+      "Original": "94.1 \"Blizzard III\" Ability { id: [\"8157\", \"8159\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 94.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33111,
+        33113
+      ]
+    },
+    {
+      "Key": "txt-93C939B72046897580AB605F#2",
+      "Name": "烈火桩",
+      "Phase": "P1",
+      "Original": "94.1 \"Pile Pyre\" Ability { id: [\"8156\", \"8158\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 94.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33110,
+        33112
+      ]
+    },
+    {
+      "Key": "txt-CF8E1A2876B45C7911C0EBB2#1",
+      "Name": "吐魂",
+      "Phase": "P1",
+      "Original": "101.8 \"Disgorge\" Ability { id: \"8124\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 101.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33060
+      ]
+    },
+    {
+      "Key": "txt-03584B9836058D196D919CA8#1",
+      "Name": "噬魂 (武术家)",
+      "Phase": "P1",
+      "Original": "114.2 \"Ravening (Fighter)\" Ability { id: \"8119\", source: \"Kokytos\" } window 40,40",
+      "Phrase": "",
+      "Time": 114.2,
+      "Duration": 0,
+      "Before": 40.0,
+      "After": 40.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33049
+      ]
+    },
+    {
+      "Key": "txt-9BEF16BE10F2034108012596#2",
+      "Name": "灵魂涌动",
+      "Phase": "P1",
+      "Original": "120.9 \"Soul Surge\" Ability { id: \"811B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 120.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33051
+      ]
+    },
+    {
+      "Key": "txt-F76B4E40DC5D770C7C1EAA25#1",
+      "Name": "穿升拳",
+      "Phase": "P1",
+      "Original": "134.0 \"Ascendant Fist\" Ability { id: \"816F\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 134.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33135
+      ]
+    },
+    {
+      "Key": "txt-B59F616461A7BE1F5BEB3406#1",
+      "Name": "古式地烈劲 (咏唱)",
+      "Phase": "P1",
+      "Original": "146.4 \"Archaic Rockbreaker (cast)\" Ability { id: \"815F\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 146.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33119
+      ]
+    },
+    {
+      "Key": "txt-F773DC8EEB8CC8CCDB6D1577#1",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "148.0 \"Shockwave\" Ability { id: \"8160\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 148.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33120
+      ]
+    },
+    {
+      "Key": "txt-34B10769144B27FB21EF8B9E#1",
+      "Name": "古式地烈劲 (分摊)",
+      "Phase": "P1",
+      "Original": "149.3 \"Archaic Rockbreaker (stacks)\" Ability { id: \"8162\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 149.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33122
+      ]
+    },
+    {
+      "Key": "txt-2D213C7953BF039F71192957#1",
+      "Name": "前方连转脚/后方连转脚",
+      "Phase": "P1",
+      "Original": "155.5 \"Front Combination/Rear Combination\" Ability { id: [\"8167\", \"8168\", \"8169\", \"816A\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 155.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33127,
+        33128,
+        33129,
+        33130
+      ]
+    },
+    {
+      "Key": "txt-582881DB0E18894147DEA307#1",
+      "Name": "古式地烈劲 #1",
+      "Phase": "P1",
+      "Original": "155.8 \"Archaic Rockbreaker #1\" Ability { id: \"8161\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 155.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33121
+      ]
+    },
+    {
+      "Key": "txt-4C4CB373822DED5E21698D02#1",
+      "Name": "内转脚/外转脚",
+      "Phase": "P1",
+      "Original": "156.3 \"Inside Roundhouse/Outside Roundhouse\" Ability { id: [\"8238\", \"8239\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 156.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33336,
+        33337
+      ]
+    },
+    {
+      "Key": "txt-AF91D36B5F169E7A19476CEC#1",
+      "Name": "旋身击",
+      "Phase": "P1",
+      "Original": "158.7 \"Swinging Kick\" Ability { id: [\"816B\", \"816C\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 158.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33131,
+        33132
+      ]
+    },
+    {
+      "Key": "txt-582881DB0E18894147DEA307#2",
+      "Name": "古式地烈劲 #2",
+      "Phase": "P1",
+      "Original": "161.7 \"Archaic Rockbreaker #2\" Ability { id: \"8161\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 161.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33121
+      ]
+    },
+    {
+      "Key": "txt-08191C2780ECAA9A61AEDD91#1",
+      "Name": "外转脚/内转脚",
+      "Phase": "P1",
+      "Original": "162.4 \"Outside Roundhouse/Inside Roundhouse\" Ability { id: [\"8239\", \"8238\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 162.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33337,
+        33336
+      ]
+    },
+    {
+      "Key": "txt-F0591AE99541135AA8003E73#1",
+      "Name": "古式破碎拳",
+      "Phase": "P1",
+      "Original": "168.7 \"Archaic Demolish\" Ability { id: \"816D\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 168.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33133
+      ]
+    },
+    {
+      "Key": "txt-FA96A02AA52F3E1AFEBA6A5E#2",
+      "Name": "暴食预兆",
+      "Phase": "P1",
+      "Original": "175.8 \"Gluttony's Augur\" Ability { id: \"814C\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 175.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33100
+      ]
+    },
+    {
+      "Key": "txt-F76B4E40DC5D770C7C1EAA25#2",
+      "Name": "穿升拳",
+      "Phase": "P1",
+      "Original": "187.1 \"Ascendant Fist\" Ability { id: \"816F\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 187.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33135
+      ]
+    },
+    {
+      "Key": "txt-1B1459808FB23C90E39A54EB#1",
+      "Name": "吐魂",
+      "Phase": "P1",
+      "Original": "194.5 \"Disgorge\" Ability { id: \"8125\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 194.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33061
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#2",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "202.9 \"--middle--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 202.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-8D3A6311B2EA0F2ECBC15549#1",
+      "Name": "噬魂 (合成体 #1)",
+      "Phase": "P1",
+      "Original": "208.2 \"Ravening (Chimera #1)\" Ability { id: \"817B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 208.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33147
+      ]
+    },
+    {
+      "Key": "txt-9BEF16BE10F2034108012596#3",
+      "Name": "灵魂涌动",
+      "Phase": "P1",
+      "Original": "214.8 \"Soul Surge\" Ability { id: \"811B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 214.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33051
+      ]
+    },
+    {
+      "Key": "txt-222589432391ACFDF928F7D2#1",
+      "Name": "雷电召唤",
+      "Phase": "P1",
+      "Original": "221.4 \"Levinstrike Summoning\" Ability { id: \"817C\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 221.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33148
+      ]
+    },
+    {
+      "Key": "txt-3CD14ED961183CAB5492488E#1",
+      "Name": "混乱连击",
+      "Phase": "P1",
+      "Original": "233.5 \"Scrambled Succession\" Ability { id: \"817D\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 233.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33149
+      ]
+    },
+    {
+      "Key": "txt-CF8BF3071BB8E08C7F24E99F#1",
+      "Name": "不可选中",
+      "Phase": "P1",
+      "Original": "233.6 \"--untargetable--\"",
+      "Phrase": "",
+      "Time": 233.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#3",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "233.7 \"--sync--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 233.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-A3125898429A56456C844C72#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "235.3 \"--sync--\" Ability { id: \"817E\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 235.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33150
+      ]
+    },
+    {
+      "Key": "txt-2EC2B9FF143A551BF1D92233#1",
+      "Name": "炎魔冲 #1",
+      "Phase": "P1",
+      "Original": "238.4 \"Firemeld #1\" Ability { id: \"8180\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 238.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33152
+      ]
+    },
+    {
+      "Key": "txt-B01174C6A101547AA8DEAE89#1",
+      "Name": "冰魔冲 #1",
+      "Phase": "P1",
+      "Original": "238.5 \"Icemeld #1\" Ability { id: \"8183\", source: \"Kokytos's Echo\" }",
+      "Phrase": "",
+      "Time": 238.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33155
+      ]
+    },
+    {
+      "Key": "txt-B32566329A60373B8B31C2EF#1",
+      "Name": "放电 #1",
+      "Phase": "P1",
+      "Original": "239.4 \"Shock #1\" Ability { id: \"8181\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 239.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33153
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#4",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "239.4 \"--sync--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 239.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-A3125898429A56456C844C72#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "241.0 \"--sync--\" Ability { id: \"817E\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 241.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33150
+      ]
+    },
+    {
+      "Key": "txt-2EC2B9FF143A551BF1D92233#2",
+      "Name": "炎魔冲 #2",
+      "Phase": "P1",
+      "Original": "244.1 \"Firemeld #2\" Ability { id: \"8180\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 244.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33152
+      ]
+    },
+    {
+      "Key": "txt-6EB4102A6BB845FBD86C1928#1",
+      "Name": "冰魔冲 #2",
+      "Phase": "P1",
+      "Original": "244.3 \"Icemeld #2\" Ability { id: \"8190\", source: \"Kokytos's Echo\" }",
+      "Phrase": "",
+      "Time": 244.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33168
+      ]
+    },
+    {
+      "Key": "txt-B32566329A60373B8B31C2EF#2",
+      "Name": "放电 #2",
+      "Phase": "P1",
+      "Original": "245.2 \"Shock #2\" Ability { id: \"8181\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 245.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33153
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#5",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "245.2 \"--sync--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 245.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-A3125898429A56456C844C72#3",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "246.6 \"--sync--\" Ability { id: \"817E\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 246.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33150
+      ]
+    },
+    {
+      "Key": "txt-2EC2B9FF143A551BF1D92233#3",
+      "Name": "炎魔冲 #3",
+      "Phase": "P1",
+      "Original": "249.7 \"Firemeld #3\" Ability { id: \"8180\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 249.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33152
+      ]
+    },
+    {
+      "Key": "txt-0DAD59C1222F56BEE11C622B#1",
+      "Name": "冰魔冲 #3",
+      "Phase": "P1",
+      "Original": "250.0 \"Icemeld #3\" Ability { id: \"8191\", source: \"Kokytos's Echo\" }",
+      "Phrase": "",
+      "Time": 250.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33169
+      ]
+    },
+    {
+      "Key": "txt-B32566329A60373B8B31C2EF#3",
+      "Name": "放电 #3",
+      "Phase": "P1",
+      "Original": "250.7 \"Shock #3\" Ability { id: \"8181\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 250.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33153
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#6",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "250.7 \"--sync--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 250.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-A3125898429A56456C844C72#4",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "252.3 \"--sync--\" Ability { id: \"817E\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 252.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33150
+      ]
+    },
+    {
+      "Key": "txt-2EC2B9FF143A551BF1D92233#4",
+      "Name": "炎魔冲 #4",
+      "Phase": "P1",
+      "Original": "255.4 \"Firemeld #4\" Ability { id: \"8180\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 255.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33152
+      ]
+    },
+    {
+      "Key": "txt-89BC0690F36F28044A8A12CF#1",
+      "Name": "冰魔冲 #4",
+      "Phase": "P1",
+      "Original": "255.8 \"Icemeld #4\" Ability { id: \"8192\", source: \"Kokytos's Echo\" }",
+      "Phrase": "",
+      "Time": 255.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33170
+      ]
+    },
+    {
+      "Key": "txt-B32566329A60373B8B31C2EF#4",
+      "Name": "放电 #4",
+      "Phase": "P1",
+      "Original": "256.5 \"Shock #4\" Ability { id: \"8181\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 256.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33153
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#7",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "256.5 \"--middle--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 256.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-F0AE0B17079B1FA088416114#1",
+      "Name": "可选中",
+      "Phase": "P1",
+      "Original": "258.1 \"--targetable--\"",
+      "Phrase": "",
+      "Time": 258.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-7344D0983DF4CA2DD06F8B1C#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "262.2 \"--sync--\" Ability { id: [\"8122\", \"8123\", \"815C\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 262.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33058,
+        33059,
+        33116
+      ]
+    },
+    {
+      "Key": "txt-E54601D3AD3ED5CABD3A522F#1",
+      "Name": "附魂双击",
+      "Phase": "P1",
+      "Original": "265.1 \"Two Minds\" Ability { id: [\"8184\", \"8185\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 265.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33156,
+        33157
+      ]
+    },
+    {
+      "Key": "txt-30D10B3335142A1A2687CAA5#4",
+      "Name": "冰封",
+      "Phase": "P1",
+      "Original": "266.2 \"Blizzard III\" Ability { id: [\"8157\", \"8159\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 266.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33111,
+        33113
+      ]
+    },
+    {
+      "Key": "txt-50B414B7162442A7A255AD0B#1",
+      "Name": "烈火桩/暴雷",
+      "Phase": "P1",
+      "Original": "266.2 \"Pile Pyre/Thunder III\" Ability { id: [\"8156\", \"8158\", \"815A\", \"815B\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 266.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33110,
+        33112,
+        33114,
+        33115
+      ]
+    },
+    {
+      "Key": "txt-FA96A02AA52F3E1AFEBA6A5E#3",
+      "Name": "暴食预兆",
+      "Phase": "P1",
+      "Original": "272.2 \"Gluttony's Augur\" Ability { id: \"814C\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 272.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33100
+      ]
+    },
+    {
+      "Key": "txt-3E83C44EF28D28761FA35483#1",
+      "Name": "吐魂",
+      "Phase": "P1",
+      "Original": "276.3 \"Disgorge\" Ability { id: \"8236\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 276.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33334
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#8",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "284.7 \"--middle--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 284.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-B7B0F3041E190EF8237D16BD#1",
+      "Name": "噬魂 (野兽)",
+      "Phase": "P1",
+      "Original": "289.1 \"Ravening (Beast)\" Ability { id: \"811A\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 289.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33050
+      ]
+    },
+    {
+      "Key": "txt-9BEF16BE10F2034108012596#4",
+      "Name": "灵魂涌动",
+      "Phase": "P1",
+      "Original": "297.0 \"Soul Surge\" Ability { id: \"811B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 297.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33051
+      ]
+    },
+    {
+      "Key": "txt-9D6AE1B163F1EE2A9B63886F#1",
+      "Name": "大漩涡",
+      "Phase": "P1",
+      "Original": "302.6 \"Charybdis\" Ability { id: \"8170\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 302.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33136
+      ]
+    },
+    {
+      "Key": "txt-DC5A35A6F431E52B526C7400#1",
+      "Name": "彗星",
+      "Phase": "P1",
+      "Original": "309.7 \"Comet\" Ability { id: \"8172\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 309.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33138
+      ]
+    },
+    {
+      "Key": "txt-02FFAC7FCECB7FB9A77187D3#1",
+      "Name": "野兽胆汁 (咏唱)",
+      "Phase": "P1",
+      "Original": "318.7 \"Beastly Bile (cast)\" Ability { id: \"8177\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 318.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33143
+      ]
+    },
+    {
+      "Key": "txt-A8E0C7104B613AEADB06A23E#1",
+      "Name": "霹雳 #1",
+      "Phase": "P1",
+      "Original": "323.8 \"Thunderbolt #1\" Ability { id: \"8179\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 323.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33145
+      ]
+    },
+    {
+      "Key": "txt-33411863F90758144593E520#1",
+      "Name": "野兽胆汁 #1",
+      "Phase": "P1",
+      "Original": "325.7 \"Beastly Bile #1\" Ability { id: \"8178\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 325.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33144
+      ]
+    },
+    {
+      "Key": "txt-A8E0C7104B613AEADB06A23E#2",
+      "Name": "霹雳 #2",
+      "Phase": "P1",
+      "Original": "329.9 \"Thunderbolt #2\" Ability { id: \"8179\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 329.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33145
+      ]
+    },
+    {
+      "Key": "txt-33411863F90758144593E520#2",
+      "Name": "野兽胆汁 #2",
+      "Phase": "P1",
+      "Original": "331.7 \"Beastly Bile #2\" Ability { id: \"8178\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 331.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33144
+      ]
+    },
+    {
+      "Key": "txt-56B6628DD0C2F45931842E21#1",
+      "Name": "飞散 #1",
+      "Phase": "P1",
+      "Original": "332.5 \"Burst #1\" Ability { id: \"8174\", source: \"Comet\" }",
+      "Phrase": "",
+      "Time": 332.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33140
+      ]
+    },
+    {
+      "Key": "txt-56B6628DD0C2F45931842E21#2",
+      "Name": "飞散 #2",
+      "Phase": "P1",
+      "Original": "338.5 \"Burst #2\" Ability { id: \"8174\", source: \"Comet\" }",
+      "Phrase": "",
+      "Time": 338.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33140
+      ]
+    },
+    {
+      "Key": "txt-3B0B184C4CC808B0DCF1E2BB#1",
+      "Name": "黄道陨石",
+      "Phase": "P1",
+      "Original": "341.3 \"Ecliptic Meteor\" Ability { id: \"8175\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 341.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33141
+      ]
+    },
+    {
+      "Key": "txt-56B6628DD0C2F45931842E21#3",
+      "Name": "飞散 #3",
+      "Phase": "P1",
+      "Original": "349.4 \"Burst #3\" Ability { id: \"8174\", source: \"Comet\" }",
+      "Phrase": "",
+      "Time": 349.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33140
+      ]
+    },
+    {
+      "Key": "txt-22CBCB2F81D1B1F7E7B05063#1",
+      "Name": "野兽之怒",
+      "Phase": "P1",
+      "Original": "355.0 \"Beastly Fury\" Ability { id: \"8186\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 355.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33158
+      ]
+    },
+    {
+      "Key": "txt-E8C2CD3EDAD7B4A23FEA7A26#1",
+      "Name": "吐魂",
+      "Phase": "P1",
+      "Original": "357.2 \"Disgorge\" Ability { id: \"8126\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 357.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33062
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#9",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "368.9 \"--middle--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 368.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-8D3A6311B2EA0F2ECBC15549#2",
+      "Name": "噬魂 (合成体 #2)",
+      "Phase": "P1",
+      "Original": "374.2 \"Ravening (Chimera #2)\" Ability { id: \"817B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 374.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33147
+      ]
+    },
+    {
+      "Key": "txt-9BEF16BE10F2034108012596#5",
+      "Name": "灵魂涌动",
+      "Phase": "P1",
+      "Original": "380.8 \"Soul Surge\" Ability { id: \"811B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 380.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33051
+      ]
+    },
+    {
+      "Key": "txt-951E87269E233EF166332922#2",
+      "Name": "双重死亡",
+      "Phase": "P1",
+      "Original": "393.7 \"Duality of Death\" Ability { id: \"8151\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 393.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33105
+      ]
+    },
+    {
+      "Key": "txt-9C6A094C7E6E959022B0AFF1#2",
+      "Name": "飙风/炽炎 #1",
+      "Phase": "P1",
+      "Original": "394.6 \"Aero IV/Fire IV #1\" #Ability { id: [\"8152\", \"8153\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 394.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-F0826D954A5CB3954A204C9A#2",
+      "Name": "飙风/炽炎 #2",
+      "Phase": "P1",
+      "Original": "396.4 \"Aero IV/Fire IV #2\" #Ability { id: [\"8152\", \"8153\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 396.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-B59F616461A7BE1F5BEB3406#2",
+      "Name": "古式地烈劲 (咏唱)",
+      "Phase": "P1",
+      "Original": "402.9 \"Archaic Rockbreaker (cast)\" Ability { id: \"815F\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 402.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33119
+      ]
+    },
+    {
+      "Key": "txt-F773DC8EEB8CC8CCDB6D1577#2",
+      "Name": "冲击波",
+      "Phase": "P1",
+      "Original": "404.5 \"Shockwave\" Ability { id: \"8160\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 404.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33120
+      ]
+    },
+    {
+      "Key": "txt-34B10769144B27FB21EF8B9E#2",
+      "Name": "古式地烈劲 (分摊)",
+      "Phase": "P1",
+      "Original": "405.8 \"Archaic Rockbreaker (stacks)\" Ability { id: \"8162\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 405.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33122
+      ]
+    },
+    {
+      "Key": "txt-582881DB0E18894147DEA307#3",
+      "Name": "古式地烈劲 #1",
+      "Phase": "P1",
+      "Original": "412.5 \"Archaic Rockbreaker #1\" Ability { id: \"8161\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 412.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33121
+      ]
+    },
+    {
+      "Key": "txt-8C82940C85E4E12473C2981C#1",
+      "Name": "双重咏唱",
+      "Phase": "P1",
+      "Original": "413.2 \"Dualspell\" Ability { id: [\"8154\", \"8155\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 413.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33108,
+        33109
+      ]
+    },
+    {
+      "Key": "txt-7344D0983DF4CA2DD06F8B1C#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "416.5 \"--sync--\" Ability { id: [\"8122\", \"8123\", \"815C\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 416.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33058,
+        33059,
+        33116
+      ]
+    },
+    {
+      "Key": "txt-582881DB0E18894147DEA307#4",
+      "Name": "古式地烈劲 #2",
+      "Phase": "P1",
+      "Original": "418.5 \"Archaic Rockbreaker #2\" Ability { id: \"8161\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 418.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33121
+      ]
+    },
+    {
+      "Key": "txt-30D10B3335142A1A2687CAA5#5",
+      "Name": "冰封",
+      "Phase": "P1",
+      "Original": "420.9 \"Blizzard III\" Ability { id: [\"8157\", \"8159\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 420.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33111,
+        33113
+      ]
+    },
+    {
+      "Key": "txt-50B414B7162442A7A255AD0B#2",
+      "Name": "烈火桩/暴雷",
+      "Phase": "P1",
+      "Original": "420.9 \"Pile Pyre/Thunder III\" Ability { id: [\"8156\", \"8158\", \"815A\", \"815B\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 420.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33110,
+        33112,
+        33114,
+        33115
+      ]
+    },
+    {
+      "Key": "txt-FA96A02AA52F3E1AFEBA6A5E#4",
+      "Name": "暴食预兆",
+      "Phase": "P1",
+      "Original": "426.2 \"Gluttony's Augur\" Ability { id: \"814C\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 426.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33100
+      ]
+    },
+    {
+      "Key": "txt-5D78F37D19BFAC47AC80BF78#1",
+      "Name": "合成体连击",
+      "Phase": "P1",
+      "Original": "438.6 \"Chimeric Succession\" Ability { id: \"81BB\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 438.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33211
+      ]
+    },
+    {
+      "Key": "txt-B01174C6A101547AA8DEAE89#2",
+      "Name": "冰魔冲 #1",
+      "Phase": "P1",
+      "Original": "449.5 \"Icemeld #1\" Ability { id: \"8183\", source: \"Kokytos's Echo\" }",
+      "Phrase": "",
+      "Time": 449.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33155
+      ]
+    },
+    {
+      "Key": "txt-6EB4102A6BB845FBD86C1928#2",
+      "Name": "冰魔冲 #2",
+      "Phase": "P1",
+      "Original": "452.5 \"Icemeld #2\" Ability { id: \"8190\", source: \"Kokytos's Echo\" }",
+      "Phrase": "",
+      "Time": 452.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33168
+      ]
+    },
+    {
+      "Key": "txt-79061E894EF8C350DF60248C#1",
+      "Name": "前方炎连击/后方炎连击",
+      "Phase": "P1",
+      "Original": "454.2 \"Front Firestrikes/Rear Firestrikes\" Ability { id: [\"878E\", \"878F\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 454.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34702,
+        34703
+      ]
+    },
+    {
+      "Key": "txt-ED680FDE5A036EC77B320E13#1",
+      "Name": "重炎击",
+      "Phase": "P1",
+      "Original": "454.4 \"Pyremeld\" Ability { id: [\"8793\", \"8794\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 454.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34707,
+        34708
+      ]
+    },
+    {
+      "Key": "txt-0DAD59C1222F56BEE11C622B#2",
+      "Name": "冰魔冲 #3",
+      "Phase": "P1",
+      "Original": "455.8 \"Icemeld #3\" Ability { id: \"8191\", source: \"Kokytos's Echo\" }",
+      "Phrase": "",
+      "Time": 455.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33169
+      ]
+    },
+    {
+      "Key": "txt-89BC0690F36F28044A8A12CF#2",
+      "Name": "冰魔冲 #4",
+      "Phase": "P1",
+      "Original": "458.6 \"Icemeld #4\" Ability { id: \"8192\", source: \"Kokytos's Echo\" }",
+      "Phrase": "",
+      "Time": 458.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33170
+      ]
+    },
+    {
+      "Key": "txt-06052C076E6773A57C40BD65#1",
+      "Name": "旋身击",
+      "Phase": "P1",
+      "Original": "459.7 \"Swinging Kick\" Ability { id: [\"8795\", \"8796\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 459.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34709,
+        34710
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#10",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "461.8 \"--middle--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 461.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-7344D0983DF4CA2DD06F8B1C#3",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "467.4 \"--sync--\" Ability { id: [\"8122\", \"8123\", \"815C\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 467.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33058,
+        33059,
+        33116
+      ]
+    },
+    {
+      "Key": "txt-E54601D3AD3ED5CABD3A522F#2",
+      "Name": "附魂双击",
+      "Phase": "P1",
+      "Original": "470.3 \"Two Minds\" Ability { id: [\"8184\", \"8185\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 470.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33156,
+        33157
+      ]
+    },
+    {
+      "Key": "txt-30D10B3335142A1A2687CAA5#6",
+      "Name": "冰封",
+      "Phase": "P1",
+      "Original": "471.4 \"Blizzard III\" Ability { id: [\"8157\", \"8159\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 471.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33111,
+        33113
+      ]
+    },
+    {
+      "Key": "txt-50B414B7162442A7A255AD0B#3",
+      "Name": "烈火桩/暴雷",
+      "Phase": "P1",
+      "Original": "471.4 \"Pile Pyre/Thunder III\" Ability { id: [\"8156\", \"8158\", \"815A\", \"815B\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 471.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33110,
+        33112,
+        33114,
+        33115
+      ]
+    },
+    {
+      "Key": "txt-3E83C44EF28D28761FA35483#2",
+      "Name": "吐魂",
+      "Phase": "P1",
+      "Original": "472.4 \"Disgorge\" Ability { id: \"8236\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 472.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33334
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#11",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "480.8 \"--middle--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 480.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-6B7450358A719C23ED4161D8#2",
+      "Name": "噬魂 (魔法师 #2)",
+      "Phase": "P1",
+      "Original": "486.1 \"Ravening (Mage #2)\" Ability { id: \"8118\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 486.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33048
+      ]
+    },
+    {
+      "Key": "txt-9BEF16BE10F2034108012596#6",
+      "Name": "灵魂涌动",
+      "Phase": "P1",
+      "Original": "492.7 \"Soul Surge\" Ability { id: \"811B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 492.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33051
+      ]
+    },
+    {
+      "Key": "txt-8C82940C85E4E12473C2981C#2",
+      "Name": "双重咏唱",
+      "Phase": "P1",
+      "Original": "500.3 \"Dualspell\" Ability { id: [\"8154\", \"8155\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 500.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33108,
+        33109
+      ]
+    },
+    {
+      "Key": "txt-7344D0983DF4CA2DD06F8B1C#4",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "503.6 \"--sync--\" Ability { id: [\"8122\", \"8123\", \"815C\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 503.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33058,
+        33059,
+        33116
+      ]
+    },
+    {
+      "Key": "txt-30D10B3335142A1A2687CAA5#7",
+      "Name": "冰封",
+      "Phase": "P1",
+      "Original": "508.2 \"Blizzard III\" Ability { id: [\"8157\", \"8159\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 508.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33111,
+        33113
+      ]
+    },
+    {
+      "Key": "txt-50B414B7162442A7A255AD0B#4",
+      "Name": "烈火桩/暴雷",
+      "Phase": "P1",
+      "Original": "508.2 \"Pile Pyre/Thunder III\" Ability { id: [\"8156\", \"8158\", \"815A\", \"815B\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 508.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33110,
+        33112,
+        33114,
+        33115
+      ]
+    },
+    {
+      "Key": "txt-FA96A02AA52F3E1AFEBA6A5E#5",
+      "Name": "暴食预兆",
+      "Phase": "P1",
+      "Original": "513.5 \"Gluttony's Augur\" Ability { id: \"814C\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 513.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33100
+      ]
+    },
+    {
+      "Key": "txt-8C82940C85E4E12473C2981C#3",
+      "Name": "双重咏唱",
+      "Phase": "P1",
+      "Original": "520.6 \"Dualspell\" Ability { id: [\"8154\", \"8155\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 520.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33108,
+        33109
+      ]
+    },
+    {
+      "Key": "txt-7344D0983DF4CA2DD06F8B1C#5",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "523.9 \"--sync--\" Ability { id: [\"8122\", \"8123\", \"815C\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 523.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33058,
+        33059,
+        33116
+      ]
+    },
+    {
+      "Key": "txt-30D10B3335142A1A2687CAA5#8",
+      "Name": "冰封",
+      "Phase": "P1",
+      "Original": "528.5 \"Blizzard III\" Ability { id: [\"8157\", \"8159\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 528.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33111,
+        33113
+      ]
+    },
+    {
+      "Key": "txt-50B414B7162442A7A255AD0B#5",
+      "Name": "烈火桩/暴雷",
+      "Phase": "P1",
+      "Original": "528.5 \"Pile Pyre/Thunder III\" Ability { id: [\"8156\", \"8158\", \"815A\", \"815B\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 528.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33110,
+        33112,
+        33114,
+        33115
+      ]
+    },
+    {
+      "Key": "txt-951E87269E233EF166332922#3",
+      "Name": "双重死亡",
+      "Phase": "P1",
+      "Original": "534.8 \"Duality of Death\" Ability { id: \"8151\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 534.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33105
+      ]
+    },
+    {
+      "Key": "txt-9C6A094C7E6E959022B0AFF1#3",
+      "Name": "飙风/炽炎 #1",
+      "Phase": "P1",
+      "Original": "535.7 \"Aero IV/Fire IV #1\" #Ability { id: [\"8152\", \"8153\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 535.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-F0826D954A5CB3954A204C9A#3",
+      "Name": "飙风/炽炎 #2",
+      "Phase": "P1",
+      "Original": "538.0 \"Aero IV/Fire IV #2\" #Ability { id: [\"8152\", \"8153\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 538.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-8C82940C85E4E12473C2981C#4",
+      "Name": "双重咏唱",
+      "Phase": "P1",
+      "Original": "544.0 \"Dualspell\" Ability { id: [\"8154\", \"8155\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 544.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33108,
+        33109
+      ]
+    },
+    {
+      "Key": "txt-7344D0983DF4CA2DD06F8B1C#6",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "547.3 \"--sync--\" Ability { id: [\"8122\", \"8123\", \"815C\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 547.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33058,
+        33059,
+        33116
+      ]
+    },
+    {
+      "Key": "txt-30D10B3335142A1A2687CAA5#9",
+      "Name": "冰封",
+      "Phase": "P1",
+      "Original": "551.9 \"Blizzard III\" Ability { id: [\"8157\", \"8159\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 551.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33111,
+        33113
+      ]
+    },
+    {
+      "Key": "txt-50B414B7162442A7A255AD0B#6",
+      "Name": "烈火桩/暴雷",
+      "Phase": "P1",
+      "Original": "551.9 \"Pile Pyre/Thunder III\" Ability { id: [\"8156\", \"8158\", \"815A\", \"815B\"], source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 551.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33110,
+        33112,
+        33114,
+        33115
+      ]
+    },
+    {
+      "Key": "txt-FA96A02AA52F3E1AFEBA6A5E#6",
+      "Name": "暴食预兆",
+      "Phase": "P1",
+      "Original": "557.1 \"Gluttony's Augur\" Ability { id: \"814C\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 557.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33100
+      ]
+    },
+    {
+      "Key": "txt-CF8E1A2876B45C7911C0EBB2#2",
+      "Name": "吐魂",
+      "Phase": "P1",
+      "Original": "564.7 \"Disgorge\" Ability { id: \"8124\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 564.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33060
+      ]
+    },
+    {
+      "Key": "txt-91B3E0D44793B02A4C78D368#12",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "573.1 \"--middle--\" Ability { id: \"8144\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 573.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33092
+      ]
+    },
+    {
+      "Key": "txt-8D3A6311B2EA0F2ECBC15549#3",
+      "Name": "噬魂 (最终)",
+      "Phase": "P1",
+      "Original": "578.5 \"Ravening (Final)\" Ability { id: \"817B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 578.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33147
+      ]
+    },
+    {
+      "Key": "txt-9BEF16BE10F2034108012596#7",
+      "Name": "灵魂涌动",
+      "Phase": "P1",
+      "Original": "585.1 \"Soul Surge\" Ability { id: \"811B\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 585.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33051
+      ]
+    },
+    {
+      "Key": "txt-D359B50BED78A88A4AC7001E#1",
+      "Name": "崩毁 (狂暴)",
+      "Phase": "P1",
+      "Original": "597.7 \"Disintegration (enrage)\" Ability { id: \"818A\", source: \"Kokytos\" }",
+      "Phrase": "",
+      "Time": 597.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33162
+      ]
+    }
+  ],
+  "Cues": []
+}

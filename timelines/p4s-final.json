@@ -1,0 +1,1221 @@
+{
+  "Id": "f4f35a62-a2e2-5f00-a680-d2717b3260f2",
+  "Name": "零式万魔殿 边境之狱4 · 本体",
+  "Source": "Adapted & translated from https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p4s.txt (Apache-2.0, see NOTICE.md and LICENSE) · thewakingsands/ffxiv-datamining-cn @8e2848311c2b15a0c675752ab234851cd866a34c",
+  "Territory": 1009,
+  "Enabled": true,
+  "Debug": false,
+  "Position": {
+    "X": 70,
+    "Y": 250
+  },
+  "Scale": 1,
+  "Opacity": 0.95,
+  "Offset": 0,
+  "Highlight": 5,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-543002D14C08EC1E7DEC9765#1",
+      "Name": "重置",
+      "Phase": "P2",
+      "Original": "0.0 \"--Reset--\" ActorControl { command: \"4000000F\" } window 0,100000 jump 0",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 100000.0,
+      "Jump": 0.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 7,
+      "Ids": []
+    },
+    {
+      "Key": "txt-D7301D5BBB83FEB3075BDCD5#1",
+      "Name": "同步",
+      "Phase": "P2",
+      "Original": "0.0 \"--sync--\" InCombat { inGameCombat: \"1\" } window 0,1",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 1.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 6,
+      "Ids": []
+    },
+    {
+      "Key": "txt-81EA49196581C31CF1DF2588#1",
+      "Name": "开战",
+      "Phase": "P2",
+      "Original": "1000.0 \"Start\"",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-4B4FDA5C814B0ED52DA5D0E3#1",
+      "Name": "同步",
+      "Phase": "P2",
+      "Original": "1011.0 \"--sync--\" StartsUsing { id: \"6A2D\", source: \"Hesperos\" } window 1011,0",
+      "Phrase": "",
+      "Time": 11.0,
+      "Duration": 0,
+      "Before": 1011.0,
+      "After": 0.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        27181
+      ]
+    },
+    {
+      "Key": "txt-18BC9EE6881BD077A04203D0#1",
+      "Name": "灼热流",
+      "Phase": "P2",
+      "Original": "1016.0 \"Searing Stream\" Ability { id: \"6A2D\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 16.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27181
+      ]
+    },
+    {
+      "Key": "txt-E8903B5E5DF55E442A67DF05#1",
+      "Name": "荆棘悲剧：序幕",
+      "Phase": "P2",
+      "Original": "1031.2 \"Akanthai: Act 1\" Ability { id: \"6A0C\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 31.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27148
+      ]
+    },
+    {
+      "Key": "txt-18BC9EE6881BD077A04203D0#2",
+      "Name": "灼热流",
+      "Phase": "P2",
+      "Original": "1040.4 \"Searing Stream\" Ability { id: \"6A2D\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 40.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27181
+      ]
+    },
+    {
+      "Key": "txt-E762B251250C6F026CD9A5AF#1",
+      "Name": "荆棘缠绕 1",
+      "Phase": "P2",
+      "Original": "1054.6 \"Wreath of Thorns 1\" Ability { id: \"6A2F\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 54.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27183
+      ]
+    },
+    {
+      "Key": "txt-094CB5F90D4442BB6938475B#1",
+      "Name": "半神炽炎",
+      "Phase": "P2",
+      "Original": "1057.7 \"Hemitheos's Fire IV\" Ability { id: \"6A0D\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 57.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27149
+      ]
+    },
+    {
+      "Key": "txt-F365B1C68D0DD01C746B060D#1",
+      "Name": "半神暴雷",
+      "Phase": "P2",
+      "Original": "1060.7 \"Hemitheos's Thunder III\" Ability { id: \"6A0E\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 60.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27150
+      ]
+    },
+    {
+      "Key": "txt-094CB5F90D4442BB6938475B#2",
+      "Name": "半神炽炎",
+      "Phase": "P2",
+      "Original": "1063.7 \"Hemitheos's Fire IV\" Ability { id: \"6A0D\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 63.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27149
+      ]
+    },
+    {
+      "Key": "txt-C4A95585BCBB380B741ACA14#1",
+      "Name": "近思的魔击/远见的魔击",
+      "Phase": "P2",
+      "Original": "1070.9 \"Nearsight/Farsight\" Ability { id: [\"6A28\", \"6DDB\"], source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 70.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27176,
+        28123
+      ]
+    },
+    {
+      "Key": "txt-155D2B2A0A51E45617D5F6B4#1",
+      "Name": "荆棘悲剧：第二幕",
+      "Phase": "P2",
+      "Original": "1083.0 \"Akanthai: Act 2\" Ability { id: \"6EB4\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 83.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        28340
+      ]
+    },
+    {
+      "Key": "txt-207A1277A5588AE5C82D2959#1",
+      "Name": "半神双击",
+      "Phase": "P2",
+      "Original": "1092.2 \"Demigod Double\" Ability { id: \"6E78\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 92.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        28280
+      ]
+    },
+    {
+      "Key": "txt-A93C040582C5EB1833A1F008#1",
+      "Name": "荆棘缠绕 2",
+      "Phase": "P2",
+      "Original": "1102.4 \"Wreath of Thorns 2\" Ability { id: \"6A30\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 102.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27184
+      ]
+    },
+    {
+      "Key": "txt-DE7E7B5E8230D2584CA27108#1",
+      "Name": "半神冥暗",
+      "Phase": "P2",
+      "Original": "1110.4 \"Hemitheos's Dark IV\" #Ability { id: \"6A16\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 110.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-A022969A43F29D83ADA11F88#1",
+      "Name": "黑暗设计",
+      "Phase": "P2",
+      "Original": "1113.7 \"Dark Design\" Ability { id: \"6A2A\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 113.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27178
+      ]
+    },
+    {
+      "Key": "txt-566A92C4387BB432BB56335B#1",
+      "Name": "半神炽炎",
+      "Phase": "P2",
+      "Original": "1115.5 \"Hemitheos's Fire IV\" Ability { id: [\"6A0D\", \"6A0E\"], source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 115.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27149,
+        27150
+      ]
+    },
+    {
+      "Key": "txt-4A6D387896E380A2FEDBDFCC#1",
+      "Name": "半神暴雷 x2",
+      "Phase": "P2",
+      "Original": "1115.5 \"Hemitheos's Thunder III x2\" #Ability { id: \"6A0E\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 115.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-D892DAE443FB657F5DB7E6A8#1",
+      "Name": "半神爆炎 x2",
+      "Phase": "P2",
+      "Original": "1115.9 \"Hemitheos's Fire III x2\" #Ability { id: \"6A18\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 115.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-566A92C4387BB432BB56335B#2",
+      "Name": "半神暴雷 x2",
+      "Phase": "P2",
+      "Original": "1122.5 \"Hemitheos's Thunder III x2\" Ability { id: [\"6A0D\", \"6A0E\"], source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 122.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27149,
+        27150
+      ]
+    },
+    {
+      "Key": "txt-2FBB72B12A9EF0699D2A6267#1",
+      "Name": "半神炽炎",
+      "Phase": "P2",
+      "Original": "1122.5 \"Hemitheos's Fire IV\" #Ability { id: \"6A0D\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 122.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-D892DAE443FB657F5DB7E6A8#2",
+      "Name": "半神爆炎 x2",
+      "Phase": "P2",
+      "Original": "1123.2 \"Hemitheos's Fire III x2\" #Ability { id: \"6A18\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 123.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-F8048689800DFD70056C3032#1",
+      "Name": "半神暴风",
+      "Phase": "P2",
+      "Original": "1124.2 \"Hemitheos's Aero III\" #Ability { id: \"6A1B\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 124.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-3AEDAD740EA48F50646E8E88#1",
+      "Name": "究极脉冲",
+      "Phase": "P2",
+      "Original": "1129.7 \"Ultimate Impulse\" Ability { id: \"6A2C\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 129.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27180
+      ]
+    },
+    {
+      "Key": "txt-D19A0519354E21DD250CA40B#1",
+      "Name": "荆棘悲剧：第三幕",
+      "Phase": "P2",
+      "Original": "1142.9 \"Akanthai: Act 3\" Ability { id: \"6EB5\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 142.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        28341
+      ]
+    },
+    {
+      "Key": "txt-7C51C1D65D27046ACC833C5F#1",
+      "Name": "荆棘缠绕 3",
+      "Phase": "P2",
+      "Original": "1155.1 \"Wreath of Thorns 3\" Ability { id: \"6A31\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 155.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27185
+      ]
+    },
+    {
+      "Key": "txt-DED999F170EA7D43870CCC59#1",
+      "Name": "舞台靴重踢 1",
+      "Phase": "P2",
+      "Original": "1163.3 \"Kothornos Kick 1\" Ability { id: \"6A23\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 163.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27171
+      ]
+    },
+    {
+      "Key": "txt-4034EB7424904572D6B017B9#1",
+      "Name": "舞台靴踏地 1",
+      "Phase": "P2",
+      "Original": "1167.4 \"Kothornos Quake 1\" Ability { id: \"6E74\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 167.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        28276
+      ]
+    },
+    {
+      "Key": "txt-F365B1C68D0DD01C746B060D#2",
+      "Name": "半神暴雷 1",
+      "Phase": "P2",
+      "Original": "1168.2 \"Hemitheos's Thunder III 1\" Ability { id: \"6A0E\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 168.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27150
+      ]
+    },
+    {
+      "Key": "txt-BCD96A8F1BF3117DA8C333AF#1",
+      "Name": "半神骇水",
+      "Phase": "P2",
+      "Original": "1170.2 \"Hemitheos's Water IV\" Ability { id: \"6A10\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 170.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27152
+      ]
+    },
+    {
+      "Key": "txt-DED999F170EA7D43870CCC59#2",
+      "Name": "舞台靴重踢 2",
+      "Phase": "P2",
+      "Original": "1173.5 \"Kothornos Kick 2\" Ability { id: \"6A23\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 173.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27171
+      ]
+    },
+    {
+      "Key": "txt-F365B1C68D0DD01C746B060D#3",
+      "Name": "半神暴雷 2",
+      "Phase": "P2",
+      "Original": "1174.2 \"Hemitheos's Thunder III 2\" Ability { id: \"6A0E\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 174.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27150
+      ]
+    },
+    {
+      "Key": "txt-9C20CA36FB991FF2F658E1B7#1",
+      "Name": "舞台靴踏地 2",
+      "Phase": "P2",
+      "Original": "1177.5 \"Kothornos Quake 2\" Ability { id: \"6A24\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 177.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27172
+      ]
+    },
+    {
+      "Key": "txt-C4A95585BCBB380B741ACA14#2",
+      "Name": "近思的魔击/远见的魔击",
+      "Phase": "P2",
+      "Original": "1187.7 \"Nearsight/Farsight\" Ability { id: [\"6A28\", \"6DDB\"], source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 187.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27176,
+        28123
+      ]
+    },
+    {
+      "Key": "txt-7AFFEA769E875AC96BFCC72F#1",
+      "Name": "刺心桩",
+      "Phase": "P2",
+      "Original": "1201.8 \"Heart Stake\" Ability { id: \"6A2B\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 201.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27179
+      ]
+    },
+    {
+      "Key": "txt-591FC4ED164F31783C72FBE8#1",
+      "Name": "刺心桩（副坦）",
+      "Phase": "P2",
+      "Original": "1205.0 \"Heart Stake OT\" Ability { id: \"6E77\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 205.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        28279
+      ]
+    },
+    {
+      "Key": "txt-30453577A387B19F0312F091#1",
+      "Name": "荆棘悲剧：第四幕",
+      "Phase": "P2",
+      "Original": "1214.1 \"Akanthai: Act 4\" Ability { id: \"6EB6\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 214.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        28342
+      ]
+    },
+    {
+      "Key": "txt-18BC9EE6881BD077A04203D0#3",
+      "Name": "灼热流",
+      "Phase": "P2",
+      "Original": "1223.3 \"Searing Stream\" Ability { id: \"6A2D\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 223.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27181
+      ]
+    },
+    {
+      "Key": "txt-F788C73808F0D8C84FF75015#1",
+      "Name": "荆棘缠绕 4",
+      "Phase": "P2",
+      "Original": "1232.5 \"Wreath of Thorns 4\" Ability { id: \"6A32\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 232.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27186
+      ]
+    },
+    {
+      "Key": "txt-18BC9EE6881BD077A04203D0#4",
+      "Name": "灼热流",
+      "Phase": "P2",
+      "Original": "1240.6 \"Searing Stream\" Ability { id: \"6A2D\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 240.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27181
+      ]
+    },
+    {
+      "Key": "txt-3AEDAD740EA48F50646E8E88#2",
+      "Name": "究极脉冲",
+      "Phase": "P2",
+      "Original": "1275.8 \"Ultimate Impulse\" Ability { id: \"6A2C\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 275.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27180
+      ]
+    },
+    {
+      "Key": "txt-18BC9EE6881BD077A04203D0#5",
+      "Name": "灼热流",
+      "Phase": "P2",
+      "Original": "1290.1 \"Searing Stream\" Ability { id: \"6A2D\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 290.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27181
+      ]
+    },
+    {
+      "Key": "txt-6F29CBE52030137937FA1A64#1",
+      "Name": "荆棘悲剧：结幕",
+      "Phase": "P2",
+      "Original": "1299.3 \"Akanthai: Finale\" Ability { id: \"6EB7\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 299.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        28343
+      ]
+    },
+    {
+      "Key": "txt-8C796886FD5D20D2E576DF71#1",
+      "Name": "荆棘缠绕 5",
+      "Phase": "P2",
+      "Original": "1308.5 \"Wreath of Thorns 5\" Ability { id: \"6A34\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 308.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27188
+      ]
+    },
+    {
+      "Key": "txt-868CE331B72A93B0BC2EC52A#1",
+      "Name": "闪现脉冲 x8",
+      "Phase": "P2",
+      "Original": "1316.5 \"Fleeting Impulse x8\" Ability { id: \"6EB8\", source: \"Hesperos\" } duration 9.8",
+      "Phrase": "",
+      "Time": 316.5,
+      "Duration": 9.8,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        28344
+      ]
+    },
+    {
+      "Key": "txt-E78095A8CDEB6CE45A2FAEC2#1",
+      "Name": "半神暴风",
+      "Phase": "P2",
+      "Original": "1327.3 \"Hemitheos's Aero III\" Ability { id: \"6A1B\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 327.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27163
+      ]
+    },
+    {
+      "Key": "txt-242E5C0FA36FF2C651211D17#1",
+      "Name": "荆棘缠绕 6",
+      "Phase": "P2",
+      "Original": "1336.0 \"Wreath of Thorns 6\" Ability { id: \"6A35\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 336.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27189
+      ]
+    },
+    {
+      "Key": "txt-CC5A1E835FA4E4C07E046E93#1",
+      "Name": "半神暴雷 x8",
+      "Phase": "P2",
+      "Original": "1339.1 \"Hemitheos's Thunder III x8\" #Ability { id: \"6A0E\", source: \"Hesperos\" } duration 8.4",
+      "Phrase": "",
+      "Time": 339.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-C4A95585BCBB380B741ACA14#3",
+      "Name": "近思的魔击/远见的魔击",
+      "Phase": "P2",
+      "Original": "1353.3 \"Nearsight/Farsight\" Ability { id: [\"6A28\", \"6DDB\"], source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 353.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27176,
+        28123
+      ]
+    },
+    {
+      "Key": "txt-18BC9EE6881BD077A04203D0#6",
+      "Name": "灼热流",
+      "Phase": "P2",
+      "Original": "1365.4 \"Searing Stream\" Ability { id: \"6A2D\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 365.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27181
+      ]
+    },
+    {
+      "Key": "txt-207A1277A5588AE5C82D2959#2",
+      "Name": "半神双击",
+      "Phase": "P2",
+      "Original": "1374.5 \"Demigod Double\" Ability { id: \"6E78\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 374.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        28280
+      ]
+    },
+    {
+      "Key": "txt-D817A38AB7C946E680AC533D#1",
+      "Name": "荆棘悲剧：谢幕",
+      "Phase": "P2",
+      "Original": "1387.7 \"Akanthai: Curtain Call\" Ability { id: \"6A36\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 387.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27190
+      ]
+    },
+    {
+      "Key": "txt-02C7C0A9E0E1CF2889DB61A9#1",
+      "Name": "地狱苦痛 1",
+      "Phase": "P2",
+      "Original": "1401.0 \"Hell's Sting 1\" Ability { id: \"6A20\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 401.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27168
+      ]
+    },
+    {
+      "Key": "txt-67C4260B782BA2AD8DC3D3A6#1",
+      "Name": "地狱苦痛 2",
+      "Phase": "P2",
+      "Original": "1404.1 \"Hell's Sting 2\" Ability { id: \"6A21\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 404.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27169
+      ]
+    },
+    {
+      "Key": "txt-02C7C0A9E0E1CF2889DB61A9#2",
+      "Name": "地狱苦痛 1",
+      "Phase": "P2",
+      "Original": "1421.2 \"Hell's Sting 1\" Ability { id: \"6A20\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 421.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27168
+      ]
+    },
+    {
+      "Key": "txt-67C4260B782BA2AD8DC3D3A6#2",
+      "Name": "地狱苦痛 2",
+      "Phase": "P2",
+      "Original": "1424.3 \"Hell's Sting 2\" Ability { id: \"6A21\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 424.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27169
+      ]
+    },
+    {
+      "Key": "txt-3AEDAD740EA48F50646E8E88#3",
+      "Name": "究极脉冲",
+      "Phase": "P2",
+      "Original": "1440.4 \"Ultimate Impulse\" Ability { id: \"6A2C\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 440.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27180
+      ]
+    },
+    {
+      "Key": "txt-02C7C0A9E0E1CF2889DB61A9#3",
+      "Name": "地狱苦痛 1",
+      "Phase": "P2",
+      "Original": "1450.5 \"Hell's Sting 1\" Ability { id: \"6A20\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 450.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27168
+      ]
+    },
+    {
+      "Key": "txt-67C4260B782BA2AD8DC3D3A6#3",
+      "Name": "地狱苦痛 2",
+      "Phase": "P2",
+      "Original": "1453.6 \"Hell's Sting 2\" Ability { id: \"6A21\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 453.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27169
+      ]
+    },
+    {
+      "Key": "txt-02C7C0A9E0E1CF2889DB61A9#4",
+      "Name": "地狱苦痛 1",
+      "Phase": "P2",
+      "Original": "1470.7 \"Hell's Sting 1\" Ability { id: \"6A20\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 470.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27168
+      ]
+    },
+    {
+      "Key": "txt-67C4260B782BA2AD8DC3D3A6#4",
+      "Name": "地狱苦痛 2",
+      "Phase": "P2",
+      "Original": "1473.8 \"Hell's Sting 2\" Ability { id: \"6A21\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 473.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27169
+      ]
+    },
+    {
+      "Key": "txt-3AEDAD740EA48F50646E8E88#4",
+      "Name": "究极脉冲",
+      "Phase": "P2",
+      "Original": "1489.9 \"Ultimate Impulse\" Ability { id: \"6A2C\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 489.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27180
+      ]
+    },
+    {
+      "Key": "txt-076008819173326B2B8F52C1#1",
+      "Name": "究极脉冲 (狂暴)",
+      "Phase": "P2",
+      "Original": "1504.8 \"Ultimate Impulse (enrage)\" Ability { id: \"6A37\", source: \"Hesperos\" }",
+      "Phrase": "",
+      "Time": 504.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        27191
+      ]
+    }
+  ],
+  "Cues": []
+}

@@ -1,0 +1,2076 @@
+{
+  "Id": "9bd20eca-f8db-53bc-a23f-def3b52c509c",
+  "Name": "零式万魔殿 炼净之狱3",
+  "Source": "Adapted & translated from https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p7s.txt (Apache-2.0, see NOTICE.md and LICENSE) · thewakingsands/ffxiv-datamining-cn @8e2848311c2b15a0c675752ab234851cd866a34c",
+  "Territory": 1086,
+  "Enabled": true,
+  "Debug": false,
+  "Position": {
+    "X": 70,
+    "Y": 250
+  },
+  "Scale": 1,
+  "Opacity": 0.95,
+  "Offset": 0,
+  "Highlight": 5,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-DAF60205B9D3275177F1A7A5#1",
+      "Name": "重置",
+      "Phase": "P1",
+      "Original": "0.0 \"--Reset--\" ActorControl { command: \"4000000F\" } window 0,100000 jump 0",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 100000.0,
+      "Jump": 0.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 7,
+      "Ids": []
+    },
+    {
+      "Key": "txt-8F554B1D1B485EF8F2A9ED09#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "0.0 \"--sync--\" InCombat { inGameCombat: \"1\" } window 0,1",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 1.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 6,
+      "Ids": []
+    },
+    {
+      "Key": "txt-088D8DA6A8D9E3AE26BE9DB2#1",
+      "Name": "生命的光芒",
+      "Phase": "P1",
+      "Original": "13.0 \"Spark of Life\" Ability { id: \"7839\", source: \"Agdistis\" } window 50,50",
+      "Phrase": "",
+      "Time": 13.0,
+      "Duration": 0,
+      "Before": 50.0,
+      "After": 50.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30777
+      ]
+    },
+    {
+      "Key": "txt-D7149BC6D7D14665EEAE751E#1",
+      "Name": "集聚烈风/流散烈风",
+      "Phase": "P1",
+      "Original": "26.3 \"Condensed Aero II/Dispersed Aero II\" Ability { id: [\"7836\", \"7835\"], source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 26.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30774,
+        30773
+      ]
+    },
+    {
+      "Key": "txt-AF61594DBBA4B52736D6C02D#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "34.1 \"--sync--\" Ability { id: \"782E\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 34.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30766
+      ]
+    },
+    {
+      "Key": "txt-81AC147391193A3C7497693B#1",
+      "Name": "不灭者的导枝",
+      "Phase": "P1",
+      "Original": "42.7 \"Immortal's Obol\" Ability { id: \"780C\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 42.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30732
+      ]
+    },
+    {
+      "Key": "txt-DF9D9847BBDE57ED686AEECC#1",
+      "Name": "阿提斯的叶刃",
+      "Phase": "P1",
+      "Original": "44.6 \"Blades of Attis\" Ability { id: \"782F\", source: \"Agdistis\" } duration 14",
+      "Phrase": "",
+      "Time": 44.6,
+      "Duration": 14.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30767
+      ]
+    },
+    {
+      "Key": "txt-8B4F330C8BBFD39C54D79471#1",
+      "Name": "生命之果",
+      "Phase": "P1",
+      "Original": "59.4 \"Forbidden Fruit\" Ability { id: \"7810\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 59.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30736
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#1",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "64.5 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 64.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-265CBDBD39B60DDE73B8C2E0#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "70.7 \"--sync--\" Ability { id: \"783A\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 70.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30778
+      ]
+    },
+    {
+      "Key": "txt-6FC992C4DAA53560817187BB#1",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "79.8 \"Hemitheos's Holy III\" Ability { id: \"783B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 79.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30779
+      ]
+    },
+    {
+      "Key": "txt-395D44C6265DB916A6E17303#1",
+      "Name": "阿提斯的巨枝 (远)",
+      "Phase": "P1",
+      "Original": "80.0 \"Bough of Attis (far)\" Ability { id: \"7826\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 80.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30758
+      ]
+    },
+    {
+      "Key": "txt-74428BB3B0909758601531E9#1",
+      "Name": "怪鸟强袭",
+      "Phase": "P1",
+      "Original": "80.3 \"Stymphalian Strike\" Ability { id: \"7815\", source: \"Immature Stymphalide\" }",
+      "Phrase": "",
+      "Time": 80.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30741
+      ]
+    },
+    {
+      "Key": "txt-D7149BC6D7D14665EEAE751E#2",
+      "Name": "集聚烈风/流散烈风",
+      "Phase": "P1",
+      "Original": "91.7 \"Condensed Aero II/Dispersed Aero II\" Ability { id: [\"7836\", \"7835\"], source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 91.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30774,
+        30773
+      ]
+    },
+    {
+      "Key": "txt-088D8DA6A8D9E3AE26BE9DB2#2",
+      "Name": "生命的光芒",
+      "Phase": "P1",
+      "Original": "102.5 \"Spark of Life\" Ability { id: \"7839\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 102.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30777
+      ]
+    },
+    {
+      "Key": "txt-A46167D7246341AB59A78FDE#1",
+      "Name": "创造魔印",
+      "Phase": "P1",
+      "Original": "111.8 \"Inviolate Bonds\" Ability { id: \"781A\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 111.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30746
+      ]
+    },
+    {
+      "Key": "txt-BF77700DCE9BEC026A5A66BF#1",
+      "Name": "阿提斯的巨枝 (近)",
+      "Phase": "P1",
+      "Original": "121.8 \"Bough of Attis (close)\" Ability { id: \"7821\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 121.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30753
+      ]
+    },
+    {
+      "Key": "txt-64C62BDB045BEC9A18DAF27F#1",
+      "Name": "半神暴风",
+      "Phase": "P1",
+      "Original": "121.9 \"Hemitheos's Aero III\" Ability { id: \"781B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 121.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30747
+      ]
+    },
+    {
+      "Key": "txt-A4C26AD89D55ABE515356242#1",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "121.9 \"Hemitheos's Holy III\" Ability { id: \"781C\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 121.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30748
+      ]
+    },
+    {
+      "Key": "txt-A7B93326D584148134F52A76#1",
+      "Name": "阿提斯的巨枝 (箭头)",
+      "Phase": "P1",
+      "Original": "129.4 \"Bough of Attis (arrow)\" Ability { id: [\"7823\", \"7824\"], source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 129.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30755,
+        30756
+      ]
+    },
+    {
+      "Key": "txt-64C62BDB045BEC9A18DAF27F#2",
+      "Name": "半神暴风",
+      "Phase": "P1",
+      "Original": "132.9 \"Hemitheos's Aero III\" Ability { id: \"781B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 132.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30747
+      ]
+    },
+    {
+      "Key": "txt-A4C26AD89D55ABE515356242#2",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "132.9 \"Hemitheos's Holy III\" Ability { id: \"781C\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 132.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30748
+      ]
+    },
+    {
+      "Key": "txt-460CE57D258A528B27C4FE2B#1",
+      "Name": "阿提斯的根足",
+      "Phase": "P1",
+      "Original": "138.6 \"Roots of Attis\" Ability { id: \"780E\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 138.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30734
+      ]
+    },
+    {
+      "Key": "txt-D7149BC6D7D14665EEAE751E#3",
+      "Name": "集聚烈风/流散烈风",
+      "Phase": "P1",
+      "Original": "157.1 \"Condensed Aero II/Dispersed Aero II\" Ability { id: [\"7836\", \"7835\"], source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 157.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30774,
+        30773
+      ]
+    },
+    {
+      "Key": "txt-8B4F330C8BBFD39C54D79471#2",
+      "Name": "生命之果",
+      "Phase": "P1",
+      "Original": "165.8 \"Forbidden Fruit\" Ability { id: \"7810\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 165.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30736
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#2",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "170.9 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 170.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-C02A0F96B5FC159A049D0F80#1",
+      "Name": "多重施法",
+      "Phase": "P1",
+      "Original": "176.0 \"Multicast\" Ability { id: \"79F5\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 176.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        31221
+      ]
+    },
+    {
+      "Key": "txt-16CB35429E2EBEC1490051E6#1",
+      "Name": "半神飙风",
+      "Phase": "P1",
+      "Original": "182.0 \"Hemitheos's Aero IV\" Ability { id: \"7A0B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 182.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        31243
+      ]
+    },
+    {
+      "Key": "txt-512178A656630FBB3628B903#1",
+      "Name": "半神神圣",
+      "Phase": "P1",
+      "Original": "185.8 \"Hemitheos's Holy\" Ability { id: \"7832\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 185.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30770
+      ]
+    },
+    {
+      "Key": "txt-74428BB3B0909758601531E9#2",
+      "Name": "怪鸟强袭",
+      "Phase": "P1",
+      "Original": "186.8 \"Stymphalian Strike\" Ability { id: \"7815\", source: \"Immature Stymphalide\" }",
+      "Phrase": "",
+      "Time": 186.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30741
+      ]
+    },
+    {
+      "Key": "txt-460CE57D258A528B27C4FE2B#2",
+      "Name": "阿提斯的根足",
+      "Phase": "P1",
+      "Original": "194.1 \"Roots of Attis\" Ability { id: \"780E\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 194.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30734
+      ]
+    },
+    {
+      "Key": "txt-8B4F330C8BBFD39C54D79471#3",
+      "Name": "生命之果",
+      "Phase": "P1",
+      "Original": "205.5 \"Forbidden Fruit\" Ability { id: \"7810\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 205.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30736
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#3",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "210.6 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 210.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-265CBDBD39B60DDE73B8C2E0#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "217.4 \"--sync--\" Ability { id: \"783A\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 217.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30778
+      ]
+    },
+    {
+      "Key": "txt-6FC992C4DAA53560817187BB#2",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "223.4 \"Hemitheos's Holy III\" Ability { id: \"783B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 223.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30779
+      ]
+    },
+    {
+      "Key": "txt-BF77700DCE9BEC026A5A66BF#2",
+      "Name": "阿提斯的巨枝 (近)",
+      "Phase": "P1",
+      "Original": "240.6 \"Bough of Attis (close)\" Ability { id: \"7821\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 240.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30753
+      ]
+    },
+    {
+      "Key": "txt-A7B93326D584148134F52A76#2",
+      "Name": "阿提斯的巨枝 (箭头)",
+      "Phase": "P1",
+      "Original": "248.2 \"Bough of Attis (arrow)\" Ability { id: [\"7823\", \"7824\"], source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 248.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30755,
+        30756
+      ]
+    },
+    {
+      "Key": "txt-D7149BC6D7D14665EEAE751E#4",
+      "Name": "集聚烈风/流散烈风",
+      "Phase": "P1",
+      "Original": "258.3 \"Condensed Aero II/Dispersed Aero II\" Ability { id: [\"7836\", \"7835\"], source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 258.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30774,
+        30773
+      ]
+    },
+    {
+      "Key": "txt-8B4F330C8BBFD39C54D79471#4",
+      "Name": "生命之果",
+      "Phase": "P1",
+      "Original": "266.0 \"Forbidden Fruit\" Ability { id: \"7810\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 266.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30736
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#4",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "271.1 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 271.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-FF432068C2A04CB8D6DC54F2#1",
+      "Name": "牛魔横扫",
+      "Phase": "P1",
+      "Original": "286.7 \"Bullish Swipe\" Ability { id: \"7818\", source: \"Immature Minotaur\" }",
+      "Phrase": "",
+      "Time": 286.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30744
+      ]
+    },
+    {
+      "Key": "txt-76BA42EE9E5834864FB0D197#1",
+      "Name": "牛魔猛击",
+      "Phase": "P1",
+      "Original": "286.7 \"Bullish Slash\" Ability { id: \"7817\", source: \"Immature Minotaur\" }",
+      "Phrase": "",
+      "Time": 286.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30743
+      ]
+    },
+    {
+      "Key": "txt-1D45703FA1416AEE4FBD8C01#1",
+      "Name": "静电之路",
+      "Phase": "P1",
+      "Original": "286.7 \"Static Path\" Ability { id: \"7813\", source: \"Immature Io\" }",
+      "Phrase": "",
+      "Time": 286.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30739
+      ]
+    },
+    {
+      "Key": "txt-AF61594DBBA4B52736D6C02D#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "294.8 \"--sync--\" Ability { id: \"782E\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 294.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30766
+      ]
+    },
+    {
+      "Key": "txt-C02A0F96B5FC159A049D0F80#2",
+      "Name": "多重施法",
+      "Phase": "P1",
+      "Original": "300.9 \"Multicast\" Ability { id: \"79F5\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 300.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        31221
+      ]
+    },
+    {
+      "Key": "txt-DF9D9847BBDE57ED686AEECC#2",
+      "Name": "阿提斯的叶刃",
+      "Phase": "P1",
+      "Original": "305.3 \"Blades of Attis\" Ability { id: \"782F\", source: \"Agdistis\" } duration 14",
+      "Phrase": "",
+      "Time": 305.3,
+      "Duration": 14.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30767
+      ]
+    },
+    {
+      "Key": "txt-B6EFB43B2518F7A6B82CA7B2#1",
+      "Name": "半神飙风",
+      "Phase": "P1",
+      "Original": "307.0 \"Hemitheos's Aero IV\" Ability { id: \"7834\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 307.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30772
+      ]
+    },
+    {
+      "Key": "txt-6FC992C4DAA53560817187BB#3",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "309.7 \"Hemitheos's Holy III\" Ability { id: \"783B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 309.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30779
+      ]
+    },
+    {
+      "Key": "txt-D7149BC6D7D14665EEAE751E#5",
+      "Name": "集聚烈风/流散烈风",
+      "Phase": "P1",
+      "Original": "324.2 \"Condensed Aero II/Dispersed Aero II\" Ability { id: [\"7836\", \"7835\"], source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 324.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30774,
+        30773
+      ]
+    },
+    {
+      "Key": "txt-8B4F330C8BBFD39C54D79471#5",
+      "Name": "生命之果",
+      "Phase": "P1",
+      "Original": "333.9 \"Forbidden Fruit\" Ability { id: \"7810\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 333.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30736
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#5",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "339.0 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 339.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-2A626562164DCD2007595E60#1",
+      "Name": "阿提斯的光露",
+      "Phase": "P1",
+      "Original": "342.7 \"Shadow of Attis\" Ability { id: \"782B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 342.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30763
+      ]
+    },
+    {
+      "Key": "txt-712731E8AE01EFABD1206356#1",
+      "Name": "突风强袭",
+      "Phase": "P1",
+      "Original": "354.2 \"Bronze Bellows\" Ability { id: \"7816\", source: \"Immature Stymphalide\" }",
+      "Phrase": "",
+      "Time": 354.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30742
+      ]
+    },
+    {
+      "Key": "txt-088D8DA6A8D9E3AE26BE9DB2#3",
+      "Name": "生命的光芒",
+      "Phase": "P1",
+      "Original": "363.3 \"Spark of Life\" Ability { id: \"7839\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 363.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30777
+      ]
+    },
+    {
+      "Key": "txt-81AC147391193A3C7497693B#2",
+      "Name": "不灭者的导枝",
+      "Phase": "P1",
+      "Original": "376.1 \"Immortal's Obol\" Ability { id: \"780C\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 376.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30732
+      ]
+    },
+    {
+      "Key": "txt-8B4F330C8BBFD39C54D79471#6",
+      "Name": "生命之果",
+      "Phase": "P1",
+      "Original": "385.2 \"Forbidden Fruit\" Ability { id: \"7810\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 385.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30736
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#6",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "390.3 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 390.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-162E52B8DD59F603CA168095#1",
+      "Name": "创造双印",
+      "Phase": "P1",
+      "Original": "396.4 \"Inviolate Purgation\" Ability { id: \"781E\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 396.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30750
+      ]
+    },
+    {
+      "Key": "txt-A4C26AD89D55ABE515356242#3",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "407.5 \"Hemitheos's Holy III\" Ability { id: \"781C\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 407.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30748
+      ]
+    },
+    {
+      "Key": "txt-64C62BDB045BEC9A18DAF27F#3",
+      "Name": "半神暴风",
+      "Phase": "P1",
+      "Original": "407.5 \"Hemitheos's Aero III\" Ability { id: \"781B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 407.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30747
+      ]
+    },
+    {
+      "Key": "txt-74428BB3B0909758601531E9#3",
+      "Name": "怪鸟强袭",
+      "Phase": "P1",
+      "Original": "407.9 \"Stymphalian Strike\" Ability { id: \"7815\", source: \"Immature Stymphalide\" }",
+      "Phrase": "",
+      "Time": 407.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30741
+      ]
+    },
+    {
+      "Key": "txt-64C62BDB045BEC9A18DAF27F#4",
+      "Name": "半神暴风",
+      "Phase": "P1",
+      "Original": "422.5 \"Hemitheos's Aero III\" Ability { id: \"781B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 422.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30747
+      ]
+    },
+    {
+      "Key": "txt-A4C26AD89D55ABE515356242#4",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "422.5 \"Hemitheos's Holy III\" Ability { id: \"781C\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 422.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30748
+      ]
+    },
+    {
+      "Key": "txt-0CE0702BB76ECF4D64B12940#1",
+      "Name": "半神闪灼",
+      "Phase": "P1",
+      "Original": "422.6 \"Hemitheos's Glare III\" Ability { id: \"7820\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 422.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30752
+      ]
+    },
+    {
+      "Key": "txt-2076209F9FE75D774498A311#1",
+      "Name": "半神龙卷",
+      "Phase": "P1",
+      "Original": "422.6 \"Hemitheos's Tornado\" Ability { id: \"781F\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 422.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30751
+      ]
+    },
+    {
+      "Key": "txt-6A31FEB8A08C2B09D5264301#1",
+      "Name": "生命的极光 1",
+      "Phase": "P1",
+      "Original": "429.7 \"Light of Life 1\" Ability { id: \"78E2\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 429.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30946
+      ]
+    },
+    {
+      "Key": "txt-64C62BDB045BEC9A18DAF27F#5",
+      "Name": "半神暴风",
+      "Phase": "P1",
+      "Original": "437.5 \"Hemitheos's Aero III\" Ability { id: \"781B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 437.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30747
+      ]
+    },
+    {
+      "Key": "txt-A4C26AD89D55ABE515356242#5",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "437.5 \"Hemitheos's Holy III\" Ability { id: \"781C\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 437.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30748
+      ]
+    },
+    {
+      "Key": "txt-2076209F9FE75D774498A311#2",
+      "Name": "半神龙卷",
+      "Phase": "P1",
+      "Original": "437.5 \"Hemitheos's Tornado\" Ability { id: \"781F\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 437.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30751
+      ]
+    },
+    {
+      "Key": "txt-0CE0702BB76ECF4D64B12940#2",
+      "Name": "半神闪灼",
+      "Phase": "P1",
+      "Original": "437.5 \"Hemitheos's Glare III\" Ability { id: \"7820\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 437.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30752
+      ]
+    },
+    {
+      "Key": "txt-2076209F9FE75D774498A311#3",
+      "Name": "半神龙卷",
+      "Phase": "P1",
+      "Original": "437.5 \"Hemitheos's Tornado\" Ability { id: \"781F\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 437.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30751
+      ]
+    },
+    {
+      "Key": "txt-64C62BDB045BEC9A18DAF27F#6",
+      "Name": "半神暴风",
+      "Phase": "P1",
+      "Original": "452.5 \"Hemitheos's Aero III\" Ability { id: \"781B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 452.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30747
+      ]
+    },
+    {
+      "Key": "txt-A4C26AD89D55ABE515356242#6",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "452.5 \"Hemitheos's Holy III\" Ability { id: \"781C\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 452.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30748
+      ]
+    },
+    {
+      "Key": "txt-2076209F9FE75D774498A311#4",
+      "Name": "半神龙卷",
+      "Phase": "P1",
+      "Original": "452.5 \"Hemitheos's Tornado\" Ability { id: \"781F\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 452.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30751
+      ]
+    },
+    {
+      "Key": "txt-0CE0702BB76ECF4D64B12940#3",
+      "Name": "半神闪灼",
+      "Phase": "P1",
+      "Original": "452.5 \"Hemitheos's Glare III\" Ability { id: \"7820\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 452.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30752
+      ]
+    },
+    {
+      "Key": "txt-2076209F9FE75D774498A311#5",
+      "Name": "半神龙卷",
+      "Phase": "P1",
+      "Original": "452.5 \"Hemitheos's Tornado\" Ability { id: \"781F\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 452.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30751
+      ]
+    },
+    {
+      "Key": "txt-6A31FEB8A08C2B09D5264301#2",
+      "Name": "生命的极光 2",
+      "Phase": "P1",
+      "Original": "460.8 \"Light of Life 2\" Ability { id: \"78E2\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 460.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30946
+      ]
+    },
+    {
+      "Key": "txt-2076209F9FE75D774498A311#6",
+      "Name": "半神龙卷",
+      "Phase": "P1",
+      "Original": "467.5 \"Hemitheos's Tornado\" Ability { id: \"781F\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 467.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30751
+      ]
+    },
+    {
+      "Key": "txt-0CE0702BB76ECF4D64B12940#4",
+      "Name": "半神闪灼",
+      "Phase": "P1",
+      "Original": "467.5 \"Hemitheos's Glare III\" Ability { id: \"7820\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 467.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30752
+      ]
+    },
+    {
+      "Key": "txt-8B4F330C8BBFD39C54D79471#7",
+      "Name": "生命之果",
+      "Phase": "P1",
+      "Original": "476.2 \"Forbidden Fruit\" Ability { id: \"7810\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 476.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30736
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#7",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "481.3 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 481.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-460CE57D258A528B27C4FE2B#3",
+      "Name": "阿提斯的根足",
+      "Phase": "P1",
+      "Original": "486.4 \"Roots of Attis\" Ability { id: \"780E\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 486.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30734
+      ]
+    },
+    {
+      "Key": "txt-256E4392866C5DCF5765528F#1",
+      "Name": "半神闪耀",
+      "Phase": "P1",
+      "Original": "493.5 \"Hemitheos's Glare\" Ability { id: \"7828\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 493.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30760
+      ]
+    },
+    {
+      "Key": "txt-D1A209F1213C54986C7D8CDC#1",
+      "Name": "追踪范围伤害",
+      "Phase": "P1",
+      "Original": "498.5 \"--chasing aoe--\" Ability { id: \"7829\", source: \"Agdistis\" } duration 5.5",
+      "Phrase": "",
+      "Time": 498.5,
+      "Duration": 5.5,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30761
+      ]
+    },
+    {
+      "Key": "txt-74428BB3B0909758601531E9#4",
+      "Name": "怪鸟强袭",
+      "Phase": "P1",
+      "Original": "501.1 \"Stymphalian Strike\" Ability { id: \"7815\", source: \"Immature Stymphalide\" }",
+      "Phrase": "",
+      "Time": 501.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30741
+      ]
+    },
+    {
+      "Key": "txt-CC1915F4FF9D3BDC6F1A2163#1",
+      "Name": "生命繁茂之猛",
+      "Phase": "P1",
+      "Original": "508.0 \"Famine's Harvest\" Ability { id: \"7A4F\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 508.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        31311
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#8",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "513.1 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 513.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-FF432068C2A04CB8D6DC54F2#2",
+      "Name": "牛魔横扫",
+      "Phase": "P1",
+      "Original": "528.7 \"Bullish Swipe\" Ability { id: \"7818\", source: \"Immature Minotaur\" }",
+      "Phrase": "",
+      "Time": 528.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30744
+      ]
+    },
+    {
+      "Key": "txt-76BA42EE9E5834864FB0D197#2",
+      "Name": "牛魔猛击",
+      "Phase": "P1",
+      "Original": "528.7 \"Bullish Slash\" Ability { id: \"7817\", source: \"Immature Minotaur\" }",
+      "Phrase": "",
+      "Time": 528.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30743
+      ]
+    },
+    {
+      "Key": "txt-74428BB3B0909758601531E9#5",
+      "Name": "怪鸟强袭",
+      "Phase": "P1",
+      "Original": "528.9 \"Stymphalian Strike\" Ability { id: \"7815\", source: \"Immature Stymphalide\" }",
+      "Phrase": "",
+      "Time": 528.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30741
+      ]
+    },
+    {
+      "Key": "txt-C7BBDAD21B2BB2BE6675E421#1",
+      "Name": "生命繁茂之凶",
+      "Phase": "P1",
+      "Original": "540.6 \"Death's Harvest\" Ability { id: \"7A50\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 540.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        31312
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#9",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "545.7 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 545.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-1D45703FA1416AEE4FBD8C01#2",
+      "Name": "静电之路",
+      "Phase": "P1",
+      "Original": "561.3 \"Static Path\" Ability { id: \"7813\", source: \"Immature Io\" }",
+      "Phrase": "",
+      "Time": 561.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30739
+      ]
+    },
+    {
+      "Key": "txt-74428BB3B0909758601531E9#6",
+      "Name": "怪鸟强袭",
+      "Phase": "P1",
+      "Original": "561.6 \"Stymphalian Strike\" Ability { id: \"7815\", source: \"Immature Stymphalide\" }",
+      "Phrase": "",
+      "Time": 561.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30741
+      ]
+    },
+    {
+      "Key": "txt-69F858591474472684418B83#1",
+      "Name": "生命繁茂之乱",
+      "Phase": "P1",
+      "Original": "573.3 \"War's Harvest\" Ability { id: \"7A51\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 573.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        31313
+      ]
+    },
+    {
+      "Key": "txt-E5FACA039ED766666EDB8A10#10",
+      "Name": "蛋",
+      "Phase": "P1",
+      "Original": "578.4 \"--eggs--\" Ability { id: \"7811\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 578.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30737
+      ]
+    },
+    {
+      "Key": "txt-76BA42EE9E5834864FB0D197#3",
+      "Name": "牛魔猛击",
+      "Phase": "P1",
+      "Original": "594.0 \"Bullish Slash\" Ability { id: \"7817\", source: \"Immature Minotaur\" }",
+      "Phrase": "",
+      "Time": 594.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30743
+      ]
+    },
+    {
+      "Key": "txt-712731E8AE01EFABD1206356#2",
+      "Name": "突风强袭",
+      "Phase": "P1",
+      "Original": "594.0 \"Bronze Bellows\" Ability { id: \"7816\", source: \"Immature Stymphalide\" }",
+      "Phrase": "",
+      "Time": 594.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30742
+      ]
+    },
+    {
+      "Key": "txt-1D45703FA1416AEE4FBD8C01#3",
+      "Name": "静电之路",
+      "Phase": "P1",
+      "Original": "594.0 \"Static Path\" Ability { id: \"7813\", source: \"Immature Io\" }",
+      "Phrase": "",
+      "Time": 594.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30739
+      ]
+    },
+    {
+      "Key": "txt-088D8DA6A8D9E3AE26BE9DB2#4",
+      "Name": "生命的光芒",
+      "Phase": "P1",
+      "Original": "607.0 \"Spark of Life\" Ability { id: \"7839\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 607.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30777
+      ]
+    },
+    {
+      "Key": "txt-265CBDBD39B60DDE73B8C2E0#3",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "617.3 \"--sync--\" Ability { id: \"783A\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 617.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30778
+      ]
+    },
+    {
+      "Key": "txt-BF77700DCE9BEC026A5A66BF#3",
+      "Name": "阿提斯的巨枝 (近)",
+      "Phase": "P1",
+      "Original": "626.3 \"Bough of Attis (close)\" Ability { id: \"7821\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 626.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30753
+      ]
+    },
+    {
+      "Key": "txt-6FC992C4DAA53560817187BB#4",
+      "Name": "半神豪圣",
+      "Phase": "P1",
+      "Original": "627.5 \"Hemitheos's Holy III\" Ability { id: \"783B\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 627.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30779
+      ]
+    },
+    {
+      "Key": "txt-A7B93326D584148134F52A76#3",
+      "Name": "阿提斯的巨枝 (箭头)",
+      "Phase": "P1",
+      "Original": "633.9 \"Bough of Attis (arrow)\" Ability { id: [\"7823\", \"7824\"], source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 633.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30755,
+        30756
+      ]
+    },
+    {
+      "Key": "txt-088D8DA6A8D9E3AE26BE9DB2#5",
+      "Name": "生命的光芒",
+      "Phase": "P1",
+      "Original": "643.1 \"Spark of Life\" Ability { id: \"7839\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 643.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30777
+      ]
+    },
+    {
+      "Key": "txt-088D8DA6A8D9E3AE26BE9DB2#6",
+      "Name": "生命的光芒",
+      "Phase": "P1",
+      "Original": "656.3 \"Spark of Life\" Ability { id: \"7839\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 656.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30777
+      ]
+    },
+    {
+      "Key": "txt-BF30EC97CE40E0170DA1578A#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "663.5 \"--sync--\" StartsUsing { id: \"783F\", source: \"Agdistis\" } window 50,50",
+      "Phrase": "",
+      "Time": 663.5,
+      "Duration": 0,
+      "Before": 50.0,
+      "After": 50.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        30783
+      ]
+    },
+    {
+      "Key": "txt-7B8B5821ACE8BF7B39C64CB5#1",
+      "Name": "生命的极光 (狂暴)",
+      "Phase": "P1",
+      "Original": "673.5 \"Light of Life (enrage)\" Ability { id: \"783F\", source: \"Agdistis\" }",
+      "Phrase": "",
+      "Time": 673.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        30783
+      ]
+    }
+  ],
+  "Cues": []
+}

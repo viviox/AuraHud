@@ -1,0 +1,2224 @@
+{
+  "Id": "924248a0-26d3-5913-8e51-c49d13122428",
+  "Name": "阿卡狄亚零式登天斗技场 轻量级3",
+  "Source": "Adapted & translated from https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/07-dt/raid/r3s.txt (Apache-2.0, see NOTICE.md and LICENSE) · thewakingsands/ffxiv-datamining-cn @8e2848311c2b15a0c675752ab234851cd866a34c",
+  "Territory": 1230,
+  "Enabled": true,
+  "Debug": false,
+  "Position": {
+    "X": 70,
+    "Y": 250
+  },
+  "Scale": 1,
+  "Opacity": 0.95,
+  "Offset": 0,
+  "Highlight": 5,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-25F55A0A22B4C78AE9DDB41D#1",
+      "Name": "重置",
+      "Phase": "P1",
+      "Original": "0.0 \"--Reset--\" ActorControl { command: \"4000000F\" } window 0,100000 jump 0",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 100000.0,
+      "Jump": 0.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 7,
+      "Ids": []
+    },
+    {
+      "Key": "txt-5677A61BC8D7657FAF87404D#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "0.0 \"--sync--\" InCombat { inGameCombat: \"1\" } window 0,1",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 1.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 6,
+      "Ids": []
+    },
+    {
+      "Key": "txt-AED9ED5F9EE514F905542717#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "6.8 \"--sync--\" StartsUsing { id: \"9425\", source: \"Brute Bomber\" } window 7,0",
+      "Phrase": "",
+      "Time": 6.8,
+      "Duration": 0,
+      "Before": 7.0,
+      "After": 0.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        37925
+      ]
+    },
+    {
+      "Key": "txt-677785D6C347EF54DB0F18C7#1",
+      "Name": "野蛮碎击 x4",
+      "Phase": "P1",
+      "Original": "11.5 \"Brutal Impact x4\" Ability { id: \"9425\", source: \"Brute Bomber\" } duration 3.2",
+      "Phrase": "",
+      "Time": 11.5,
+      "Duration": 3.2,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37925
+      ]
+    },
+    {
+      "Key": "txt-26106E04912C66F19745B28B#1",
+      "Name": "拳面猛击 x4",
+      "Phase": "P1",
+      "Original": "20.9 \"Knuckle Sandwich x4\" Ability { id: \"9423\", source: \"Brute Bomber\" } duration 3",
+      "Phrase": "",
+      "Time": 20.9,
+      "Duration": 3.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37923
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#1",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "28.1 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 28.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-F82C3729361FE9E4299C9A9D#1",
+      "Name": "四分双重碎颈臂/八分双重碎颈臂 (咏唱)",
+      "Phase": "P1",
+      "Original": "37.0 \"Quadruple Lariat/Octuple Lariat (cast)\" Ability { id: [\"93DA\", \"93D8\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 37.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37850,
+        37848
+      ]
+    },
+    {
+      "Key": "txt-38C479B08A9385862ED51193#1",
+      "Name": "怒焰碎颈臂",
+      "Phase": "P1",
+      "Original": "37.7 \"Blazing Lariat\" Ability { id: \"93DD\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 37.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37853
+      ]
+    },
+    {
+      "Key": "txt-206B67EE065908404222E7A3#1",
+      "Name": "四分双重碎颈臂/八分双重碎颈臂 (伤害)",
+      "Phase": "P1",
+      "Original": "37.7 \"Quadruple Lariat/Octuple Lariat (damage)\" Ability { id: [\"93EA\", \"93E8\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 37.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37866,
+        37864
+      ]
+    },
+    {
+      "Key": "txt-1C7808EC7A8438D792B76C37#1",
+      "Name": "八分强震冲/四分强震冲 (咏唱)",
+      "Phase": "P1",
+      "Original": "47.8 \"Octoboom Dive/Quadroboom Dive (cast)\" Ability { id: [\"93DE\", \"93E0\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 47.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37854,
+        37856
+      ]
+    },
+    {
+      "Key": "txt-A454DE7FCFA92F0C937FE9B0#1",
+      "Name": "八分强震冲/四分强震冲 (伤害)",
+      "Phase": "P1",
+      "Original": "48.7 \"Octoboom Dive/Quadroboom Dive (damage)\" Ability { id: [\"93EC\", \"93F6\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 48.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37868,
+        37878
+      ]
+    },
+    {
+      "Key": "txt-A8E75A35D0FC8E9C9757C8A8#1",
+      "Name": "强震冲",
+      "Phase": "P1",
+      "Original": "51.8 \"Diveboom\" Ability { id: \"93E2\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 51.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37858
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#2",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "52.4 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 52.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-677785D6C347EF54DB0F18C7#2",
+      "Name": "野蛮碎击 x4",
+      "Phase": "P1",
+      "Original": "60.0 \"Brutal Impact x4\" Ability { id: \"9425\", source: \"Brute Bomber\" } duration 3.2",
+      "Phrase": "",
+      "Time": 60.0,
+      "Duration": 3.2,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37925
+      ]
+    },
+    {
+      "Key": "txt-17670AE6E189EF18E153D050#1",
+      "Name": "野蛮爆炸",
+      "Phase": "P1",
+      "Original": "76.4 \"Barbarous Barrage\" Ability { id: \"93FB\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 76.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37883
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#3",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "86.8 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 86.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-F2A6F1B79DF43F84F4682F38#1",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "87.5 \"Explosion\" Ability { id: \"968E\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 87.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38542
+      ]
+    },
+    {
+      "Key": "txt-AF789F49173CDE5F9CCFF393#1",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "90.5 \"Explosion\" Ability { id: \"93FC\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 90.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37884
+      ]
+    },
+    {
+      "Key": "txt-409AB14AC09B416C79512B06#1",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "93.5 \"Explosion\" Ability { id: \"968F\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 93.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38543
+      ]
+    },
+    {
+      "Key": "txt-F667C0F1ACBC9DB0FD4058E9#1",
+      "Name": "致命毒雾",
+      "Phase": "P1",
+      "Original": "95.5 \"Murderous Mist\" Ability { id: \"93FE\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 95.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37886
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#4",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "102.6 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 102.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-6E386EF7B3F03A95681E7EE3#1",
+      "Name": "打药",
+      "Phase": "P1",
+      "Original": "109.3 \"Doping Draught\" Ability { id: \"9407\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 109.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37895
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#5",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "134.0 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 134.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-DADD9CEE21F95B6ADB9724E6#1",
+      "Name": "四分双重碎颈臂/八分双重碎颈臂 (咏唱)",
+      "Phase": "P1",
+      "Original": "142.9 \"Quadruple Lariat/Octuple Lariat (cast)\" Ability { id: [\"93D9\", \"93DB\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 142.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37849,
+        37851
+      ]
+    },
+    {
+      "Key": "txt-6B146AFAE76D0F989BD1984D#1",
+      "Name": "怒焰碎颈臂",
+      "Phase": "P1",
+      "Original": "143.7 \"Blazing Lariat\" Ability { id: \"93DC\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 143.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37852
+      ]
+    },
+    {
+      "Key": "txt-72C89DDB3A1189F7563A7353#1",
+      "Name": "四分双重碎颈臂/八分双重碎颈臂 (伤害)",
+      "Phase": "P1",
+      "Original": "143.8 \"Quadruple Lariat/Octuple Lariat (damage)\" Ability { id: [\"93E9\", \"93EB\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 143.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37865,
+        37867
+      ]
+    },
+    {
+      "Key": "txt-7CFE8E9B4201BAEAD504D84D#1",
+      "Name": "八分强震冲/四分强震冲 (咏唱)",
+      "Phase": "P1",
+      "Original": "153.8 \"Octoboom Dive/Quadroboom Dive (cast)\" Ability { id: [\"93DF\", \"93E1\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 153.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37855,
+        37857
+      ]
+    },
+    {
+      "Key": "txt-92B6F546D8E2C6DE330FA2D8#1",
+      "Name": "八分强震冲/四分强震冲 (伤害)",
+      "Phase": "P1",
+      "Original": "154.7 \"Octoboom Dive/Quadroboom Dive (damage)\" Ability { id: [\"93ED\", \"93F6\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 154.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37869,
+        37878
+      ]
+    },
+    {
+      "Key": "txt-300AFFCDA4B1008980102871#1",
+      "Name": "强震冲",
+      "Phase": "P1",
+      "Original": "157.9 \"Diveboom\" Ability { id: \"93E3\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 157.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37859
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#6",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "158.6 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 158.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-677785D6C347EF54DB0F18C7#3",
+      "Name": "野蛮碎击 x6",
+      "Phase": "P1",
+      "Original": "166.3 \"Brutal Impact x6\" Ability { id: \"9425\", source: \"Brute Bomber\" } duration 5.2",
+      "Phrase": "",
+      "Time": 166.3,
+      "Duration": 5.2,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37925
+      ]
+    },
+    {
+      "Key": "txt-26106E04912C66F19745B28B#2",
+      "Name": "拳面猛击 x6",
+      "Phase": "P1",
+      "Original": "177.6 \"Knuckle Sandwich x6\" Ability { id: \"9423\", source: \"Brute Bomber\" } duration 5.1",
+      "Phrase": "",
+      "Time": 177.6,
+      "Duration": 5.1,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37923
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#7",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "189.0 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 189.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-089EE4E616999B3B891E6A71#1",
+      "Name": "组队战",
+      "Phase": "P1",
+      "Original": "195.4 \"Tag Team\" Ability { id: \"93E7\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 195.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37863
+      ]
+    },
+    {
+      "Key": "txt-3C4880F2D62298301CBB16F1#1",
+      "Name": "锁链生死战",
+      "Phase": "P1",
+      "Original": "204.6 \"Chain Deathmatch\" Ability { id: \"93E5\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 204.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37861
+      ]
+    },
+    {
+      "Key": "txt-CF57E71BCE9318F9B74D9773#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "214.0 \"Lariat Combo\" Ability { id: \"9B35\", source: \"Brute Distortion\" }",
+      "Phrase": "",
+      "Time": 214.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39733
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#8",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "216.9 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 216.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-D5C1237FD5382AF3ACCBEB58#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "218.3 \"Lariat Combo\" Ability { id: \"9B37\", source: \"Brute Distortion\" }",
+      "Phrase": "",
+      "Time": 218.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39735
+      ]
+    },
+    {
+      "Key": "txt-6009A9EF8C5644166554FC1B#1",
+      "Name": "四分双重碎颈臂/八分双重碎颈臂 (咏唱)",
+      "Phase": "P1",
+      "Original": "225.7 \"Quadruple Lariat/Octuple Lariat (cast)\" Ability { id: [\"93D9\", \"93DB\", \"93DA\", \"93D8\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 225.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37849,
+        37851,
+        37850,
+        37848
+      ]
+    },
+    {
+      "Key": "txt-71D0BBF3AC519A235B547C00#1",
+      "Name": "怒焰碎颈臂",
+      "Phase": "P1",
+      "Original": "226.5 \"Blazing Lariat\" #Ability { id: \"93DD\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 226.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-C1E3B28AAB00B25E2150B214#1",
+      "Name": "四分双重碎颈臂/八分双重碎颈臂 (伤害)",
+      "Phase": "P1",
+      "Original": "226.5 \"Quadruple Lariat/Octuple Lariat (damage)\" Ability { id: [\"93E9\", \"93EB\", \"93EA\", \"93E8\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 226.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37865,
+        37867,
+        37866,
+        37864
+      ]
+    },
+    {
+      "Key": "txt-677785D6C347EF54DB0F18C7#4",
+      "Name": "野蛮碎击 x6",
+      "Phase": "P1",
+      "Original": "233.6 \"Brutal Impact x6\" Ability { id: \"9425\", source: \"Brute Bomber\" } duration 5.2",
+      "Phrase": "",
+      "Time": 233.6,
+      "Duration": 5.2,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37925
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#9",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "246.0 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 246.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-F32C4A71CD3C6C7C5AF651F8#1",
+      "Name": "零式导火线爆弹",
+      "Phase": "P1",
+      "Original": "253.0 \"Final Fusedown\" Ability { id: \"9406\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 253.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37894
+      ]
+    },
+    {
+      "Key": "txt-719CFC00424E3428390B0323#1",
+      "Name": "自爆",
+      "Phase": "P1",
+      "Original": "265.1 \"Self-Destruct\" Ability { id: \"9401\", source: \"Lit Fuse\" }",
+      "Phrase": "",
+      "Time": 265.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37889
+      ]
+    },
+    {
+      "Key": "txt-1948C354C3FC99FE74A63223#1",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "265.2 \"Explosion\" Ability { id: \"9404\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 265.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37892
+      ]
+    },
+    {
+      "Key": "txt-0D3D3A034ABBCDA416A39D4B#1",
+      "Name": "自爆",
+      "Phase": "P1",
+      "Original": "270.1 \"Self-Destruct\" Ability { id: \"9402\", source: \"Lit Fuse\" }",
+      "Phrase": "",
+      "Time": 270.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37890
+      ]
+    },
+    {
+      "Key": "txt-B47D41424B59CAF4BEE62417#1",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "270.2 \"Explosion\" Ability { id: \"9405\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 270.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37893
+      ]
+    },
+    {
+      "Key": "txt-C5F7DFE19B019EBE128FFDBD#1",
+      "Name": "八分强震冲/四分强震冲 (咏唱)",
+      "Phase": "P1",
+      "Original": "277.2 \"Octoboom Dive/Quadroboom Dive (cast)\" Ability { id: [\"93DE\", \"93E0\", \"93DF\", \"93E1\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 277.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37854,
+        37856,
+        37855,
+        37857
+      ]
+    },
+    {
+      "Key": "txt-7F484F219756F3E24A70A625#1",
+      "Name": "八分强震冲/四分强震冲 (伤害)",
+      "Phase": "P1",
+      "Original": "278.0 \"Octoboom Dive/Quadroboom Dive (damage)\" Ability { id: [\"93EC\", \"93F6\", \"93ED\", \"93F6\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 278.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37868,
+        37878,
+        37869
+      ]
+    },
+    {
+      "Key": "txt-A8E75A35D0FC8E9C9757C8A8#2",
+      "Name": "强震冲",
+      "Phase": "P1",
+      "Original": "281.2 \"Diveboom\" Ability { id: \"93E2\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 281.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37858
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#10",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "290.0 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 290.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-C6BD0D6DA681DCCB576FACE2#1",
+      "Name": "导火线区域",
+      "Phase": "P1",
+      "Original": "297.0 \"Fusefield\" Ability { id: \"93EE\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 297.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37870
+      ]
+    },
+    {
+      "Key": "txt-84D5B6D9EB30B19FADF587C1#1",
+      "Name": "野蛮火焰",
+      "Phase": "P1",
+      "Original": "303.1 \"Bombarian Flame\" Ability { id: \"93EF\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 303.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37871
+      ]
+    },
+    {
+      "Key": "txt-45D31567DB24312A7E1C1A66#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "305.3 \"--sync--\" Ability { id: \"93F0\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 305.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37872
+      ]
+    },
+    {
+      "Key": "txt-00B1068F9CB94A01323669CB#1",
+      "Name": "魔力爆炸 x8",
+      "Phase": "P1",
+      "Original": "305.3 \"Mana Explosion x8\" duration 30",
+      "Phrase": "",
+      "Time": 305.3,
+      "Duration": 30.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-67615F1B53065909822CB04F#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "345.5 \"--sync--\" Ability { id: \"93F1\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 345.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37873
+      ]
+    },
+    {
+      "Key": "txt-26106E04912C66F19745B28B#3",
+      "Name": "拳面猛击 x6",
+      "Phase": "P1",
+      "Original": "353.7 \"Knuckle Sandwich x6\" Ability { id: \"9423\", source: \"Brute Bomber\" } duration 5.1",
+      "Phrase": "",
+      "Time": 353.7,
+      "Duration": 5.1,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37923
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#11",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "364.0 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 364.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-C2EA2D2EB76D51556906F654#1",
+      "Name": "打药",
+      "Phase": "P1",
+      "Original": "370.8 \"Doping Draught\" Ability { id: \"9427\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 370.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37927
+      ]
+    },
+    {
+      "Key": "txt-4C40650D8E05774AA9047550#1",
+      "Name": "八分超豪华野蛮大乱击/四分超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "389.9 \"Octoboom Bombarian Special/Quadroboom Bombarian Special\" Ability { id: [\"9752\", \"940A\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 389.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38738,
+        37898
+      ]
+    },
+    {
+      "Key": "txt-70B6534F27F744AF9A17BD20#1",
+      "Name": "超豪华野蛮大乱击 x10",
+      "Phase": "P1",
+      "Original": "391.0 \"Bombarian Special x10\" Ability { id: \"940B\", source: \"Brute Bomber\" } duration 19",
+      "Phrase": "",
+      "Time": 391.0,
+      "Duration": 19.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37899
+      ]
+    },
+    {
+      "Key": "txt-C95FED5986677E9A1714E3F9#1",
+      "Name": "野蛮爆震",
+      "Phase": "P1",
+      "Original": "413.7 \"Bombariboom\" Ability { id: \"9753\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 413.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38739
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#12",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "418.7 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 418.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-D8CFE5528C94CB0616B9A91B#1",
+      "Name": "导火线爆弹",
+      "Phase": "P1",
+      "Original": "425.5 \"Fuses of Fury\" Ability { id: \"93FF\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 425.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37887
+      ]
+    },
+    {
+      "Key": "txt-089EE4E616999B3B891E6A71#2",
+      "Name": "组队战",
+      "Phase": "P1",
+      "Original": "431.5 \"Tag Team\" Ability { id: \"93E7\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 431.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37863
+      ]
+    },
+    {
+      "Key": "txt-3C4880F2D62298301CBB16F1#2",
+      "Name": "锁链生死战",
+      "Phase": "P1",
+      "Original": "441.7 \"Chain Deathmatch\" Ability { id: \"93E5\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 441.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37861
+      ]
+    },
+    {
+      "Key": "txt-719CFC00424E3428390B0323#2",
+      "Name": "自爆",
+      "Phase": "P1",
+      "Original": "444.6 \"Self-Destruct\" Ability { id: \"9401\", source: \"Lit Fuse\" }",
+      "Phrase": "",
+      "Time": 444.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37889
+      ]
+    },
+    {
+      "Key": "txt-0D3D3A034ABBCDA416A39D4B#2",
+      "Name": "自爆",
+      "Phase": "P1",
+      "Original": "449.6 \"Self-Destruct\" Ability { id: \"9402\", source: \"Lit Fuse\" }",
+      "Phrase": "",
+      "Time": 449.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37890
+      ]
+    },
+    {
+      "Key": "txt-0388E5768C5D32E85773EE3E#1",
+      "Name": "致命毒雾",
+      "Phase": "P1",
+      "Original": "456.6 \"Murderous Mist\" Ability { id: \"9BD7\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 456.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39895
+      ]
+    },
+    {
+      "Key": "txt-833D4DD41516DB2722088FEE#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "456.6 \"Lariat Combo\" Ability { id: \"9BED\", source: \"Brute Distortion\" }",
+      "Phrase": "",
+      "Time": 456.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39917
+      ]
+    },
+    {
+      "Key": "txt-E7B4535D3F71CE43EFF5382E#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "456.6 \"Lariat Combo\" Ability { id: \"9BEE\", source: \"Brute Distortion\" }",
+      "Phrase": "",
+      "Time": 456.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39918
+      ]
+    },
+    {
+      "Key": "txt-2F4440F0A6DAC3D31D2E0CA5#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "460.9 \"Lariat Combo\" Ability { id: \"9BEF\", source: \"Brute Distortion\" }",
+      "Phrase": "",
+      "Time": 460.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39919
+      ]
+    },
+    {
+      "Key": "txt-38AE2D8D97CFC3CD61230419#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "460.9 \"Lariat Combo\" Ability { id: \"9BF0\", source: \"Brute Distortion\" }",
+      "Phrase": "",
+      "Time": 460.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39920
+      ]
+    },
+    {
+      "Key": "txt-C5F7DFE19B019EBE128FFDBD#2",
+      "Name": "八分强震冲/四分强震冲 (咏唱)",
+      "Phase": "P1",
+      "Original": "469.3 \"Octoboom Dive/Quadroboom Dive (cast)\" Ability { id: [\"93DE\", \"93E0\", \"93DF\", \"93E1\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 469.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37854,
+        37856,
+        37855,
+        37857
+      ]
+    },
+    {
+      "Key": "txt-7F484F219756F3E24A70A625#2",
+      "Name": "八分强震冲/四分强震冲 (伤害)",
+      "Phase": "P1",
+      "Original": "470.2 \"Octoboom Dive/Quadroboom Dive (damage)\" Ability { id: [\"93EC\", \"93F6\", \"93ED\", \"93F6\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 470.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37868,
+        37878,
+        37869
+      ]
+    },
+    {
+      "Key": "txt-300AFFCDA4B1008980102871#2",
+      "Name": "强震冲",
+      "Phase": "P1",
+      "Original": "473.4 \"Diveboom\" Ability { id: \"93E3\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 473.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37859
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#13",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "474.5 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 474.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-677785D6C347EF54DB0F18C7#5",
+      "Name": "野蛮碎击 x8",
+      "Phase": "P1",
+      "Original": "482.7 \"Brutal Impact x8\" Ability { id: \"9425\", source: \"Brute Bomber\" } duration 7.3",
+      "Phrase": "",
+      "Time": 482.7,
+      "Duration": 7.3,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37925
+      ]
+    },
+    {
+      "Key": "txt-26106E04912C66F19745B28B#4",
+      "Name": "拳面猛击 x8",
+      "Phase": "P1",
+      "Original": "496.1 \"Knuckle Sandwich x8\" Ability { id: \"9423\", source: \"Brute Bomber\" } duration 7.4",
+      "Phrase": "",
+      "Time": 496.1,
+      "Duration": 7.4,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37923
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#14",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "508.5 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 508.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-A7352FBEA249438EE7CB95DA#1",
+      "Name": "设置导火线",
+      "Phase": "P1",
+      "Original": "515.3 \"Fuse or Foe\" Ability { id: \"9403\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 515.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37891
+      ]
+    },
+    {
+      "Key": "txt-AC32208D3D749E700A548CD9#1",
+      "Name": "爆弹雨",
+      "Phase": "P1",
+      "Original": "524.7 \"Explosive Rain\" Ability { id: \"9416\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 524.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37910
+      ]
+    },
+    {
+      "Key": "txt-C8E07EEB43365FF21D664ADA#1",
+      "Name": "超华丽野蛮旋火",
+      "Phase": "P1",
+      "Original": "524.7 \"Infernal Spin\" Ability { id: \"9BAF\", source: \"Brute Bomber\" } duration 6.8",
+      "Phrase": "",
+      "Time": 524.7,
+      "Duration": 6.8,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39855
+      ]
+    },
+    {
+      "Key": "txt-1948C354C3FC99FE74A63223#2",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "535.7 \"Explosion\" Ability { id: \"9404\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 535.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37892
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#15",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "536.8 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 536.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-EAF79BFDAF4AFDE5351016B8#1",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "540.8 \"Explosion\" #Ability { id: \"9405\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 540.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-6009A9EF8C5644166554FC1B#2",
+      "Name": "四分双重碎颈臂/八分双重碎颈臂 (咏唱)",
+      "Phase": "P1",
+      "Original": "545.6 \"Quadruple Lariat/Octuple Lariat (cast)\" Ability { id: [\"93D9\", \"93DB\", \"93DA\", \"93D8\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 545.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37849,
+        37851,
+        37850,
+        37848
+      ]
+    },
+    {
+      "Key": "txt-6B146AFAE76D0F989BD1984D#2",
+      "Name": "怒焰碎颈臂",
+      "Phase": "P1",
+      "Original": "546.4 \"Blazing Lariat\" Ability { id: \"93DC\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 546.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37852
+      ]
+    },
+    {
+      "Key": "txt-C1E3B28AAB00B25E2150B214#2",
+      "Name": "四分双重碎颈臂/八分双重碎颈臂 (伤害)",
+      "Phase": "P1",
+      "Original": "546.4 \"Quadruple Lariat/Octuple Lariat (damage)\" Ability { id: [\"93E9\", \"93EB\", \"93EA\", \"93E8\"], source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 546.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37865,
+        37867,
+        37866,
+        37864
+      ]
+    },
+    {
+      "Key": "txt-677785D6C347EF54DB0F18C7#6",
+      "Name": "野蛮碎击 x8",
+      "Phase": "P1",
+      "Original": "553.7 \"Brutal Impact x8\" Ability { id: \"9425\", source: \"Brute Bomber\" } duration 7.3",
+      "Phrase": "",
+      "Time": 553.7,
+      "Duration": 7.3,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37925
+      ]
+    },
+    {
+      "Key": "txt-17670AE6E189EF18E153D050#2",
+      "Name": "野蛮爆炸",
+      "Phase": "P1",
+      "Original": "573.2 \"Barbarous Barrage\" Ability { id: \"93FB\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 573.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37883
+      ]
+    },
+    {
+      "Key": "txt-F2A6F1B79DF43F84F4682F38#2",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "584.2 \"Explosion\" Ability { id: \"968E\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 584.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38542
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#16",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "584.6 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 584.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-EAF79BFDAF4AFDE5351016B8#2",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "587.0 \"Explosion\" #Ability { id: \"93FC\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 587.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-409AB14AC09B416C79512B06#2",
+      "Name": "爆炸",
+      "Phase": "P1",
+      "Original": "590.0 \"Explosion\" Ability { id: \"968F\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 590.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        38543
+      ]
+    },
+    {
+      "Key": "txt-6234454479AC55F965480F6F#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "592.0 \"Lariat Combo\" Ability { id: \"9AE9\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 592.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39657
+      ]
+    },
+    {
+      "Key": "txt-2D992BFA036F8E3340C09D8B#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "593.2 \"Lariat Combo\" Ability { id: \"9AF0\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 593.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39664
+      ]
+    },
+    {
+      "Key": "txt-D8546B608ADFB957119EECC4#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "597.6 \"Lariat Combo\" Ability { id: \"9AED\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 597.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39661
+      ]
+    },
+    {
+      "Key": "txt-5488F3459C5EB9AFF93DDB69#1",
+      "Name": "碎颈臂连击",
+      "Phase": "P1",
+      "Original": "597.6 \"Lariat Combo\" Ability { id: \"9AF3\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 597.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39667
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#17",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "600.2 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 600.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-26106E04912C66F19745B28B#5",
+      "Name": "拳面猛击 x8",
+      "Phase": "P1",
+      "Original": "613.0 \"Knuckle Sandwich x8\" Ability { id: \"9423\", source: \"Brute Bomber\" } duration 7.4",
+      "Phrase": "",
+      "Time": 613.0,
+      "Duration": 7.4,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37923
+      ]
+    },
+    {
+      "Key": "txt-9F9215E96F7EAB9F9F8282C9#18",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "628.4 \"--middle--\" Ability { id: \"93F4\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 628.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37876
+      ]
+    },
+    {
+      "Key": "txt-DF7B84CF3B8A3717D816A3C3#1",
+      "Name": "打药",
+      "Phase": "P1",
+      "Original": "635.4 \"Doping Draught\" Ability { id: \"9998\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 635.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        39320
+      ]
+    },
+    {
+      "Key": "txt-349049A85EF0C9F92A845939#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "654.6 \"Special Bombarian Special\" Ability { id: \"942B\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 654.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37931
+      ]
+    },
+    {
+      "Key": "txt-58D826923762C442E21DA86A#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "655.6 \"Special Bombarian Special\" Ability { id: \"942C\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 655.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37932
+      ]
+    },
+    {
+      "Key": "txt-E67E83F6068862A2D4226DE2#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "657.2 \"Special Bombarian Special\" Ability { id: \"942D\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 657.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37933
+      ]
+    },
+    {
+      "Key": "txt-4B4678051F649FC45CA910CA#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "659.2 \"Special Bombarian Special\" Ability { id: \"942E\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 659.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37934
+      ]
+    },
+    {
+      "Key": "txt-5396FCD5E0245A7DACB2B482#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "661.3 \"Special Bombarian Special\" Ability { id: \"942F\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 661.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37935
+      ]
+    },
+    {
+      "Key": "txt-C08672806850ED01F2A93B5F#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "662.6 \"Special Bombarian Special\" Ability { id: \"9430\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 662.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37936
+      ]
+    },
+    {
+      "Key": "txt-73FC3F04EE5D723E94E778F2#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "664.4 \"Special Bombarian Special\" Ability { id: \"9431\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 664.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37937
+      ]
+    },
+    {
+      "Key": "txt-F13D16099ACA6FA43190778B#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "667.1 \"Special Bombarian Special\" Ability { id: \"9432\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 667.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37938
+      ]
+    },
+    {
+      "Key": "txt-AC1F1A1A246B16295E0AFFF3#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "668.5 \"Special Bombarian Special\" Ability { id: \"9433\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 668.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37939
+      ]
+    },
+    {
+      "Key": "txt-6A90B443646CE0AA43FA2E7C#1",
+      "Name": "究极超豪华野蛮大乱击",
+      "Phase": "P1",
+      "Original": "675.2 \"Special Bombarian Special\" Ability { id: \"9434\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 675.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37940
+      ]
+    },
+    {
+      "Key": "txt-5FE93C994267DC0AAB1891B0#1",
+      "Name": "究极超豪华野蛮大乱击 (狂暴)",
+      "Phase": "P1",
+      "Original": "675.2 \"Special Bombarian Special (enrage)\" Ability { id: \"9435\", source: \"Brute Bomber\" }",
+      "Phrase": "",
+      "Time": 675.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        37941
+      ]
+    }
+  ],
+  "Cues": []
+}

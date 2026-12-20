@@ -1,0 +1,2242 @@
+{
+  "Id": "c2454003-e3f0-5c71-803d-db827a997834",
+  "Name": "零式万魔殿 荒天之狱2",
+  "Source": "Adapted & translated from https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p10s.txt (Apache-2.0, see NOTICE.md and LICENSE) · thewakingsands/ffxiv-datamining-cn @8e2848311c2b15a0c675752ab234851cd866a34c",
+  "Territory": 1150,
+  "Enabled": true,
+  "Debug": false,
+  "Position": {
+    "X": 70,
+    "Y": 250
+  },
+  "Scale": 1,
+  "Opacity": 0.95,
+  "Offset": 0,
+  "Highlight": 5,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-00FEF0B9CDA24066A84E2CA2#1",
+      "Name": "重置",
+      "Phase": "P1",
+      "Original": "0.0 \"--Reset--\" ActorControl { command: \"4000000F\" } window 0,100000 jump 0",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 100000.0,
+      "Jump": 0.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 7,
+      "Ids": []
+    },
+    {
+      "Key": "txt-D3FC36A7BF0E788217CE8EF8#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "0.0 \"--sync--\" InCombat { inGameCombat: \"1\" } window 0,1",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 1.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 6,
+      "Ids": []
+    },
+    {
+      "Key": "txt-AD999D2066AAA6A77A35C748#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "9.1 \"--sync--\" StartsUsing { id: \"82A5\", source: \"Pand\\\\u00e6monium\" } window 15,15",
+      "Phrase": "",
+      "Time": 9.1,
+      "Duration": 0,
+      "Before": 15.0,
+      "After": 15.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        33445
+      ]
+    },
+    {
+      "Key": "txt-415CEDDC22EC5F7132D688FE#1",
+      "Name": "究极",
+      "Phase": "P1",
+      "Original": "14.1 \"Ultima\" Ability { id: \"82A5\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 14.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33445
+      ]
+    },
+    {
+      "Key": "txt-0EC6ED6783E341340784A397#1",
+      "Name": "攥魂 x4",
+      "Phase": "P1",
+      "Original": "23.2 \"Soul Grasp x4\" Ability { id: \"829F\", source: \"Pand\\\\u00e6monium\" } duration 5.7",
+      "Phrase": "",
+      "Time": 23.2,
+      "Duration": 5.7,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33439
+      ]
+    },
+    {
+      "Key": "txt-EFB18F31EF5A014703EF5104#1",
+      "Name": "分割之翼 (咏唱)",
+      "Phase": "P1",
+      "Original": "34.7 \"Dividing Wings (cast)\" Ability { id: \"8297\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 34.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33431
+      ]
+    },
+    {
+      "Key": "txt-C7A7D34AB6C98A42577F4A6B#1",
+      "Name": "沉重之网 (咏唱)",
+      "Phase": "P1",
+      "Original": "40.8 \"Steel Web (cast)\" Ability { id: \"8723\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 40.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34595
+      ]
+    },
+    {
+      "Key": "txt-822CD94425FD3C356A16D477#1",
+      "Name": "分割之翼 (锥形)",
+      "Phase": "P1",
+      "Original": "48.5 \"Dividing Wings (cone)\" Ability { id: \"8298\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 48.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33432
+      ]
+    },
+    {
+      "Key": "txt-CDA0573582C1570AE7327370#1",
+      "Name": "沉重之网 (分摊)",
+      "Phase": "P1",
+      "Original": "48.7 \"Steel Web (share)\" Ability { id: \"827F\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 48.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33407
+      ]
+    },
+    {
+      "Key": "txt-B1A5B94BA0FB59CCF9C570F0#1",
+      "Name": "万魔殿神圣/万魔殿之环",
+      "Phase": "P1",
+      "Original": "58.7 \"Pandaemon's Holy/Circles of Pandaemonium\" Ability { id: [\"82A6\", \"82A7\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 58.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33446,
+        33447
+      ]
+    },
+    {
+      "Key": "txt-EDB757D7FF26921CF4DB6AAD#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "67.4 \"--sync--\" Ability { id: \"8299\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 67.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33433
+      ]
+    },
+    {
+      "Key": "txt-9AA67657A236C2FDB6D8FA00#1",
+      "Name": "尖脚 1",
+      "Phase": "P1",
+      "Original": "68.5 \"Wicked Step 1\" Ability { id: \"829A\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 68.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33434
+      ]
+    },
+    {
+      "Key": "txt-5CE5DCD1C34E48523BA9DD79#1",
+      "Name": "尖脚 2",
+      "Phase": "P1",
+      "Original": "70.9 \"Wicked Step 2\" Ability { id: \"829B\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 70.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33435
+      ]
+    },
+    {
+      "Key": "txt-85E8BE9AB2DF1CA40D7C0346#1",
+      "Name": "纠缠之网 (咏唱)",
+      "Phase": "P1",
+      "Original": "78.6 \"Entangling Web (cast)\" Ability { id: \"8722\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 78.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34594
+      ]
+    },
+    {
+      "Key": "txt-11710FAA749726F6929B3CC4#1",
+      "Name": "纠缠之网",
+      "Phase": "P1",
+      "Original": "89.6 \"Entangling Web\" Ability { id: \"827E\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 89.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33406
+      ]
+    },
+    {
+      "Key": "txt-59D13FFBD14FD4F09BE54A66#1",
+      "Name": "万魔殿之柱",
+      "Phase": "P1",
+      "Original": "96.0 \"Pandaemoniac Pillars\" Ability { id: \"8280\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 96.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33408
+      ]
+    },
+    {
+      "Key": "txt-6CACB64ED00CD73A00EC2143#1",
+      "Name": "塌方",
+      "Phase": "P1",
+      "Original": "97.3 \"Bury\" Ability { id: \"8282\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 97.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33410
+      ]
+    },
+    {
+      "Key": "txt-B1A5B94BA0FB59CCF9C570F0#2",
+      "Name": "万魔殿神圣/万魔殿之环",
+      "Phase": "P1",
+      "Original": "102.9 \"Pandaemon's Holy/Circles of Pandaemonium\" Ability { id: [\"82A6\", \"82A7\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 102.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33446,
+        33447
+      ]
+    },
+    {
+      "Key": "txt-43950DDC612B57A59786D62A#1",
+      "Name": "诅咒冲击波",
+      "Phase": "P1",
+      "Original": "103.0 \"Peal of Damnation\" Ability { id: \"87B0\", source: \"Pand\\\\u00e6moniac Pillar\" }",
+      "Phrase": "",
+      "Time": 103.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34736
+      ]
+    },
+    {
+      "Key": "txt-BC5443769BC68DCC6D7A2FE0#1",
+      "Name": "喷吐丝网 (咏唱)",
+      "Phase": "P1",
+      "Original": "108.4 \"Silkspit (cast)\" Ability { id: \"827C\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 108.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33404
+      ]
+    },
+    {
+      "Key": "txt-66144BF67D143B0F84D84CED#1",
+      "Name": "喷吐丝网",
+      "Phase": "P1",
+      "Original": "118.4 \"Silkspit\" Ability { id: \"827D\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 118.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33405
+      ]
+    },
+    {
+      "Key": "txt-16254A695C0AED98A7917AC3#1",
+      "Name": "万魔殿牢狱",
+      "Phase": "P1",
+      "Original": "122.8 \"Daemoniac Bonds\" Ability { id: \"82A1\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 122.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33441
+      ]
+    },
+    {
+      "Key": "txt-85923C2332FA27A2CB3479F9#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "126.9 \"--sync--\" Ability { id: \"6854\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 126.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        26708
+      ]
+    },
+    {
+      "Key": "txt-FC915E29A466E2D9D7ABB69A#1",
+      "Name": "万魔殿熔毁",
+      "Phase": "P1",
+      "Original": "131.9 \"Pandaemoniac Meltdown\" Ability { id: \"829D\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 131.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33437
+      ]
+    },
+    {
+      "Key": "txt-77469AD7E929A9BCBE877F6E#1",
+      "Name": "空降",
+      "Phase": "P1",
+      "Original": "144.2 \"Touchdown\" Ability { id: \"828D\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 144.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33421
+      ]
+    },
+    {
+      "Key": "txt-E660BFF314121CFE1E9BB997#1",
+      "Name": "万魔殿牢狱 1",
+      "Phase": "P1",
+      "Original": "145.8 \"Daemoniac Bonds 1\" Ability { id: [\"82A2\", \"82A3\", \"87AE\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 145.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33442,
+        33443,
+        34734
+      ]
+    },
+    {
+      "Key": "txt-E660BFF314121CFE1E9BB997#2",
+      "Name": "万魔殿牢狱 2",
+      "Phase": "P1",
+      "Original": "148.8 \"Daemoniac Bonds 2\" Ability { id: [\"82A2\", \"82A3\", \"87AE\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 148.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33442,
+        33443,
+        34734
+      ]
+    },
+    {
+      "Key": "txt-415CEDDC22EC5F7132D688FE#2",
+      "Name": "究极",
+      "Phase": "P1",
+      "Original": "159.8 \"Ultima\" Ability { id: \"82A5\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 159.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33445
+      ]
+    },
+    {
+      "Key": "txt-0EC6ED6783E341340784A397#2",
+      "Name": "攥魂 x4",
+      "Phase": "P1",
+      "Original": "168.9 \"Soul Grasp x4\" Ability { id: \"829F\", source: \"Pand\\\\u00e6monium\" } duration 5.7",
+      "Phrase": "",
+      "Time": 168.9,
+      "Duration": 5.7,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33439
+      ]
+    },
+    {
+      "Key": "txt-16254A695C0AED98A7917AC3#2",
+      "Name": "万魔殿牢狱",
+      "Phase": "P1",
+      "Original": "185.0 \"Daemoniac Bonds\" Ability { id: \"82A1\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 185.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33441
+      ]
+    },
+    {
+      "Key": "txt-DFB3E55D4C619869862F6FAA#1",
+      "Name": "万魔殿炮塔",
+      "Phase": "P1",
+      "Original": "194.1 \"Pandaemoniac Turrets\" Ability { id: \"87AF\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 194.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34735
+      ]
+    },
+    {
+      "Key": "txt-6CACB64ED00CD73A00EC2143#2",
+      "Name": "塌方",
+      "Phase": "P1",
+      "Original": "195.4 \"Bury\" Ability { id: \"8282\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 195.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33410
+      ]
+    },
+    {
+      "Key": "txt-8B3DEB5BCEAB3435230296DF#1",
+      "Name": "谴责冲击波 1",
+      "Phase": "P1",
+      "Original": "206.1 \"Peal of Condemnation 1\" Ability { id: \"8288\", source: \"Pand\\\\u00e6moniac Pillar\" }",
+      "Phrase": "",
+      "Time": 206.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33416
+      ]
+    },
+    {
+      "Key": "txt-8B3DEB5BCEAB3435230296DF#2",
+      "Name": "谴责冲击波 2",
+      "Phase": "P1",
+      "Original": "210.7 \"Peal of Condemnation 2\" Ability { id: \"8288\", source: \"Pand\\\\u00e6moniac Pillar\" }",
+      "Phrase": "",
+      "Time": 210.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33416
+      ]
+    },
+    {
+      "Key": "txt-8B3DEB5BCEAB3435230296DF#3",
+      "Name": "谴责冲击波 3",
+      "Phase": "P1",
+      "Original": "215.1 \"Peal of Condemnation 3\" Ability { id: \"8288\", source: \"Pand\\\\u00e6moniac Pillar\" }",
+      "Phrase": "",
+      "Time": 215.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33416
+      ]
+    },
+    {
+      "Key": "txt-8B3DEB5BCEAB3435230296DF#4",
+      "Name": "谴责冲击波 4",
+      "Phase": "P1",
+      "Original": "219.7 \"Peal of Condemnation 4\" Ability { id: \"8288\", source: \"Pand\\\\u00e6moniac Pillar\" }",
+      "Phrase": "",
+      "Time": 219.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33416
+      ]
+    },
+    {
+      "Key": "txt-E660BFF314121CFE1E9BB997#3",
+      "Name": "万魔殿牢狱 1",
+      "Phase": "P1",
+      "Original": "223.9 \"Daemoniac Bonds 1\" Ability { id: [\"82A2\", \"82A3\", \"87AE\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 223.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33442,
+        33443,
+        34734
+      ]
+    },
+    {
+      "Key": "txt-E660BFF314121CFE1E9BB997#4",
+      "Name": "万魔殿牢狱 2",
+      "Phase": "P1",
+      "Original": "226.9 \"Daemoniac Bonds 2\" Ability { id: [\"82A2\", \"82A3\", \"87AE\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 226.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33442,
+        33443,
+        34734
+      ]
+    },
+    {
+      "Key": "txt-3CF0BC4E0382CD62D8C61E37#1",
+      "Name": "万魔殿射线",
+      "Phase": "P1",
+      "Original": "233.8 \"Pandaemoniac Ray\" Ability { id: [\"8289\", \"828B\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 233.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33417,
+        33419
+      ]
+    },
+    {
+      "Key": "txt-5D3605D9168667FB107F1DAF#1",
+      "Name": "翡翠通道",
+      "Phase": "P1",
+      "Original": "237.6 \"Jade Passage\" Ability { id: \"828C\", source: \"Arcane Sphere\" }",
+      "Phrase": "",
+      "Time": 237.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33420
+      ]
+    },
+    {
+      "Key": "txt-415CEDDC22EC5F7132D688FE#3",
+      "Name": "究极",
+      "Phase": "P1",
+      "Original": "249.3 \"Ultima\" Ability { id: \"82A5\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 249.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33445
+      ]
+    },
+    {
+      "Key": "txt-0EC6ED6783E341340784A397#3",
+      "Name": "攥魂 x4",
+      "Phase": "P1",
+      "Original": "258.4 \"Soul Grasp x4\" Ability { id: \"829F\", source: \"Pand\\\\u00e6monium\" } duration 5.7",
+      "Phrase": "",
+      "Time": 258.4,
+      "Duration": 5.7,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33439
+      ]
+    },
+    {
+      "Key": "txt-EDB757D7FF26921CF4DB6AAD#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "277.5 \"--sync--\" Ability { id: \"8299\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 277.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33433
+      ]
+    },
+    {
+      "Key": "txt-9AA67657A236C2FDB6D8FA00#2",
+      "Name": "尖脚 1",
+      "Phase": "P1",
+      "Original": "278.6 \"Wicked Step 1\" Ability { id: \"829A\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 278.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33434
+      ]
+    },
+    {
+      "Key": "txt-5CE5DCD1C34E48523BA9DD79#2",
+      "Name": "尖脚 2",
+      "Phase": "P1",
+      "Original": "281.0 \"Wicked Step 2\" Ability { id: \"829B\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 281.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33435
+      ]
+    },
+    {
+      "Key": "txt-85E8BE9AB2DF1CA40D7C0346#2",
+      "Name": "纠缠之网 (咏唱)",
+      "Phase": "P1",
+      "Original": "288.7 \"Entangling Web (cast)\" Ability { id: \"8722\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 288.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34594
+      ]
+    },
+    {
+      "Key": "txt-BC5443769BC68DCC6D7A2FE0#2",
+      "Name": "喷吐丝网 (咏唱)",
+      "Phase": "P1",
+      "Original": "298.9 \"Silkspit (cast)\" Ability { id: \"827C\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 298.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33404
+      ]
+    },
+    {
+      "Key": "txt-11710FAA749726F6929B3CC4#2",
+      "Name": "纠缠之网",
+      "Phase": "P1",
+      "Original": "299.6 \"Entangling Web\" Ability { id: \"827E\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 299.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33406
+      ]
+    },
+    {
+      "Key": "txt-16254A695C0AED98A7917AC3#3",
+      "Name": "万魔殿牢狱",
+      "Phase": "P1",
+      "Original": "308.0 \"Daemoniac Bonds\" Ability { id: \"82A1\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 308.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33441
+      ]
+    },
+    {
+      "Key": "txt-66144BF67D143B0F84D84CED#2",
+      "Name": "喷吐丝网",
+      "Phase": "P1",
+      "Original": "308.9 \"Silkspit\" Ability { id: \"827D\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 308.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33405
+      ]
+    },
+    {
+      "Key": "txt-59D13FFBD14FD4F09BE54A66#2",
+      "Name": "万魔殿之柱",
+      "Phase": "P1",
+      "Original": "316.2 \"Pandaemoniac Pillars\" Ability { id: \"8280\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 316.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33408
+      ]
+    },
+    {
+      "Key": "txt-6CACB64ED00CD73A00EC2143#3",
+      "Name": "塌方",
+      "Phase": "P1",
+      "Original": "317.5 \"Bury\" Ability { id: \"8282\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 317.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33410
+      ]
+    },
+    {
+      "Key": "txt-B1A5B94BA0FB59CCF9C570F0#3",
+      "Name": "万魔殿神圣/万魔殿之环",
+      "Phase": "P1",
+      "Original": "323.1 \"Pandaemon's Holy/Circles of Pandaemonium\" Ability { id: [\"82A6\", \"82A7\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 323.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33446,
+        33447
+      ]
+    },
+    {
+      "Key": "txt-43950DDC612B57A59786D62A#2",
+      "Name": "诅咒冲击波",
+      "Phase": "P1",
+      "Original": "323.2 \"Peal of Damnation\" Ability { id: \"87B0\", source: \"Pand\\\\u00e6moniac Pillar\" }",
+      "Phrase": "",
+      "Time": 323.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34736
+      ]
+    },
+    {
+      "Key": "txt-E660BFF314121CFE1E9BB997#5",
+      "Name": "万魔殿牢狱 1",
+      "Phase": "P1",
+      "Original": "329.9 \"Daemoniac Bonds 1\" Ability { id: [\"82A2\", \"82A3\", \"87AE\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 329.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33442,
+        33443,
+        34734
+      ]
+    },
+    {
+      "Key": "txt-3CF0BC4E0382CD62D8C61E37#2",
+      "Name": "万魔殿射线",
+      "Phase": "P1",
+      "Original": "330.6 \"Pandaemoniac Ray\" Ability { id: [\"8289\", \"828B\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 330.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33417,
+        33419
+      ]
+    },
+    {
+      "Key": "txt-E660BFF314121CFE1E9BB997#6",
+      "Name": "万魔殿牢狱 2",
+      "Phase": "P1",
+      "Original": "333.9 \"Daemoniac Bonds 2\" Ability { id: [\"82A2\", \"82A3\", \"87AE\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 333.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33442,
+        33443,
+        34734
+      ]
+    },
+    {
+      "Key": "txt-CB68CD6AD48E4B3F2BF159D5#1",
+      "Name": "翡翠通道",
+      "Phase": "P1",
+      "Original": "334.3 \"Jade Passage\" #Ability { id: \"828C\", source: \"Arcane Sphere\" }",
+      "Phrase": "",
+      "Time": 334.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-EFB18F31EF5A014703EF5104#2",
+      "Name": "分割之翼",
+      "Phase": "P1",
+      "Original": "338.6 \"Dividing Wings\" Ability { id: \"8297\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 338.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33431
+      ]
+    },
+    {
+      "Key": "txt-C7A7D34AB6C98A42577F4A6B#2",
+      "Name": "沉重之网 (咏唱)",
+      "Phase": "P1",
+      "Original": "344.7 \"Steel Web (cast)\" Ability { id: \"8723\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 344.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34595
+      ]
+    },
+    {
+      "Key": "txt-77469AD7E929A9BCBE877F6E#2",
+      "Name": "空降",
+      "Phase": "P1",
+      "Original": "356.8 \"Touchdown\" Ability { id: \"828D\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 356.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33421
+      ]
+    },
+    {
+      "Key": "txt-822CD94425FD3C356A16D477#2",
+      "Name": "分割之翼",
+      "Phase": "P1",
+      "Original": "357.4 \"Dividing Wings\" Ability { id: \"8298\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 357.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33432
+      ]
+    },
+    {
+      "Key": "txt-CDA0573582C1570AE7327370#2",
+      "Name": "沉重之网",
+      "Phase": "P1",
+      "Original": "357.7 \"Steel Web\" Ability { id: \"827F\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 357.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33407
+      ]
+    },
+    {
+      "Key": "txt-895B737EA60D1707B0E6BCAB#1",
+      "Name": "空降",
+      "Phase": "P1",
+      "Original": "357.7 \"Touchdown\" Ability { id: \"828E\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 357.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33422
+      ]
+    },
+    {
+      "Key": "txt-85923C2332FA27A2CB3479F9#2",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "370.3 \"--sync--\" Ability { id: \"6854\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 370.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        26708
+      ]
+    },
+    {
+      "Key": "txt-FC915E29A466E2D9D7ABB69A#2",
+      "Name": "万魔殿熔毁",
+      "Phase": "P1",
+      "Original": "375.3 \"Pandaemoniac Meltdown\" Ability { id: \"829D\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 375.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33437
+      ]
+    },
+    {
+      "Key": "txt-0EC6ED6783E341340784A397#4",
+      "Name": "攥魂 x4",
+      "Phase": "P1",
+      "Original": "384.6 \"Soul Grasp x4\" Ability { id: \"829F\", source: \"Pand\\\\u00e6monium\" } duration 5.7",
+      "Phrase": "",
+      "Time": 384.6,
+      "Duration": 5.7,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33439
+      ]
+    },
+    {
+      "Key": "txt-EFB18F31EF5A014703EF5104#3",
+      "Name": "分割之翼",
+      "Phase": "P1",
+      "Original": "405.0 \"Dividing Wings\" Ability { id: \"8297\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 405.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33431
+      ]
+    },
+    {
+      "Key": "txt-930F47C83B067225B5E3C9C1#1",
+      "Name": "万魔殿之网 (咏唱)",
+      "Phase": "P1",
+      "Original": "411.1 \"Pandaemoniac Web (cast)\" Ability { id: \"8724\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 411.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34596
+      ]
+    },
+    {
+      "Key": "txt-822CD94425FD3C356A16D477#3",
+      "Name": "分割之翼",
+      "Phase": "P1",
+      "Original": "418.9 \"Dividing Wings\" Ability { id: \"8298\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 418.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33432
+      ]
+    },
+    {
+      "Key": "txt-CDA0573582C1570AE7327370#3",
+      "Name": "沉重之网",
+      "Phase": "P1",
+      "Original": "419.1 \"Steel Web\" Ability { id: \"827F\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 419.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33407
+      ]
+    },
+    {
+      "Key": "txt-C9EFF46DC94D079A8AD87596#1",
+      "Name": "万魔殿神圣",
+      "Phase": "P1",
+      "Original": "419.2 \"Pandaemon's Holy\" Ability { id: \"82A6\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 419.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33446
+      ]
+    },
+    {
+      "Key": "txt-11710FAA749726F6929B3CC4#3",
+      "Name": "纠缠之网",
+      "Phase": "P1",
+      "Original": "422.1 \"Entangling Web\" Ability { id: \"827E\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 422.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33406
+      ]
+    },
+    {
+      "Key": "txt-16254A695C0AED98A7917AC3#4",
+      "Name": "万魔殿牢狱",
+      "Phase": "P1",
+      "Original": "426.4 \"Daemoniac Bonds\" Ability { id: \"82A1\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 426.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33441
+      ]
+    },
+    {
+      "Key": "txt-11710FAA749726F6929B3CC4#4",
+      "Name": "纠缠之网",
+      "Phase": "P1",
+      "Original": "428.1 \"Entangling Web\" Ability { id: \"827E\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 428.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33406
+      ]
+    },
+    {
+      "Key": "txt-809FF5F66F713B29A5F126A0#1",
+      "Name": "魔殿震击 (咏唱)",
+      "Phase": "P1",
+      "Original": "437.8 \"Harrowing Hell (cast)\" Ability { id: \"828F\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 437.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33423
+      ]
+    },
+    {
+      "Key": "txt-5FB3072F53F6D6C11B021F4F#1",
+      "Name": "魔殿震击 1",
+      "Phase": "P1",
+      "Original": "438.8 \"Harrowing Hell 1\" Ability { id: \"8290\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 438.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33424
+      ]
+    },
+    {
+      "Key": "txt-F07FAABF6A9976F56D982F36#1",
+      "Name": "魔殿震击 2",
+      "Phase": "P1",
+      "Original": "440.8 \"Harrowing Hell 2\" Ability { id: \"8291\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 440.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33425
+      ]
+    },
+    {
+      "Key": "txt-DCFDC5CF0E738E3D7502E66C#1",
+      "Name": "魔殿震击 3",
+      "Phase": "P1",
+      "Original": "442.6 \"Harrowing Hell 3\" Ability { id: \"8292\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 442.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33426
+      ]
+    },
+    {
+      "Key": "txt-26EC4DC41887A44A709D0202#1",
+      "Name": "魔殿震击 4",
+      "Phase": "P1",
+      "Original": "444.3 \"Harrowing Hell 4\" Ability { id: \"8293\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 444.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33427
+      ]
+    },
+    {
+      "Key": "txt-1C8DD6FE79A183084D62474B#1",
+      "Name": "魔殿震击 5",
+      "Phase": "P1",
+      "Original": "446.0 \"Harrowing Hell 5\" Ability { id: \"86B9\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 446.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34489
+      ]
+    },
+    {
+      "Key": "txt-D8A74865BE22C3E9815A95F0#1",
+      "Name": "魔殿震击 6",
+      "Phase": "P1",
+      "Original": "447.6 \"Harrowing Hell 6\" Ability { id: \"86BA\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 447.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34490
+      ]
+    },
+    {
+      "Key": "txt-E4CC23942CEFC75B5557AD9A#1",
+      "Name": "魔殿震击 7",
+      "Phase": "P1",
+      "Original": "448.9 \"Harrowing Hell 7\" Ability { id: \"86BB\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 448.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34491
+      ]
+    },
+    {
+      "Key": "txt-1D03328C2F56140E55D2AB37#1",
+      "Name": "魔殿震击 8",
+      "Phase": "P1",
+      "Original": "450.1 \"Harrowing Hell 8\" Ability { id: \"86BC\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 450.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34492
+      ]
+    },
+    {
+      "Key": "txt-EB555E41ABC40AF0C36598D0#1",
+      "Name": "魔殿震击 (击退)",
+      "Phase": "P1",
+      "Original": "454.0 \"Harrowing Hell (knockback)\" Ability { id: \"8294\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 454.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33428
+      ]
+    },
+    {
+      "Key": "txt-E660BFF314121CFE1E9BB997#7",
+      "Name": "万魔殿牢狱 1",
+      "Phase": "P1",
+      "Original": "459.3 \"Daemoniac Bonds 1\" Ability { id: [\"82A2\", \"82A3\", \"87AE\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 459.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33442,
+        33443,
+        34734
+      ]
+    },
+    {
+      "Key": "txt-E660BFF314121CFE1E9BB997#8",
+      "Name": "万魔殿牢狱 2",
+      "Phase": "P1",
+      "Original": "462.3 \"Daemoniac Bonds 2\" Ability { id: [\"82A2\", \"82A3\", \"87AE\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 462.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33442,
+        33443,
+        34734
+      ]
+    },
+    {
+      "Key": "txt-415CEDDC22EC5F7132D688FE#4",
+      "Name": "究极",
+      "Phase": "P1",
+      "Original": "480.5 \"Ultima\" Ability { id: \"82A5\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 480.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33445
+      ]
+    },
+    {
+      "Key": "txt-0EC6ED6783E341340784A397#5",
+      "Name": "攥魂 x4",
+      "Phase": "P1",
+      "Original": "490.6 \"Soul Grasp x4\" Ability { id: \"829F\", source: \"Pand\\\\u00e6monium\" } duration 5.7",
+      "Phrase": "",
+      "Time": 490.6,
+      "Duration": 5.7,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33439
+      ]
+    },
+    {
+      "Key": "txt-EDB757D7FF26921CF4DB6AAD#3",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "512.9 \"--sync--\" Ability { id: \"8299\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 512.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33433
+      ]
+    },
+    {
+      "Key": "txt-9AA67657A236C2FDB6D8FA00#3",
+      "Name": "尖脚 1",
+      "Phase": "P1",
+      "Original": "514.0 \"Wicked Step 1\" Ability { id: \"829A\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 514.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33434
+      ]
+    },
+    {
+      "Key": "txt-5CE5DCD1C34E48523BA9DD79#3",
+      "Name": "尖脚 2",
+      "Phase": "P1",
+      "Original": "516.4 \"Wicked Step 2\" Ability { id: \"829B\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 516.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33435
+      ]
+    },
+    {
+      "Key": "txt-85E8BE9AB2DF1CA40D7C0346#3",
+      "Name": "纠缠之网 (咏唱)",
+      "Phase": "P1",
+      "Original": "523.1 \"Entangling Web (cast)\" Ability { id: \"8722\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 523.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34594
+      ]
+    },
+    {
+      "Key": "txt-11710FAA749726F6929B3CC4#5",
+      "Name": "纠缠之网",
+      "Phase": "P1",
+      "Original": "534.1 \"Entangling Web\" Ability { id: \"827E\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 534.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33406
+      ]
+    },
+    {
+      "Key": "txt-383D27B31882145CB9F7C75B#1",
+      "Name": "分割之羽",
+      "Phase": "P1",
+      "Original": "543.8 \"Parted Plumes\" Ability { id: \"8295\", source: \"Pand\\\\u00e6monium\" } duration 10",
+      "Phrase": "",
+      "Time": 543.8,
+      "Duration": 10.0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33429
+      ]
+    },
+    {
+      "Key": "txt-3CF0BC4E0382CD62D8C61E37#3",
+      "Name": "万魔殿射线",
+      "Phase": "P1",
+      "Original": "555.9 \"Pandaemoniac Ray\" Ability { id: [\"8289\", \"828B\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 555.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33417,
+        33419
+      ]
+    },
+    {
+      "Key": "txt-5D3605D9168667FB107F1DAF#2",
+      "Name": "翡翠通道",
+      "Phase": "P1",
+      "Original": "559.7 \"Jade Passage\" Ability { id: \"828C\", source: \"Arcane Sphere\" }",
+      "Phrase": "",
+      "Time": 559.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33420
+      ]
+    },
+    {
+      "Key": "txt-B1A5B94BA0FB59CCF9C570F0#4",
+      "Name": "万魔殿神圣/万魔殿之环",
+      "Phase": "P1",
+      "Original": "563.0 \"Pandaemon's Holy/Circles of Pandaemonium\" Ability { id: [\"82A6\", \"82A7\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 563.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33446,
+        33447
+      ]
+    },
+    {
+      "Key": "txt-BC5443769BC68DCC6D7A2FE0#3",
+      "Name": "喷吐丝网 (咏唱)",
+      "Phase": "P1",
+      "Original": "569.1 \"Silkspit (cast)\" Ability { id: \"827C\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 569.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33404
+      ]
+    },
+    {
+      "Key": "txt-66144BF67D143B0F84D84CED#3",
+      "Name": "喷吐丝网",
+      "Phase": "P1",
+      "Original": "579.1 \"Silkspit\" Ability { id: \"827D\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 579.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33405
+      ]
+    },
+    {
+      "Key": "txt-59D13FFBD14FD4F09BE54A66#3",
+      "Name": "万魔殿之柱",
+      "Phase": "P1",
+      "Original": "586.4 \"Pandaemoniac Pillars\" Ability { id: \"8280\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 586.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33408
+      ]
+    },
+    {
+      "Key": "txt-01C3F692B6FB00053C981864#1",
+      "Name": "塌方",
+      "Phase": "P1",
+      "Original": "587.3 \"Bury\" Ability { id: \"8281\", source: \"Pand\\\\u00e6moniac Pillar\" }",
+      "Phrase": "",
+      "Time": 587.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33409
+      ]
+    },
+    {
+      "Key": "txt-B1A5B94BA0FB59CCF9C570F0#5",
+      "Name": "万魔殿神圣/万魔殿之环",
+      "Phase": "P1",
+      "Original": "593.3 \"Pandaemon's Holy/Circles of Pandaemonium\" Ability { id: [\"82A6\", \"82A7\"], source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 593.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33446,
+        33447
+      ]
+    },
+    {
+      "Key": "txt-43950DDC612B57A59786D62A#3",
+      "Name": "诅咒冲击波",
+      "Phase": "P1",
+      "Original": "593.4 \"Peal of Damnation\" Ability { id: \"87B0\", source: \"Pand\\\\u00e6moniac Pillar\" }",
+      "Phrase": "",
+      "Time": 593.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34736
+      ]
+    },
+    {
+      "Key": "txt-85923C2332FA27A2CB3479F9#3",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "595.8 \"--sync--\" Ability { id: \"6854\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 595.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        26708
+      ]
+    },
+    {
+      "Key": "txt-FC915E29A466E2D9D7ABB69A#3",
+      "Name": "万魔殿熔毁",
+      "Phase": "P1",
+      "Original": "600.8 \"Pandaemoniac Meltdown\" Ability { id: \"829D\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 600.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33437
+      ]
+    },
+    {
+      "Key": "txt-809FF5F66F713B29A5F126A0#2",
+      "Name": "魔殿震击 (咏唱)",
+      "Phase": "P1",
+      "Original": "623.5 \"Harrowing Hell (cast)\" Ability { id: \"828F\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 623.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33423
+      ]
+    },
+    {
+      "Key": "txt-5FB3072F53F6D6C11B021F4F#2",
+      "Name": "魔殿震击 1",
+      "Phase": "P1",
+      "Original": "624.5 \"Harrowing Hell 1\" Ability { id: \"8290\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 624.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33424
+      ]
+    },
+    {
+      "Key": "txt-F07FAABF6A9976F56D982F36#2",
+      "Name": "魔殿震击 2",
+      "Phase": "P1",
+      "Original": "626.5 \"Harrowing Hell 2\" Ability { id: \"8291\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 626.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33425
+      ]
+    },
+    {
+      "Key": "txt-DCFDC5CF0E738E3D7502E66C#2",
+      "Name": "魔殿震击 3",
+      "Phase": "P1",
+      "Original": "628.3 \"Harrowing Hell 3\" Ability { id: \"8292\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 628.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33426
+      ]
+    },
+    {
+      "Key": "txt-26EC4DC41887A44A709D0202#2",
+      "Name": "魔殿震击 4",
+      "Phase": "P1",
+      "Original": "630.0 \"Harrowing Hell 4\" Ability { id: \"8293\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 630.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33427
+      ]
+    },
+    {
+      "Key": "txt-1C8DD6FE79A183084D62474B#2",
+      "Name": "魔殿震击 5",
+      "Phase": "P1",
+      "Original": "631.7 \"Harrowing Hell 5\" Ability { id: \"86B9\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 631.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34489
+      ]
+    },
+    {
+      "Key": "txt-D8A74865BE22C3E9815A95F0#2",
+      "Name": "魔殿震击 6",
+      "Phase": "P1",
+      "Original": "633.3 \"Harrowing Hell 6\" Ability { id: \"86BA\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 633.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34490
+      ]
+    },
+    {
+      "Key": "txt-E4CC23942CEFC75B5557AD9A#2",
+      "Name": "魔殿震击 7",
+      "Phase": "P1",
+      "Original": "634.6 \"Harrowing Hell 7\" Ability { id: \"86BB\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 634.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34491
+      ]
+    },
+    {
+      "Key": "txt-1D03328C2F56140E55D2AB37#2",
+      "Name": "魔殿震击 8",
+      "Phase": "P1",
+      "Original": "635.8 \"Harrowing Hell 8\" Ability { id: \"86BC\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 635.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34492
+      ]
+    },
+    {
+      "Key": "txt-EB555E41ABC40AF0C36598D0#2",
+      "Name": "魔殿震击 (狂暴)",
+      "Phase": "P1",
+      "Original": "639.7 \"Harrowing Hell (enrage)\" Ability { id: \"8294\", source: \"Pand\\\\u00e6monium\" }",
+      "Phrase": "",
+      "Time": 639.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33428
+      ]
+    }
+  ],
+  "Cues": []
+}

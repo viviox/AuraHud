@@ -1,0 +1,1696 @@
+{
+  "Id": "56bff9ee-cb63-569a-acca-016f6aa18738",
+  "Name": "零式万魔殿 荒天之狱4 · 门神",
+  "Source": "Adapted & translated from https://github.com/OverlayPlugin/cactbot/blob/36b206c78a6615bbedfaa9e0b74be24e0d2a9175/ui/raidboss/data/06-ew/raid/p12s.txt (Apache-2.0, see NOTICE.md and LICENSE) · thewakingsands/ffxiv-datamining-cn @8e2848311c2b15a0c675752ab234851cd866a34c",
+  "Territory": 1154,
+  "Enabled": true,
+  "Debug": false,
+  "Position": {
+    "X": 70,
+    "Y": 250
+  },
+  "Scale": 1,
+  "Opacity": 0.95,
+  "Offset": 0,
+  "Highlight": 5,
+  "Rows": 5,
+  "Nodes": [
+    {
+      "Key": "txt-469C7E04F100D05B0DC4AECE#1",
+      "Name": "重置",
+      "Phase": "P1",
+      "Original": "0.0 \"--Reset--\" ActorControl { command: \"4000000F\" } window 0,100000 jump 0",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 100000.0,
+      "Jump": 0.0,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 7,
+      "Ids": []
+    },
+    {
+      "Key": "txt-075E29B0497DD3ABEA752552#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "0.0 \"--sync--\" InCombat { inGameCombat: \"1\" } window 0,1",
+      "Phrase": "",
+      "Time": 0.0,
+      "Duration": 0,
+      "Before": 0.0,
+      "After": 1.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 6,
+      "Ids": []
+    },
+    {
+      "Key": "txt-BC1EB476451AE5CF2F9A00ED#1",
+      "Name": "论灵魂",
+      "Phase": "P1",
+      "Original": "11.1 \"On the Soul\" Ability { id: \"8304\", source: \"Athena\" } window 20,20",
+      "Phrase": "",
+      "Time": 11.1,
+      "Duration": 0,
+      "Before": 20.0,
+      "After": 20.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33540
+      ]
+    },
+    {
+      "Key": "txt-305B9CB3930DD62C20ED0453#1",
+      "Name": "范式 1",
+      "Phase": "P1",
+      "Original": "21.2 \"Paradeigma 1\" Ability { id: \"82ED\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 21.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33517
+      ]
+    },
+    {
+      "Key": "txt-6DCD16E5CECA3D6B84480688#1",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "24.3 \"--middle--\" Ability { id: \"8315\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 24.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33557
+      ]
+    },
+    {
+      "Key": "txt-D1946958050800D1D36F3555#1",
+      "Name": "三魂一体 1",
+      "Phase": "P1",
+      "Original": "36.7 \"Trinity of Souls 1\" Ability { id: [\"82E7\", \"82E8\"], source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 36.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33511,
+        33512
+      ]
+    },
+    {
+      "Key": "txt-CF7F2FFA121F6595A9BDC5DF#1",
+      "Name": "白火",
+      "Phase": "P1",
+      "Original": "36.7 \"White Flame\" Ability { id: \"82EF\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 36.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33519
+      ]
+    },
+    {
+      "Key": "txt-6547C17E0F2528F56AF90C23#1",
+      "Name": "三魂一体 2",
+      "Phase": "P1",
+      "Original": "39.3 \"Trinity of Souls 2\" Ability { id: [\"82E9\", \"82EA\"], source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 39.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33513,
+        33514
+      ]
+    },
+    {
+      "Key": "txt-CF7F2FFA121F6595A9BDC5DF#2",
+      "Name": "白火",
+      "Phase": "P1",
+      "Original": "41.7 \"White Flame\" Ability { id: \"82EF\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 41.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33519
+      ]
+    },
+    {
+      "Key": "txt-133714AF618D8AAF9533E022#1",
+      "Name": "三魂一体 3",
+      "Phase": "P1",
+      "Original": "41.9 \"Trinity of Souls 3\" Ability { id: [\"82EB\", \"82EC\"], source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 41.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33515,
+        33516
+      ]
+    },
+    {
+      "Key": "txt-305B9CB3930DD62C20ED0453#2",
+      "Name": "范式 2",
+      "Phase": "P1",
+      "Original": "57.3 \"Paradeigma 2\" Ability { id: \"82ED\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 57.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33517
+      ]
+    },
+    {
+      "Key": "txt-B1934871DE71AC62EA18CE8A#1",
+      "Name": "灵魂刻印",
+      "Phase": "P1",
+      "Original": "65.0 \"Engravement of Souls\" Ability { id: \"8305\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 65.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33541
+      ]
+    },
+    {
+      "Key": "txt-F9B60979D3FFCFC05F501427#1",
+      "Name": "飞光/影伤",
+      "Phase": "P1",
+      "Original": "74.8 \"Searing Radiance/Shadowsear\" Ability { id: \"82F[12]\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 74.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33521,
+        33522
+      ]
+    },
+    {
+      "Key": "txt-DD3EF3EF53C279347078F71E#1",
+      "Name": "星极炽光/灵极炽光",
+      "Phase": "P1",
+      "Original": "75.8 \"Astral Glow/Umbral Glow\" Ability { id: \"830[CD]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 75.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33548,
+        33549
+      ]
+    },
+    {
+      "Key": "txt-9F72260B52F2C84DFB7CEB3A#1",
+      "Name": "星极进升/灵极进升",
+      "Phase": "P1",
+      "Original": "78.8 \"Astral Advance/Umbral Advance\" Ability { id: \"830[EF]\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 78.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33550,
+        33551
+      ]
+    },
+    {
+      "Key": "txt-CD120D76C8E2B9DB3656110E#1",
+      "Name": "光波",
+      "Phase": "P1",
+      "Original": "81.8 \"Ray of Light\" Ability { id: \"82EE\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 81.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33518
+      ]
+    },
+    {
+      "Key": "txt-BC1EB476451AE5CF2F9A00ED#2",
+      "Name": "论灵魂",
+      "Phase": "P1",
+      "Original": "88.8 \"On the Soul\" Ability { id: \"8304\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 88.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33540
+      ]
+    },
+    {
+      "Key": "txt-F9D6926C9D253B776B13E51F#1",
+      "Name": "明眸 1",
+      "Phase": "P1",
+      "Original": "97.0 \"Glaukopis 1\" Ability { id: \"82FC\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 97.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33532
+      ]
+    },
+    {
+      "Key": "txt-D25602E880EECBA248E7555B#1",
+      "Name": "明眸 2",
+      "Phase": "P1",
+      "Original": "100.0 \"Glaukopis 2\" Ability { id: \"82FD\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 100.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33533
+      ]
+    },
+    {
+      "Key": "txt-524C6A4BAE3863E515D90D7C#1",
+      "Name": "超链理论I",
+      "Phase": "P1",
+      "Original": "116.1 \"Superchain Theory I\" Ability { id: \"82DA\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 116.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33498
+      ]
+    },
+    {
+      "Key": "txt-B1934871DE71AC62EA18CE8A#2",
+      "Name": "灵魂刻印",
+      "Phase": "P1",
+      "Original": "123.2 \"Engravement of Souls\" Ability { id: \"8305\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 123.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33541
+      ]
+    },
+    {
+      "Key": "txt-70A996E28ED8FE3C40E476AE#1",
+      "Name": "超链回环/超链爆发",
+      "Phase": "P1",
+      "Original": "128.2 \"Superchain Coil/Superchain Burst\" Ability { id: \"82D[BC]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 128.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33499,
+        33500
+      ]
+    },
+    {
+      "Key": "txt-83BB811B1F4B65F1EB0F79A8#1",
+      "Name": "偏振射线",
+      "Phase": "P1",
+      "Original": "134.3 \"Polarized Ray\" Ability { id: \"8307\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 134.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33543
+      ]
+    },
+    {
+      "Key": "txt-70A996E28ED8FE3C40E476AE#2",
+      "Name": "超链回环/超链爆发",
+      "Phase": "P1",
+      "Original": "135.2 \"Superchain Coil/Superchain Burst\" Ability { id: \"82D[BC]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 135.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33499,
+        33500
+      ]
+    },
+    {
+      "Key": "txt-2FEF79EE9685331BB2FE5A1A#1",
+      "Name": "星击/灵击",
+      "Phase": "P1",
+      "Original": "135.5 \"Astral Impact/Umbral Impact\" Ability { id: \"830[89]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 135.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33544,
+        33545
+      ]
+    },
+    {
+      "Key": "txt-CEA9D567A55B0C27C46AA319#1",
+      "Name": "超链回环/超链爆发",
+      "Phase": "P1",
+      "Original": "140.2 \"Superchain Coil/Superchain Burst\" #Ability { id: \"82D[BC]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 140.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-CEA9D567A55B0C27C46AA319#2",
+      "Name": "超链回环/超链爆发",
+      "Phase": "P1",
+      "Original": "142.2 \"Superchain Coil/Superchain Burst\" #Ability { id: \"82D[BC]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 142.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-DD3EF3EF53C279347078F71E#2",
+      "Name": "星极炽光/灵极炽光",
+      "Phase": "P1",
+      "Original": "143.5 \"Astral Glow/Umbral Glow\" Ability { id: \"830[CD]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 143.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33548,
+        33549
+      ]
+    },
+    {
+      "Key": "txt-A5BC69BA18900148FD60F425#1",
+      "Name": "神之神圣",
+      "Phase": "P1",
+      "Original": "145.2 \"Theos's Holy\" Ability { id: \"8306\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 145.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33542
+      ]
+    },
+    {
+      "Key": "txt-9F72260B52F2C84DFB7CEB3A#2",
+      "Name": "星极进升/灵极进升",
+      "Phase": "P1",
+      "Original": "146.4 \"Astral Advance/Umbral Advance\" Ability { id: \"830[FE]\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 146.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33550,
+        33551
+      ]
+    },
+    {
+      "Key": "txt-95D0FA1C989988FB894F4CB2#1",
+      "Name": "三魂一体 1",
+      "Phase": "P1",
+      "Original": "157.4 \"Trinity of Souls 1\" Ability { id: [\"82E7\", \"82E8\", \"82E1\", \"82E2\"], source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 157.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33511,
+        33512,
+        33505,
+        33506
+      ]
+    },
+    {
+      "Key": "txt-6547C17E0F2528F56AF90C23#2",
+      "Name": "三魂一体 2",
+      "Phase": "P1",
+      "Original": "160.1 \"Trinity of Souls 2\" Ability { id: [\"82E9\", \"82EA\"], source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 160.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33513,
+        33514
+      ]
+    },
+    {
+      "Key": "txt-0BD34ABB248AC052D9C3474A#1",
+      "Name": "三魂一体 3",
+      "Phase": "P1",
+      "Original": "162.7 \"Trinity of Souls 3\" Ability { id: [\"82EB\", \"82EC\", \"82E5\", \"82E6\"], source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 162.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33515,
+        33516,
+        33509,
+        33510
+      ]
+    },
+    {
+      "Key": "txt-20C7D3AC31BBD216ACE63437#1",
+      "Name": "远距离对话/近距离对话",
+      "Phase": "P1",
+      "Original": "171.1 \"Apodialogos/Peridialogos\" Ability { id: \"830[01]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 171.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33536,
+        33537
+      ]
+    },
+    {
+      "Key": "txt-EDA19C0804FE39506786F7E4#1",
+      "Name": "对话",
+      "Phase": "P1",
+      "Original": "172.1 \"Dialogos\" Ability { id: \"8302\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 172.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33538
+      ]
+    },
+    {
+      "Key": "txt-BC1EB476451AE5CF2F9A00ED#3",
+      "Name": "论灵魂",
+      "Phase": "P1",
+      "Original": "178.8 \"On the Soul\" Ability { id: \"8304\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 178.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33540
+      ]
+    },
+    {
+      "Key": "txt-6DCD16E5CECA3D6B84480688#2",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "190.0 \"--middle--\" Ability { id: \"8315\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 190.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33557
+      ]
+    },
+    {
+      "Key": "txt-305B9CB3930DD62C20ED0453#3",
+      "Name": "范式 3",
+      "Phase": "P1",
+      "Original": "195.3 \"Paradeigma 3\" Ability { id: \"82ED\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 195.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33517
+      ]
+    },
+    {
+      "Key": "txt-B1934871DE71AC62EA18CE8A#3",
+      "Name": "灵魂刻印",
+      "Phase": "P1",
+      "Original": "202.4 \"Engravement of Souls\" Ability { id: \"8305\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 202.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33541
+      ]
+    },
+    {
+      "Key": "txt-E8DE8D75E0557217AD3C296F#1",
+      "Name": "放电",
+      "Phase": "P1",
+      "Original": "212.5 \"Shock\" Ability { id: \"8312\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 212.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33554
+      ]
+    },
+    {
+      "Key": "txt-6E96EF8C0BD7C708CD40017B#1",
+      "Name": "贪食",
+      "Phase": "P1",
+      "Original": "213.6 \"Sample\" Ability { id: \"82E0\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 213.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33504
+      ]
+    },
+    {
+      "Key": "txt-F9B60979D3FFCFC05F501427#2",
+      "Name": "飞光/影伤",
+      "Phase": "P1",
+      "Original": "213.7 \"Searing Radiance/Shadowsear\" Ability { id: \"82F[12]\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 213.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33521,
+        33522
+      ]
+    },
+    {
+      "Key": "txt-3718FDCCDCD5AB3755160E20#1",
+      "Name": "神之交错/神之十字",
+      "Phase": "P1",
+      "Original": "220.5 \"Theos's Saltire/Theos's Cross\" Ability { id: \"830[AB]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 220.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33546,
+        33547
+      ]
+    },
+    {
+      "Key": "txt-CF7F2FFA121F6595A9BDC5DF#3",
+      "Name": "白火",
+      "Phase": "P1",
+      "Original": "220.7 \"White Flame\" Ability { id: \"82EF\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 220.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33519
+      ]
+    },
+    {
+      "Key": "txt-DD3EF3EF53C279347078F71E#3",
+      "Name": "星极炽光/灵极炽光",
+      "Phase": "P1",
+      "Original": "220.8 \"Astral Glow/Umbral Glow\" Ability { id: \"830[CD]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 220.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33548,
+        33549
+      ]
+    },
+    {
+      "Key": "txt-9F72260B52F2C84DFB7CEB3A#3",
+      "Name": "星极进升/灵极进升",
+      "Phase": "P1",
+      "Original": "223.8 \"Astral Advance/Umbral Advance\" Ability { id: \"830[EF]\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 223.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33550,
+        33551
+      ]
+    },
+    {
+      "Key": "txt-BC1EB476451AE5CF2F9A00ED#4",
+      "Name": "论灵魂",
+      "Phase": "P1",
+      "Original": "229.8 \"On the Soul\" Ability { id: \"8304\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 229.8,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33540
+      ]
+    },
+    {
+      "Key": "txt-F9D6926C9D253B776B13E51F#2",
+      "Name": "明眸 1",
+      "Phase": "P1",
+      "Original": "242.1 \"Glaukopis 1\" Ability { id: \"82FC\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 242.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33532
+      ]
+    },
+    {
+      "Key": "txt-D25602E880EECBA248E7555B#2",
+      "Name": "明眸 2",
+      "Phase": "P1",
+      "Original": "245.2 \"Glaukopis 2\" Ability { id: \"82FD\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 245.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33533
+      ]
+    },
+    {
+      "Key": "txt-6DCD16E5CECA3D6B84480688#3",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "254.3 \"--middle--\" Ability { id: \"8315\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 254.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33557
+      ]
+    },
+    {
+      "Key": "txt-C9B3A80C6C9340ABA2F11981#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "259.9 \"--sync--\" Ability { id: \"82F3\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 259.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33523
+      ]
+    },
+    {
+      "Key": "txt-4581479C9D026F56A18B761B#1",
+      "Name": "究极之刃",
+      "Phase": "P1",
+      "Original": "267.3 \"Ultima Blade\" Ability { id: \"82F4\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 267.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33524
+      ]
+    },
+    {
+      "Key": "txt-B4D5B8BD63D6C7B4969CB006#1",
+      "Name": "不可选中",
+      "Phase": "P1",
+      "Original": "280.0 \"--untargetable--\"",
+      "Phrase": "",
+      "Time": 280.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-232157D7B11F26AF78CCE7D1#1",
+      "Name": "女神的护佑 1",
+      "Phase": "P1",
+      "Original": "290.6 \"Palladion 1\" Ability { id: \"82F6\", source: \"Athena\" } window 1.5,0.5",
+      "Phrase": "",
+      "Time": 290.6,
+      "Duration": 0,
+      "Before": 1.5,
+      "After": 0.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33526
+      ]
+    },
+    {
+      "Key": "txt-232157D7B11F26AF78CCE7D1#2",
+      "Name": "女神的护佑 2",
+      "Phase": "P1",
+      "Original": "293.7 \"Palladion 2\" Ability { id: \"82F6\", source: \"Athena\" } window 1.5,0.5",
+      "Phrase": "",
+      "Time": 293.7,
+      "Duration": 0,
+      "Before": 1.5,
+      "After": 0.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33526
+      ]
+    },
+    {
+      "Key": "txt-232157D7B11F26AF78CCE7D1#3",
+      "Name": "女神的护佑 3",
+      "Phase": "P1",
+      "Original": "296.8 \"Palladion 3\" Ability { id: \"82F6\", source: \"Athena\" } window 1.5,0.5",
+      "Phrase": "",
+      "Time": 296.8,
+      "Duration": 0,
+      "Before": 1.5,
+      "After": 0.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33526
+      ]
+    },
+    {
+      "Key": "txt-232157D7B11F26AF78CCE7D1#4",
+      "Name": "女神的护佑 4",
+      "Phase": "P1",
+      "Original": "299.9 \"Palladion 4\" Ability { id: \"82F6\", source: \"Athena\" } window 1.5,0.5",
+      "Phrase": "",
+      "Time": 299.9,
+      "Duration": 0,
+      "Before": 1.5,
+      "After": 0.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33526
+      ]
+    },
+    {
+      "Key": "txt-232157D7B11F26AF78CCE7D1#5",
+      "Name": "女神的护佑 5",
+      "Phase": "P1",
+      "Original": "303.0 \"Palladion 5\" Ability { id: \"82F6\", source: \"Athena\" } window 1.5,0.5",
+      "Phrase": "",
+      "Time": 303.0,
+      "Duration": 0,
+      "Before": 1.5,
+      "After": 0.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33526
+      ]
+    },
+    {
+      "Key": "txt-232157D7B11F26AF78CCE7D1#6",
+      "Name": "女神的护佑 6",
+      "Phase": "P1",
+      "Original": "306.1 \"Palladion 6\" Ability { id: \"82F6\", source: \"Athena\" } window 1.5,0.5",
+      "Phrase": "",
+      "Time": 306.1,
+      "Duration": 0,
+      "Before": 1.5,
+      "After": 0.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33526
+      ]
+    },
+    {
+      "Key": "txt-232157D7B11F26AF78CCE7D1#7",
+      "Name": "女神的护佑 7",
+      "Phase": "P1",
+      "Original": "309.2 \"Palladion 7\" Ability { id: \"82F6\", source: \"Athena\" } window 1.5,0.5",
+      "Phrase": "",
+      "Time": 309.2,
+      "Duration": 0,
+      "Before": 1.5,
+      "After": 0.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33526
+      ]
+    },
+    {
+      "Key": "txt-232157D7B11F26AF78CCE7D1#8",
+      "Name": "女神的护佑 8",
+      "Phase": "P1",
+      "Original": "312.4 \"Palladion 8\" Ability { id: \"82F6\", source: \"Athena\" } window 1.5,0.5",
+      "Phrase": "",
+      "Time": 312.4,
+      "Duration": 0,
+      "Before": 1.5,
+      "After": 0.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33526
+      ]
+    },
+    {
+      "Key": "txt-E36629C7C3E376303D0D12F6#1",
+      "Name": "同步",
+      "Phase": "P1",
+      "Original": "317.5 \"--sync--\" Ability { id: \"82F8\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 317.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33528
+      ]
+    },
+    {
+      "Key": "txt-E93EC86907AE02D973C985CB#1",
+      "Name": "女神的护佑 (地板坠落)",
+      "Phase": "P1",
+      "Original": "321.5 \"Palladion (Floor Drop)\" Ability { id: \"82F9\", source: \"Athena\" } window 20,20",
+      "Phrase": "",
+      "Time": 321.5,
+      "Duration": 0,
+      "Before": 20.0,
+      "After": 20.0,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33529
+      ]
+    },
+    {
+      "Key": "txt-EAA0A090A18A6A12B864D278#1",
+      "Name": "可选中",
+      "Phase": "P1",
+      "Original": "324.4 \"--targetable--\"",
+      "Phrase": "",
+      "Time": 324.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 0,
+      "Ids": []
+    },
+    {
+      "Key": "txt-D5517359B4AF7E05B0BD638A#1",
+      "Name": "神之究极",
+      "Phase": "P1",
+      "Original": "333.2 \"Theos's Ultima\" Ability { id: \"82FA\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 333.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33530
+      ]
+    },
+    {
+      "Key": "txt-15E71B412FFD18C8F692BA17#1",
+      "Name": "超链理论IIA",
+      "Phase": "P1",
+      "Original": "352.6 \"Superchain Theory IIA\" Ability { id: \"86FA\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 352.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34554
+      ]
+    },
+    {
+      "Key": "txt-95D0FA1C989988FB894F4CB2#2",
+      "Name": "三魂一体 1",
+      "Phase": "P1",
+      "Original": "365.7 \"Trinity of Souls 1\" Ability { id: [\"82E7\", \"82E8\", \"82E1\", \"82E2\"], source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 365.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33511,
+        33512,
+        33505,
+        33506
+      ]
+    },
+    {
+      "Key": "txt-6547C17E0F2528F56AF90C23#3",
+      "Name": "三魂一体 2",
+      "Phase": "P1",
+      "Original": "368.3 \"Trinity of Souls 2\" Ability { id: [\"82E9\", \"82EA\"], source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 368.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33513,
+        33514
+      ]
+    },
+    {
+      "Key": "txt-0BD34ABB248AC052D9C3474A#2",
+      "Name": "三魂一体 3",
+      "Phase": "P1",
+      "Original": "370.7 \"Trinity of Souls 3\" Ability { id: [\"82EB\", \"82EC\", \"82E5\", \"82E6\"], source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 370.7,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33515,
+        33516,
+        33509,
+        33510
+      ]
+    },
+    {
+      "Key": "txt-70A996E28ED8FE3C40E476AE#3",
+      "Name": "超链回环/超链爆发",
+      "Phase": "P1",
+      "Original": "374.0 \"Superchain Coil/Superchain Burst\" Ability { id: \"82D[BC]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 374.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33499,
+        33500
+      ]
+    },
+    {
+      "Key": "txt-20C7D3AC31BBD216ACE63437#2",
+      "Name": "远距离对话/近距离对话",
+      "Phase": "P1",
+      "Original": "380.2 \"Apodialogos/Peridialogos\" Ability { id: \"830[01]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 380.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33536,
+        33537
+      ]
+    },
+    {
+      "Key": "txt-EDA19C0804FE39506786F7E4#2",
+      "Name": "对话",
+      "Phase": "P1",
+      "Original": "381.2 \"Dialogos\" Ability { id: \"8302\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 381.2,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33538
+      ]
+    },
+    {
+      "Key": "txt-BC1EB476451AE5CF2F9A00ED#5",
+      "Name": "论灵魂",
+      "Phase": "P1",
+      "Original": "387.9 \"On the Soul\" Ability { id: \"8304\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 387.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33540
+      ]
+    },
+    {
+      "Key": "txt-6DCD16E5CECA3D6B84480688#4",
+      "Name": "中央",
+      "Phase": "P1",
+      "Original": "395.1 \"--middle--\" Ability { id: \"8315\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 395.1,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33557
+      ]
+    },
+    {
+      "Key": "txt-BC96839D1A07AF7850DF03C8#1",
+      "Name": "超链理论IIB",
+      "Phase": "P1",
+      "Original": "402.5 \"Superchain Theory IIB\" Ability { id: \"86FB\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 402.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34555
+      ]
+    },
+    {
+      "Key": "txt-305B9CB3930DD62C20ED0453#4",
+      "Name": "范式 4",
+      "Phase": "P1",
+      "Original": "408.6 \"Paradeigma 4\" Ability { id: \"82ED\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 408.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33517
+      ]
+    },
+    {
+      "Key": "txt-70A996E28ED8FE3C40E476AE#4",
+      "Name": "超链回环/超链爆发",
+      "Phase": "P1",
+      "Original": "415.6 \"Superchain Coil/Superchain Burst\" Ability { id: \"82D[BC]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 415.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33499,
+        33500
+      ]
+    },
+    {
+      "Key": "txt-1BDC6CA8D310C3F0A306CB29#1",
+      "Name": "贞女",
+      "Phase": "P1",
+      "Original": "418.6 \"Parthenos\" Ability { id: \"8303\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 418.6,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33539
+      ]
+    },
+    {
+      "Key": "txt-70A996E28ED8FE3C40E476AE#5",
+      "Name": "超链回环/超链爆发",
+      "Phase": "P1",
+      "Original": "422.5 \"Superchain Coil/Superchain Burst\" Ability { id: \"82D[BC]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 422.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33499,
+        33500
+      ]
+    },
+    {
+      "Key": "txt-CD120D76C8E2B9DB3656110E#2",
+      "Name": "光波",
+      "Phase": "P1",
+      "Original": "424.9 \"Ray of Light\" Ability { id: \"82EE\", source: \"Anthropos\" }",
+      "Phrase": "",
+      "Time": 424.9,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33518
+      ]
+    },
+    {
+      "Key": "txt-70A996E28ED8FE3C40E476AE#6",
+      "Name": "超链回环/超链爆发",
+      "Phase": "P1",
+      "Original": "431.5 \"Superchain Coil/Superchain Burst\" Ability { id: \"82D[BC]\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 431.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33499,
+        33500
+      ]
+    },
+    {
+      "Key": "txt-DE759FA55781885AA453C5CB#1",
+      "Name": "灵魂链",
+      "Phase": "P1",
+      "Original": "434.3 \"Unnatural Enchainment\" Ability { id: \"82DF\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 434.3,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33503
+      ]
+    },
+    {
+      "Key": "txt-6E96EF8C0BD7C708CD40017B#2",
+      "Name": "贪食",
+      "Phase": "P1",
+      "Original": "435.4 \"Sample\" Ability { id: \"82E0\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 435.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33504
+      ]
+    },
+    {
+      "Key": "txt-BC1EB476451AE5CF2F9A00ED#6",
+      "Name": "论灵魂",
+      "Phase": "P1",
+      "Original": "442.4 \"On the Soul\" Ability { id: \"8304\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 442.4,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33540
+      ]
+    },
+    {
+      "Key": "txt-BC1EB476451AE5CF2F9A00ED#7",
+      "Name": "论灵魂",
+      "Phase": "P1",
+      "Original": "450.5 \"On the Soul\" Ability { id: \"8304\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 450.5,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        33540
+      ]
+    },
+    {
+      "Key": "txt-A7F7E747D1F4C3043B7BB23D#1",
+      "Name": "不可选中",
+      "Phase": "P1",
+      "Original": "459.0 \"--untargetable--\" StartsUsing { id: \"8556\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 459.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": true,
+      "Patched": false,
+      "Kind": 1,
+      "Ids": [
+        34134
+      ]
+    },
+    {
+      "Key": "txt-5F2E2E0C79B627C7F230218A#1",
+      "Name": "神之究极 (狂暴)",
+      "Phase": "P1",
+      "Original": "466.0 \"Theos's Ultima (enrage)\" Ability { id: \"8556\", source: \"Athena\" }",
+      "Phrase": "",
+      "Time": 466.0,
+      "Duration": 0,
+      "Before": 2.5,
+      "After": 2.5,
+      "Jump": null,
+      "Force": false,
+      "Hidden": false,
+      "Patched": false,
+      "Kind": 2,
+      "Ids": [
+        34134
+      ]
+    }
+  ],
+  "Cues": []
+}

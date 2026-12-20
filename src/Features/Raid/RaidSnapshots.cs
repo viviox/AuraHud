@@ -52,6 +52,7 @@ public sealed unsafe partial class TriggerEngine
     }
     private uint liveJobId;
     private PartyRole liveRole;
+    internal uint CurrentRaidArea => client.TerritoryType;
     private uint raidArea;
     private float lastRaidTick, nextRaidPoll;
     private bool raidError, baseline;
@@ -65,6 +66,8 @@ public sealed unsafe partial class TriggerEngine
     private readonly Queue<string> raidLines = new();
     private readonly List<IBattleChara> raidActors = new(32);
     private HashSet<uint> localEffects = new(), currentEffects = new();
+    private readonly HashSet<uint> watchedObjects = new();
+    private readonly HashSet<ulong> seenObjects = new();
     private int poll;
     private sealed class BossSample
     {
@@ -113,6 +116,11 @@ public sealed unsafe partial class TriggerEngine
 
     private void ClearRaidSamples()
     {
+        seenObjects.Clear();
+        watchedObjects.Clear();
+        if (Raid.Chart is { } timeline)
+            foreach (var n in timeline.Nodes)
+                if (n.Kind == RaidEvent.EventObject) watchedObjects.UnionWith(n.Ids);
         RaidLog.ResetDedup();
         bosses.Clear(); sequences.Clear(); sequenceOrder.Clear(); localEffects.Clear();
         lock (raidLines) raidLines.Clear();
@@ -298,6 +306,9 @@ public sealed unsafe partial class TriggerEngine
             // Include non-targetable helpers. Never scan party chat or depend on a selected boss.
             foreach (var obj in objects)
             {
+                if (watchedObjects.Count != 0 && obj is IEventObj field && field.Address != 0 &&
+                    watchedObjects.Contains(field.BaseId) && seenObjects.Add(field.GameObjectId) && !baseline)
+                    RecordRaid(RaidEvent.EventObject, field.BaseId);
                 if (obj is not IBattleChara actor || actor.Address == 0) continue;
                 if (actor.ObjectKind == ObjectKind.Pc) { raidActors.Add(actor); continue; }
                 if (actor.ObjectKind != ObjectKind.BattleNpc ||

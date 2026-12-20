@@ -8,6 +8,7 @@ public sealed partial class ConfigWindow
 {
     private readonly FileDialogManager raidFiles = new();
     private string raidFilter = "", raidMessage = "";
+    private string dutyFilter = "", dutyCategory = "";
     private bool confirmRaidDelete;
 #if AURAHUD_ADMIN
     private int segment;
@@ -141,9 +142,24 @@ public sealed partial class ConfigWindow
         {
             if (ImGui.BeginCombo(RL("dutySelect"), DutyLabel(current.Territory)))
             {
-                foreach (var area in visible.GroupBy(t => t.Territory))
-                    if (ImGui.Selectable(DutyLabel(area.Key) + "##duty" + area.Key, current.Territory == area.Key))
+                ImGui.InputTextWithHint("##raid.dutyFilter", R("dutySearch"), ref dutyFilter, 100);
+                foreach (var category in new[] { "", "ultimate", "savage" })
+                {
+                    if (category != "") ImGui.SameLine();
+                    if (ImGui.RadioButton(RL(category == "" ? "anyDuty" : category), dutyCategory == category))
+                        dutyCategory = category;
+                }
+                var here = engine.CurrentRaidArea;
+                foreach (var area in visible.GroupBy(t => t.Territory).OrderByDescending(g => g.Key == here))
+                {
+                    if (dutyCategory.Length > 0 && RaidDutyIndex.Category(area.Key) != dutyCategory) continue;
+                    var text = DutyLabel(area.Key);
+                    if (!text.Contains(dutyFilter.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                        !area.Any(t => t.Name.Contains(dutyFilter.Trim(), StringComparison.OrdinalIgnoreCase))) continue;
+                    if (area.Key == here) text = R("here") + " · " + text;
+                    if (ImGui.Selectable(text + "##duty" + area.Key, current.Territory == area.Key))
                         SelectRaid(area.FirstOrDefault(t => t.Enabled) ?? area.First());
+                }
                 ImGui.EndCombo();
             }
             current = engine.EditingRaid!;
@@ -291,6 +307,7 @@ public sealed partial class ConfigWindow
 
 #endif
     private string RaidName(RaidEvent kind, uint id) =>
+        kind == RaidEvent.EventObject ? Loc.Enum(kind) :
         (kind == RaidEvent.GainsEffect ? data.Status(id) : data.Action(id)).Name;
 
     private void DrawRaidLog(RaidTimeline chart)

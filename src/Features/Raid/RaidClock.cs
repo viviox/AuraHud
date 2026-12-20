@@ -128,6 +128,11 @@ internal sealed class RaidClock
         float target = candidate.Time - lead;
         if (target <= Time)
         {
+            if (lead == 0 && CanReturnFromBranch(candidate))
+            {
+                MoveTo(candidate, 0);
+                return true;
+            }
             if (route == null || !route.IsPendingLanding(candidate, Time - target)) return false;
             MoveTo(candidate, -lead);
             return true;
@@ -158,6 +163,33 @@ internal sealed class RaidClock
         if (target - Time - padding > 120) return false;
         MoveTo(candidate, -lead);
         return true;
+    }
+
+    // A director signal can be unavailable after a conditional jump (Dancing Mad P3).
+    // Only the unique opening cast or its own resolution may return within that
+    // transition's original window. Never snap back based on elapsed time alone.
+    private bool CanReturnFromBranch(RaidNode candidate)
+    {
+        if (LastAnchor?.Jump is not float branch || branch > Time || candidate.Time >= branch ||
+            candidate.Time <= LastAnchor.Time || candidate.Phase == LastAnchor.Phase) return false;
+        RaidNode? opening = null;
+        foreach (var n in View!.Nodes)
+        {
+            if (n.Time > candidate.Time) break;
+            if (n.Time <= LastAnchor.Time || n.Phase != candidate.Phase) continue;
+            if (opening == null)
+            {
+                if (n.Kind != RaidEvent.Unresolved || !n.Original.Contains("ActorControl {") ||
+                    Time > n.Time + n.After) return false;
+                opening = n;
+                continue;
+            }
+            if (n.Kind == RaidEvent.StartsUsing)
+                return n == candidate || (candidate.Kind == RaidEvent.Ability &&
+                    n.Ids.SequenceEqual(candidate.Ids));
+            if (n.Kind == RaidEvent.Ability) return false;
+        }
+        return false;
     }
 
     private RaidNode? Unique(RaidEvent kind, uint id, out bool repeated)
@@ -206,6 +238,10 @@ internal sealed class RaidClock
         foreach (var n in View!.Nodes)
         {
             if (!n.Force || !n.Jump.HasValue || n.Time <= Time || n.Time > next) continue;
+            // Several mutually exclusive quotes can share the same timestamp.
+            // Let Sync choose from the observed text, never by list order.
+            if (n.Kind == RaidEvent.Dialogue && View.Nodes.Any(x => x != n && x.Force &&
+                x.Time == n.Time && x.Jump != n.Jump)) continue;
             MoveTo(n, next - n.Time);
             next = Time;
             break;

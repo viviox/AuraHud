@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 
 namespace AuraHud;
 
-public enum RaidEvent { None, StartsUsing, Ability, GainsEffect, Dialogue, Cancel, Combat, Reset, Unresolved }
+public enum RaidEvent { None, StartsUsing, Ability, GainsEffect, Dialogue, Cancel, Combat, Reset, Unresolved, EventObject }
 public enum RaidIcon { None, Action, Status }
 
 public sealed class RaidNode
@@ -21,7 +21,7 @@ public sealed class RaidNode
 
     [JsonIgnore] public bool NeedsAnchor => Kind == RaidEvent.Unresolved ||
         Kind == RaidEvent.Dialogue && string.IsNullOrWhiteSpace(Phrase) ||
-        Kind is RaidEvent.Ability or RaidEvent.StartsUsing or RaidEvent.GainsEffect or RaidEvent.Cancel && Ids.Length == 0;
+        Kind is RaidEvent.Ability or RaidEvent.StartsUsing or RaidEvent.GainsEffect or RaidEvent.Cancel or RaidEvent.EventObject && Ids.Length == 0;
 
     internal RaidNode Project(float time, float? jump)
     {
@@ -31,9 +31,20 @@ public sealed class RaidNode
         return copy;
     }
 
+    private bool MatchesDialogue(string text)
+    {
+        if (Patched || !(Original.Contains("NpcYell") || Original.Contains("BattleTalk2")))
+            return text.Contains(Phrase, StringComparison.OrdinalIgnoreCase);
+        // The client may combine lines or insert whitespace when formatting a yell.
+        static string Compact(string s) => string.Concat(s.Where(c => !char.IsWhiteSpace(c)));
+        var line = Compact(text);
+        return Phrase.Split('|').Any(p => Compact(p) is { Length: > 0 } q &&
+            line.Contains(q, StringComparison.OrdinalIgnoreCase));
+    }
+
     public bool Matches(RaidEvent type, uint id, string text) =>
         Kind == type && !NeedsAnchor && (type == RaidEvent.Dialogue
-            ? text.Contains(Phrase, StringComparison.OrdinalIgnoreCase)
+            ? MatchesDialogue(text)
             : id != 0 && Array.IndexOf(Ids, id) >= 0);
 }
 

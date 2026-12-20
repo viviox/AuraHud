@@ -19,6 +19,7 @@
     <Compile Include="../src/Features/Raid/RaidReplay.cs" Link="RaidReplay.cs" />
     <None Include="fixtures/FRU-Rehearsal.json" Link="FRU-Rehearsal.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../timelines/*.json" Link="timelines/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../src/Data/RaidDutyIndex.cs" Link="RaidDutyIndex.cs" />
     <Compile Include="../src/Data/GaugeIcons.cs" Link="GaugeIcons.cs" />
     <Compile Include="../src/Features/SelfStatus/StatusText.cs" Link="StatusText.cs" />
     <Reference Include="Lumina" HintPath="$(DALAMUD_HOME)/Lumina.dll" />

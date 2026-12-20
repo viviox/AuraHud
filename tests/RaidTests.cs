@@ -35,6 +35,9 @@ internal static class RaidTests
 
     public static void Run(Action<bool, string> check, Func<string, AuraIO.Bundle> parse)
     {
+        check(RaidDutyIndex.Category(968) == "ultimate" && RaidDutyIndex.Category(1238) == "ultimate", "ultimate categories");
+        check(RaidDutyIndex.Category(449) == "savage" && RaidDutyIndex.Category(1327) == "savage", "savage categories");
+        check(RaidDutyIndex.Category(0) == "custom", "unknown territory remains visible in All");
         const string sample = """
             # Phase Two
             hideall "--sync--"
@@ -145,6 +148,131 @@ internal static class RaidTests
         check(!clock.Sync(RaidEvent.StartsUsing, 3) && !clock.Sync(RaidEvent.StartsUsing, 5), "no ambiguous or distant guess");
         check(clock.Sync(RaidEvent.StartsUsing, 4) && clock.Time == 80, "unique early cast resync");
         check(!clock.Sync(RaidEvent.Ability, 2), "ignored stale hit");
+        foreach (var (file, territory, count) in new[] { ("ucob",733u,333), ("uwu",777u,263),
+            ("tea",887u,222), ("top",1122u,282), ("dmu",1363u,396) })
+        {
+            var added = Preset(file);
+            var imported = RaidIO.Import(RaidIO.Export(added));
+            check(imported.Territory == territory && imported.Cues.Count == 0 &&
+                imported.Nodes.Count == count && imported.Nodes.All(x => x.Phase.Length > 0), file + " real chart");
+        }
+        var savage = Enumerable.Range(1, 11).Select(i => Preset($"r{i}s"))
+            .Append(Preset("r12s-door")).Append(Preset("r12s-final")).ToArray();
+        check(savage.Select(x => x.Identity).Distinct().Count() == 13, "distinct savage identities");
+        foreach (var raid in savage)
+        {
+            var roundTripRaid = RaidIO.Import(RaidIO.Export(raid));
+            check(roundTripRaid.SameBase(raid) && roundTripRaid.Cues.Count == 0, "savage roundtrip " + raid.Name);
+            clock.Reset(roundTripRaid);
+            clock.Combat(true);
+            check(clock.Time == 0 && clock.Running, "independent pull " + raid.Name);
+            if (raid.Territory != 1327) continue;
+            bool door = raid.Name.EndsWith(" · 门神");
+            check(!clock.Sync(RaidEvent.StartsUsing, door ? 0xB528u : 0xB4D7u), "reject other opening cast");
+            check(clock.Sync(RaidEvent.StartsUsing, door ? 0xB4D7u : 0xB528u) &&
+                clock.Time == (door ? 10.6f : 10.2f), "1327 local cast anchor");
+            if (door)
+            {
+                clock.Seek(342);
+                check(clock.Sync(RaidEvent.Ability, 0xB4CB) && clock.Time == 442.6f, "door branch");
+            }
+            clock.Reset(roundTripRaid);
+            check(clock.Time == 0 && !clock.Running && clock.LastAnchor == null, "no stale branch");
+        }
+        var panda = Enumerable.Range(1,12).SelectMany(i => i % 4 == 0
+            ? new[] { $"p{i}s-door", $"p{i}s-final" } : new[] { $"p{i}s" }).Select(f => Preset(f)).ToList();
+        check(panda.Select(x => x.Identity).Distinct().Count() == 15, "Pandaemonium identities");
+        foreach (var raid in panda)
+        {
+            var roundTrip = RaidIO.Import(RaidIO.Export(raid));
+            check(roundTrip.SameBase(raid) && roundTrip.Cues.Count == 0, "empty preset " + raid.Name);
+            clock.Reset(roundTrip);
+            clock.Combat(true);
+            check(clock.Running && clock.Time == 0, "local start " + raid.Name);
+            if (raid.Territory is 1009 or 1088 or 1154)
+            {
+                var door = raid.Name.EndsWith(" · 门神");
+                var opener = (raid.Territory, door) switch
+                {
+                    (1009,true) => (0x6A09u,10f), (1009,false) => (0x6A2Du,11f),
+                    (1088,true) => (0x7944u,7.1f), (1088,false) => (0x79DFu,11f),
+                    (1154,true) => (0x8304u,11.1f), _ => (0x8682u,6.6f),
+                };
+                clock.Seek(opener.Item2 - 1);
+                check(clock.Sync(opener.Item1 == 0x8304 ? RaidEvent.Ability : RaidEvent.StartsUsing, opener.Item1)
+                    && clock.Time == opener.Item2, "local opener " + raid.Name);
+            }
+        }
+        foreach (var (file, time, action, jumpTarget) in new[] {
+            ("p1s",417.8f,0x661Cu,617.8f), ("p1s",417.8f,0x6625u,1010.8f),
+            ("p1s",685.5f,0x662Au,1077.3f), ("p8s-door",63.9f,0x794Cu,163.9f),
+            ("p8s-door",63.9f,0x794Bu,1163.9f) })
+        {
+            clock.Reset(Preset(file));
+            clock.Combat(true);
+            clock.Seek(time);
+            check(clock.Sync(RaidEvent.Ability, action) && clock.Time == jumpTarget, file + " branch");
+        }
+        var coil = Preset("ucob");
+        clock.Reset(coil);
+        foreach (var obj in coil.Nodes.Where(x => x.Kind == RaidEvent.EventObject))
+        {
+            clock.Seek(obj.Time == 100 ? 20 : obj.Time == 200 ? 120 : 230);
+            check(clock.Sync(obj.Kind, obj.Ids.Single()) && clock.Time == obj.Time, "field object exits loop");
+        }
+        var dialogue = coil.Nodes.Where(x => x.Phase == "P2" && x.Kind == RaidEvent.Dialogue).ToList();
+        check(dialogue.Count == 35 && dialogue.All(x => !x.Phrase.Any(char.IsAsciiLetter) &&
+            x.Phrase.Split('|').All(s => x.Matches(RaidEvent.Dialogue, 0, s.Replace("\r\n", " ")))),
+            "UCOB P2 localized alternatives, including dive branches");
+        var pair = coil.Nodes.First(x => x.Kind == RaidEvent.Dialogue && x.Phrase.Contains('|'));
+        foreach (string phrase in pair.Phrase.Split('|'))
+            check(pair.Matches(RaidEvent.Dialogue, 0, phrase.Replace("\r\n"," ")), "CN dialogue alternatives");
+        var choice = coil.Nodes.Last(x => x.Time == 633.4f && x.Force);
+        clock.Seek(633); clock.Step(.5f);
+        check(clock.Time == 633.5f && clock.Sync(choice.Kind,0,choice.Phrase) &&
+            clock.Time == choice.Jump, "same-time dialogue requires observed branch");
+        clock.Seek(967.8f);
+        check(!clock.Sync(RaidEvent.Ability, 0x26BA) && clock.Sync(RaidEvent.Ability, 0x26D1),
+            "Nael failure removed, Bahamut opener retained");
+        clock.Seek(2228);
+        check(clock.Sync(RaidEvent.Ability, 0x26BA), "adds-phase Megaflare retained");
+        clock.Reset(Preset("uwu"));
+        clock.Seek(803);
+        check(clock.Sync(RaidEvent.StartsUsing, 0x2B72) && !clock.Sync(RaidEvent.Ability, 0x2B72),
+            "bit cast only");
+        clock.Seek(824);
+        check(clock.Sync(RaidEvent.StartsUsing, 0x2B74) && !clock.Sync(RaidEvent.Ability, 0x2B74),
+            "Lahabrea cast only");
+        clock.Seek(850);
+        check(clock.Sync(RaidEvent.Ability, 0x2B8B) && clock.Time == 960.3f, "Ultima transition");
+        clock.Reset(Preset("tea"));
+        clock.Seek(730);
+        check(!clock.Sync(RaidEvent.Ability, 0x4875) && clock.Sync(RaidEvent.Ability, 0x4879) &&
+            clock.Time == 771.9f, "TEA tank LB sync retained");
+        clock.Step(15);
+        check(clock.Sync(RaidEvent.Ability, 0x487A) && clock.Time == 787.3f, "TEA transition damage");
+        var dancing = Preset("dmu");
+        check(dancing.Nodes.Select(n => n.Phase).Distinct().SequenceEqual(new[] { "P1","P2","P3","P4","P5" }) &&
+            dancing.Nodes.All(n => n.Time <= 1617.8f && !(n.Jump > 1617.8f)), "DMU main phases only");
+        foreach (var (time, branch) in new[] { (197.5f,0xBABBu), (480.1f,0xBAE1u), (941.8f,0xC61Fu),
+            (941.8f,0xC61Eu), (941.8f,0xC258u), (941.8f,0xC259u), (1213.2f,0xBABBu) })
+        {
+            clock.Reset(dancing); clock.Seek(time);
+            check(!clock.Sync(RaidEvent.StartsUsing, branch) && clock.Time == time, "ignore removed enrage");
+        }
+        foreach (var kind in new[] { RaidEvent.StartsUsing, RaidEvent.Ability })
+        {
+            clock.Reset(dancing); clock.Seek(928);
+            check(clock.Sync(RaidEvent.Ability, 0xBB05), "P3 last resolution");
+            clock.Step(12);
+            check(!clock.Sync(RaidEvent.Ability, 0xBA94), "do not guess P4 from repeated event");
+            check(clock.Sync(kind, 0xC2DC) && clock.Time == (kind == RaidEvent.StartsUsing ? 1095 : 1100),
+                "P4 opening cast or resolution from P3");
+        }
+        clock.Seek(1215);
+        check(clock.Sync(RaidEvent.Ability, 0xC3FD) && clock.Time == 1355.6f, "DMU P4 success");
+        clock.Seek(1613);
+        check(clock.Sync(RaidEvent.Ability, 0xBB3A) && clock.Time == 1613.4f, "DMU final enrage retained");
         var dsr = Preset("dsr");
         var fru = Preset("fru");
         check(dsr.Territory == 968 && dsr.Nodes.Count == 367 && dsr.Nodes.Count(n => n.Ids.Length != 0) == 224 &&

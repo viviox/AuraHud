@@ -135,6 +135,15 @@ public sealed partial class ConfigWindow
 
     private PvpMode editLayout = PvpMode.CrystallineConflict;
 
+    private static readonly IGrouping<uint, PvpSkillRule>[] pvpGroups =
+        PvpSkillData.BuiltIn.Rules.GroupBy(r => r.JobId).ToArray();
+
+    private string RuleLabel(PvpSkillRule rule)
+    {
+        var name = data.Action(rule.ActionIds[0]).Name;
+        return $"{(name.Length == 0 ? rule.Notes : name)} · {Loc.Enum(rule.Category)}";
+    }
+
     private void DrawPvpSettings(PvpConfig c)
     {
         ImGui.PushID("pvpJobs");
@@ -152,19 +161,32 @@ public sealed partial class ConfigWindow
             }
             if (Slider(Loc.T("pvp.distance") + "##distance", ref c.NearbyDistance, 1, 100, "%.0f"))
                 c.NearbyDistance = Math.Clamp(c.NearbyDistance, 1, 100);
-            foreach (var r in PvpSkillData.BuiltIn.Rules)
+            ImGui.TextWrapped(Loc.T("pvp.defaultsHint"));
+            foreach (var group in pvpGroups)
             {
-                ImGui.PushID(r.RuleId);
-                bool manual = c.Overrides.TryGetValue(r.RuleId, out bool value);
-                string choice = Loc.T(!manual ? "pvp.default" : value ? "pvp.on" : "pvp.off");
-                if (ImGui.BeginCombo(r.RuleId + "##override", choice))
+                string job = JobData.Find(group.Key)?.Name ?? Loc.T("pvp.common");
+                if (!ImGui.TreeNode(job + "##pvpJob" + group.Key)) continue;
+                foreach (var r in group)
                 {
-                    if (ImGui.Selectable(Loc.T("pvp.default") + "##auto", !manual)) dirty |= c.Overrides.Remove(r.RuleId);
-                    if (ImGui.Selectable(Loc.T("pvp.on") + "##on", manual && value)) { c.Overrides[r.RuleId] = true; dirty = true; }
-                    if (ImGui.Selectable(Loc.T("pvp.off") + "##off", manual && !value)) { c.Overrides[r.RuleId] = false; dirty = true; }
-                    ImGui.EndCombo();
+                    ImGui.PushID(r.RuleId);
+                    bool manual = c.Overrides.TryGetValue(r.RuleId, out bool value);
+                    string choice = Loc.T(!manual ? "pvp.default" : value ? "pvp.on" : "pvp.off");
+                    ImGui.SetNextItemWidth(130);
+                    if (ImGui.BeginCombo("##override", choice))
+                    {
+                        if (ImGui.Selectable(Loc.T("pvp.default") + "##auto", !manual)) dirty |= c.Overrides.Remove(r.RuleId);
+                        if (ImGui.Selectable(Loc.T("pvp.on") + "##on", manual && value)) { c.Overrides[r.RuleId] = true; dirty = true; }
+                        if (ImGui.Selectable(Loc.T("pvp.off") + "##off", manual && !value)) { c.Overrides[r.RuleId] = false; dirty = true; }
+                        ImGui.EndCombo();
+                    }
+                    ImGui.SameLine();
+                    ImGui.TextUnformatted(RuleLabel(r));
+                    ImGui.SameLine();
+                    string presets = r.DefaultInFl ? "CC / FL" : "CC";
+                    ImGui.TextDisabled(cfg.Samurai.Enabled && r.SamuraiHandled ? Loc.T("pvp.samHandled") : presets);
+                    ImGui.PopID();
                 }
-                ImGui.PopID();
+                ImGui.TreePop();
             }
         }
         if (ImGui.CollapsingHeader(Loc.T("pvp.alerts") + "##alerts"))
@@ -185,6 +207,8 @@ public sealed partial class ConfigWindow
             Check(Loc.T("pvp.dash") + "##includeDash", ref c.IncludeDash);
             Check(Loc.T("pvp.unknown") + "##lbUnknown", ref c.ShowWhenLbUnknown);
             ImGui.TextWrapped(Loc.T("pvp.gauge"));
+            dirty |= ImGui.SliderInt(Loc.T("pvp.lbPercent") + "##lbPercent", ref c.LbEstimatePercent, 0, 100);
+            ImGui.TextWrapped(Loc.T("pvp.dancerRange"));
             EnumCombo(Loc.T("pvp.cue") + "##entryCue", ref c.RangeCue);
             c.NormalizeAlerts();
         }
@@ -213,8 +237,6 @@ public sealed partial class ConfigWindow
     {
         if (!LocalAccess.Active) return;
         EnumCombo(Loc.T("pvp.previewMode") + "##mode", ref c.ModeOverride);
-        var abbr = PvpSkillData.DancerTemplate.JobAbbr;
-        ImGui.TextWrapped(Loc.TF("pvp.template", JobData.FindAbbr(abbr)?.Name ?? abbr));
         ImGui.TextWrapped(Loc.T("pvp.testHint"));
         ImGui.InputFloat(Loc.T("pvp.testRadius") + "##radius", ref testRadius);
         EnumCombo(Loc.T("pvp.testRing") + "##style", ref testStyle);
@@ -233,8 +255,8 @@ public sealed partial class ConfigWindow
             {
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGui.TextUnformatted($"{JobData.Find(r.JobId)?.Abbr} · {r.RuleId}");
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip($"{r.Category} · {r.Scope} · {r.Priority}\n{r.Notes}");
+                ImGui.TextUnformatted($"{JobData.Find(r.JobId)?.Abbr ?? Loc.T("pvp.common")} · {RuleLabel(r)}");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip($"{r.RuleId} · {r.Scope} · {r.Priority}\nActionId {r.ActionIds[0]}");
                 ImGui.TableNextColumn();
                 ImGui.TextUnformatted(r.ObserveType.ToString());
                 ImGui.TableNextColumn();

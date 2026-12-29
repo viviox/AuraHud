@@ -28,7 +28,7 @@ public sealed partial class OverlayRenderer
             return cached.Text;
         string skill = rule.ActionIds.Length > 0 ? data.Action(rule.ActionIds[0]).Name :
             rule.StatusIds.Length > 0 ? data.Status(rule.StatusIds[0]).Name : "";
-        if (skill.Length == 0) skill = rule.RuleId;
+        if (skill.Length == 0) skill = rule.Notes.Length == 0 ? rule.RuleId : rule.Notes;
         skillNames[rule.RuleId] = (Loc.Current, skill);
         return skill;
     }
@@ -205,16 +205,27 @@ public sealed partial class OverlayRenderer
 
     private string PvpText(PvpView v, int slot)
     {
-        v = v with { World = default, Lb = default, Radius = 0 };
+        v = v with { World = default, Lb = default, Radius = 0, Recent = v.Recent && v.State == PvpState.Unknown };
         ref var cached = ref pvpLabels[slot];
         if (cached.View == v && cached.Language == Loc.Current) return cached.Text;
         var rule = v.Rule;
         string skill = SkillLabel(rule);
+        if (v.State == PvpState.Active && rule.StatusIds.Length == 1)
+        {
+            var status = data.Status(rule.StatusIds[0]).Name;
+            if (status.Length > 0 && status != skill) skill += " · " + status;
+        }
+        string state = v.State switch
+        {
+            PvpState.Estimated when rule.Category == PvpCategory.LB => Loc.T("pvp.lbEstimate"),
+            PvpState.Unknown when v.Recent => Loc.T("pvp.used"),
+            _ => Loc.Enum(v.State),
+        };
         string who = slot == 0 ? Loc.T("pvp.target") : v.Name;
         string time = v.Seconds > 0 ? $" {v.Seconds}s" : "";
         string charges = rule.Charges > 1 && v.Recharging > 0
             ? Loc.TF("pvp.recharging", v.Recharging, rule.Charges) : "";
-        cached = (v, Loc.Current, $"{who} · {JobData.Find(rule.JobId)?.Abbr}  {skill}  {Loc.Enum(v.State)}{time}{charges}");
+        cached = (v, Loc.Current, $"{who} · {JobData.Find(rule.JobId)?.Abbr}  {skill}  {state}{time}{charges}");
         return cached.Text;
     }
 

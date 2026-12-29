@@ -177,8 +177,159 @@ internal static class PvpTests
         var imported = parse(encode("""{"Settings":{"Pvp":{"RingLimit":999,"CenterLines":-1,"RangeCue":99,"EdgeHold":-1,"AlertSound":{"FilePath":"foreign.wav"}}}}""")).Settings!.Pvp!;
         check(imported is { RingLimit: 12, CenterLines: 1, RangeCue: PvpRangeCue.Off, EdgeHold: 0 } &&
             imported.AlertSound.FilePath == "", "range settings bounded and WAV path cleared");
+        Catalog(check);
         Alerts(check);
         Ranges(check, single);
+    }
+
+    private static void Catalog(Action<bool, string> check)
+    {
+        var skills = PvpSkillData.BuiltIn;
+        var rules = skills.Rules;
+        var settings = new PvpConfig { Enabled = true };
+        var lb = rules.Where(r => r.Category == PvpCategory.LB).ToArray();
+        var jobs = lb.Select(r => r.JobId).ToHashSet();
+        check(rules.Length == 75 && rules.Select(r => r.RuleId).Distinct().Count() == rules.Length,
+            "unique CN catalog");
+        check(lb.Length == 22 && jobs.SetEquals(JobData.Roster.Where(j => j.Abbr != "BLU").Select(j => j.Id)) &&
+            skills.ForJob(0).IsEmpty && skills.ForJob(JobData.FindAbbr("BLU")!.Id).IsEmpty,
+            "21 PvP jobs, including both Summoner choices, no catch-all");
+        check(rules.All(r => settings.Allows(r, PvpMode.CrystallineConflict, false)),
+            "CC full catalog");
+        var fl = rules.Where(r => settings.Allows(r, PvpMode.Frontline, false)).ToArray();
+        var expectedFl = ("adv.guard adv.purify adv.elixir adv.heal pld.lb war.lb war.stun drk.lb drk.pull gnb.lb " +
+            "gnb.counter whm.lb whm.morph ast.lb sge.lb mnk.counter drg.lb nin.lb sam.lb sam.chiten rpr.lb " +
+            "vpr.lb vpr.counter brd.lb dnc.lb dnc.dash smn.bahamut rdm.lb rdm.silence pct.lb").Split(' ');
+        check(fl.Length == 30 && expectedFl.ToHashSet().SetEquals(fl.Select(r => r.RuleId)) &&
+            fl.Count(r => r.Scope == PvpScope.Nearby) == 20 &&
+            fl.Where(r => r.Category == PvpCategory.LB).All(r => r.Scope == PvpScope.Nearby), "FL curated set");
+        check(rules.Where(r => r.SamuraiHandled).Select(r => r.RuleId).ToHashSet().SetEquals(["sam.lb", "sam.chiten"]) &&
+            rules.Count(r => settings.Allows(r, PvpMode.CrystallineConflict, true)) == 73 &&
+            fl.Count(r => settings.Allows(r, PvpMode.Frontline, true)) == 28, "only Samurai overlaps suppressed");
+        settings.Overrides["sam.chiten"] = true;
+        check(!settings.Allows(rules.Single(r => r.RuleId == "sam.chiten"), PvpMode.Frontline, true),
+            "manual override cannot double Samurai text or audio");
+        var common = rules.Where(r => r.JobId == 0).ToArray();
+        check(common.Length == 5 && common.All(r => r.Scope == PvpScope.TargetOnly && r.RuleId.StartsWith("adv.")),
+            "common actions target only");
+        foreach (var r in rules)
+        {
+            check((r.JobId == 0 || jobs.Contains(r.JobId)) && r.Source is { } src &&
+                r.ActionIds is [> 0] && src.ActionId == r.ActionIds[0] &&
+                r.Charges == Math.Max(1, src.MaxCharges) && r.StatusIds.All(id => id > 0) &&
+                r.ObserveType.HasFlag(PvpObserve.Status) == (r.StatusIds.Length > 0) &&
+                r.ObserveType.HasFlag(PvpObserve.Cast) == (src.Cast100ms > 0) &&
+                (!r.ObserveType.HasFlag(PvpObserve.IncomingEffect) || r.ObserveType.HasFlag(PvpObserve.ActionResponse)) &&
+                (r.Category == PvpCategory.LB ? r.CooldownSeconds > src.Recast100ms / 10f :
+                    r.ObserveType == PvpObserve.Status ? r.CooldownSeconds == null : r.CooldownSeconds == src.Recast100ms / 10f),
+                "typed CN rule " + r.RuleId);
+        }
+        foreach (var job in jobs)
+        {
+            var dispatch = new HashSet<(PvpObserve, uint)>();
+            var indexed = skills.ForJob(job).ToArray();
+            check(indexed.All(r => r.JobId == job) && common.All(c => indexed.Any(r => r.RuleId == c.RuleId)),
+                "resolved common job " + job);
+            foreach (var r in indexed)
+            foreach (var type in Enum.GetValues<PvpObserve>())
+            {
+                if ((r.ObserveType & type) == 0) continue;
+                foreach (uint id in type == PvpObserve.Status ? r.StatusIds : r.ActionIds)
+                    check(dispatch.Add((type, id)) && skills.Match(job, type, id) is [var match] && match == r,
+                        "unique typed dispatch " + r.RuleId);
+            }
+        }
+
+        var dance = rules.Single(r => r.RuleId == "dnc.lb");
+        var dash = rules.Single(r => r.RuleId == "dnc.dash");
+        var spec = dance.ThreatRange!;
+        check(dance.JobId == JobData.FindAbbr("DNC")!.Id && dance.ActionIds is [29432] &&
+            dance.Source is { Range: 0, EffectRange: 15, Recast100ms: 100 } && dance.CooldownSeconds == 90 &&
+            dance.StatusIds.Length == 0 && dance.AlertSeverity == null && settings.RangeCue == PvpRangeCue.Off &&
+            spec is { BaseRadiusYalms: 15, DashDistanceYalms: 10, IncludeDash: true, ShowWhenLbUnknown: true,
+                RequireLbAvailable: true, RingStyle: PvpRingStyle.Ground }, "DNC tooltip charge and silent range");
+        check(dash.Source is { ActionId: 29430, Range: 0, EffectRange: 0, MaxCharges: 4, Recast100ms: 100 } &&
+            dash.StatusIds is [2048] && dash.Charges == 4 && dash.CooldownSeconds == 10, "dash distance comes from text");
+        var edge = PvpWorld.From(Vector3.Zero, 0, Vector3.UnitZ * 25, 0);
+        check(edge.InRange(spec, PvpLbState.Unknown, settings, out float radius) && radius == 25 &&
+            !(edge with { Distance = MathF.BitIncrement(radius) }).InRange(spec, PvpLbState.ConfirmedReady, settings, out _),
+            "one possible dash, not four");
+        var tracker = new PvpTracker(skills);
+        const uint actor = 100;
+        void Frame(float now, uint seq = 0)
+        {
+            tracker.BeginFrame(now, actor);
+            tracker.Track(actor, actor, "DNC", dance, edge);
+            if (seq != 0)
+            {
+                tracker.Observe(actor, dance.JobId, PvpObserve.ActionResponse, dance.ActionIds[0], sequence: seq);
+                tracker.Observe(actor, dance.JobId, PvpObserve.IncomingEffect, dance.ActionIds[0], sequence: seq);
+            }
+            tracker.EndFrame(0, settings);
+        }
+        Frame(0, 1);
+        check(tracker.Rings.Single().Lb == PvpLbState.Unknown && tracker.Alerts.Count == 0, "DNC silent baseline");
+        settings.ShowWhenLbUnknown = false;
+        Frame(1);
+        check(tracker.Rings.Count == 0, "DNC hide unknown");
+        settings.ShowWhenLbUnknown = true;
+        Frame(2, 2);
+        check(tracker.Rings.Count == 0 && tracker.Target is { Lb: PvpLbState.ConfirmedUnavailable, Seconds: 90 },
+            "LB both paths consume once");
+        Frame(12, 2);
+        check(tracker.Rings.Count == 0 && tracker.Target?.Seconds == 80, "recast expiry does not reset gauge");
+        Frame(92);
+        check(tracker.Rings.Single().Lb == PvpLbState.Unknown, "tooltip expiry never confirms readiness");
+        settings.LbEstimatePercent = 50;
+        Frame(93, 3);
+        check(tracker.Rings.Count == 0 && tracker.Target?.Seconds == 45, "earlier estimated expiry");
+        Frame(138);
+        check(tracker.Rings.Single().Lb == PvpLbState.Unknown, "short window expiry");
+        settings.LbEstimatePercent = 0;
+        Frame(139, 4);
+        check(tracker.Rings.Single().Lb == PvpLbState.Unknown &&
+            tracker.Target is { Recent: true, State: PvpState.Unknown, Recharging: 0 },
+            "disabled gauge timer retains actual use without claiming a cooldown");
+        for (uint n = 0; n <= dash.Charges; n++)
+        {
+            tracker.BeginFrame(140 + n, actor);
+            tracker.Track(actor, actor, "DNC", dash);
+            tracker.Observe(actor, dash.JobId, PvpObserve.Status, dash.StatusIds[0], 1);
+            tracker.Observe(actor, dash.JobId, PvpObserve.ActionResponse, dash.ActionIds[0], sequence: 10 + n);
+            tracker.EndFrame(0, settings);
+            check(tracker.Target?.Recharging == n, "DNC charge per response, no double count from status");
+        }
+
+        // A Frontline crowd with simultaneous real status observations and a higher-priority Samurai cue.
+        var arbiter = new PvpAlertArbiter();
+        settings.AlertSound.Source = SoundSource.Game;
+        settings.CenterLines = 2;
+        tracker.BeginFrame(200, 0);
+        var crowd = fl.Where(r => r.Scope == PvpScope.Nearby && r.AlertSeverity.HasValue && r.StatusIds.Length > 0).ToArray();
+        for (uint i = 0; i < 72; i++)
+        {
+            var r = crowd[i % crowd.Length];
+            tracker.Track(actor + i, actor + i, "enemy", r);
+            tracker.Observe(actor + i, r.JobId, PvpObserve.Status, r.StatusIds[0]);
+        }
+        tracker.EndFrame(settings.NearbyLimit, settings);
+        arbiter.Begin(200);
+        foreach (var (v, severity) in tracker.Alerts)
+            arbiter.Submit(new(v.Rule.RuleId, v.Entity, severity, false, 0, v.Rule.Notes, true, settings.AlertSound));
+        arbiter.Resolve(settings);
+        check(tracker.Alerts.Count == 72 && tracker.Nearby.Count == settings.NearbyLimit &&
+            arbiter.Lines.Count == 2 && arbiter.Lines.All(l => l.Count == 24) &&
+            arbiter.Sound?.Severity == PvpSeverity.Critical, "72 observations grouped into bounded rows");
+        arbiter.Played(settings);
+        arbiter.Begin(200.1f);
+        arbiter.SubmitSamurai(SamuraiView.Preview(SamuraiLevel.Lethal, true), new() { Enabled = true }, 0, "SAM", settings.AlertSound);
+        arbiter.Resolve(settings);
+        check(arbiter.Sound?.RuleId == "sam.lethal" && arbiter.Preempt, "Samurai takes priority over crowded FL cues");
+        arbiter.Played(settings);
+        arbiter.Begin(200.2f);
+        arbiter.Submit(new(dance.RuleId, actor, PvpSeverity.Warning, true, 0, dance.Notes, true, settings.AlertSound));
+        arbiter.Resolve(settings);
+        check(arbiter.Sound == null, "range cue cannot override lethal cooldown");
     }
 
     private static void Alerts(Action<bool, string> check)
@@ -281,10 +432,6 @@ internal static class PvpTests
             !edge.InRange(spec with { RequireLbAvailable = false }, unavailable, c, out _),
             "non-LB rules can ignore unknown but never an explicit unavailable sample");
         c.ShowWhenLbUnknown = true;
-        var template = PvpSkillData.DancerTemplate;
-        check(template is { LbActionId: null, DashActionId: null, CooldownSeconds: null } &&
-            !edge.InRange(template.Range, ready, c, out _), "Dancer template stays inert without verified data");
-
         var lb = effect with { Category = PvpCategory.LB, ThreatRange = spec, Scope = PvpScope.Nearby };
         var t = new PvpTracker(new([lb]));
         const uint actor = 100;

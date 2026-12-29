@@ -1,5 +1,5 @@
 // Run with DALAMUD_HOME set, using dotnet run --project tests/RoundTrip.csproj.
-// Link the production configuration code. Only the two unused plugin persistence interfaces are stubbed.
+// Link the production configuration code. Stub plugin persistence and the UI language used by JobInfo.Name.
 using System.Collections;
 using System.IO.Compression;
 using System.Numerics;
@@ -356,3 +356,8 @@ Console.WriteLine($"PASS {checks} checks. Fixture {bytes} bytes. 1000 default au
 
 namespace Dalamud.Configuration { public interface IPluginConfiguration { int Version { get; set; } } }
 namespace Dalamud.Plugin { public interface IDalamudPluginInterface { void SavePluginConfig(object config); } }
+namespace AuraHud
+{
+    internal enum UiLanguage { ZhCN }
+    internal static class Loc { internal const UiLanguage Current = UiLanguage.ZhCN; }
+}

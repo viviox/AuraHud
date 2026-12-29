@@ -11,6 +11,7 @@
     <Compile Include="../src/Core/Configuration.cs" Link="Configuration.cs" />
     <Compile Include="../src/Features/SelfStatus/StatusBars.cs" Link="StatusBars.cs" />
     <Compile Include="../src/Features/Party/PartyAlerts.cs" Link="PartyAlerts.cs" />
+    <Compile Include="../src/Data/JobData.cs" Link="JobData.cs" />
     <Compile Include="../src/Data/PvpSkillData.cs" Link="PvpSkillData.cs" />
     <Compile Include="../src/Features/PvP/PvpAlertArbiter.cs" Link="PvpAlertArbiter.cs" />
     <Compile Include="../src/Features/PvP/PvpTracker.cs" Link="PvpTracker.cs" />

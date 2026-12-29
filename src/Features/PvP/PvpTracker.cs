@@ -52,7 +52,7 @@ internal static class PvpRingSegments
 internal enum PvpState { Unknown, Estimated, Casting, Active }
 internal readonly record struct PvpView(uint Entity, string Name, PvpSkillRule Rule, PvpState State,
     int Seconds, int Recharging, PvpWorld World = default, PvpLbState Lb = PvpLbState.Unknown,
-    float Radius = 0, bool IsTarget = false);
+    float Radius = 0, bool IsTarget = false, bool Recent = false);
 
 // Only value identifiers are retained. Refresh even an unchanged relationship for duels.
 internal readonly record struct PvpIdentity(uint Job, ulong ObjectId, uint Flags);
@@ -214,8 +214,11 @@ internal sealed class PvpTracker(PvpSkillData skills)
 
     private static int Compare(PvpView a, PvpView b)
     {
-        if ((a.State == PvpState.Unknown) != (b.State == PvpState.Unknown))
-            return a.State == PvpState.Unknown ? 1 : -1;
+        if ((a.State == PvpState.Unknown && !a.Recent) != (b.State == PvpState.Unknown && !b.Recent))
+            return a.State == PvpState.Unknown && !a.Recent ? 1 : -1;
+        // Long gauge estimates must not pin the only row over a new cast, status or release.
+        static bool Current(PvpView v) => v.Recent || v.State is PvpState.Casting or PvpState.Active;
+        if (Current(a) != Current(b)) return Current(a) ? -1 : 1;
         int order = b.Rule.Priority.CompareTo(a.Rule.Priority);
         if (order == 0) order = b.State.CompareTo(a.State);
         if (order == 0) order = a.Entity.CompareTo(b.Entity);
@@ -275,11 +278,15 @@ internal sealed class PvpTracker(PvpSkillData skills)
 
     public void EndFrame(int limit, PvpConfig? settings = null)
     {
-        if (settings != null)
-            foreach (var (key, entry) in entries)
-                if (entry.Frame == frame && entry.Rule.Category == PvpCategory.LB &&
-                    entry.LastUse is float used && entry.Rule.CooldownSeconds is float cd && now < used + cd)
-                    observedLbCooldown.Add(key.Entity);
+        // Gauge gain can be accelerated. The configured window only shortens the tooltip estimate.
+        foreach (var (key, entry) in entries)
+        {
+            if (entry.Frame != frame || entry.Rule.Category != PvpCategory.LB ||
+                entry.LastUse is not float used || entry.Rule.CooldownSeconds is not float cd) continue;
+            entry.NextCharge = used + cd * (settings?.LbEstimatePercent ?? 100) / 100f;
+            entry.Recharging = now < entry.NextCharge && entry.Gauge != PvpLbState.ConfirmedReady ? 1 : 0;
+            if (entry.Recharging != 0) observedLbCooldown.Add(key.Entity);
+        }
         limit = Math.Clamp(limit, 0, PvpConfig.MaxRows);
         foreach (var (key, e) in entries)
         {
@@ -292,7 +299,8 @@ internal sealed class PvpTracker(PvpSkillData skills)
             var lb = Availability(e.Gauge, needsLb && observedLbCooldown.Contains(key.Entity));
             var view = new PvpView(key.Entity, e.Name, e.Rule, state,
                 float.IsFinite(seconds) ? (int)MathF.Ceiling(seconds) : 0, e.Recharging,
-                e.World.GetValueOrDefault(), lb, IsTarget: key.Entity == selected);
+                e.World.GetValueOrDefault(), lb, IsTarget: key.Entity == selected,
+                Recent: e.LastUse is float at && now - at < AlertSeconds);
             if (settings != null) CollectThreat(e, view, settings);
             if (!e.Listed) continue;
             if (key.Entity == selected)
@@ -300,7 +308,9 @@ internal sealed class PvpTracker(PvpSkillData skills)
                 if (Target is not { } target || Compare(view, target) < 0) Target = view;
                 continue;
             }
-            if (limit <= 0 || state == PvpState.Unknown || e.Rule.Scope != PvpScope.Nearby) continue;
+            if (limit <= 0 || e.Rule.Scope != PvpScope.Nearby) continue;
+            // Keep the full estimate for the selected enemy, not a long list of stale LB timers.
+            if (!view.Recent && state is PvpState.Estimated or PvpState.Unknown) continue;
             InsertBest(nearby, view, limit, Compare);
         }
     }

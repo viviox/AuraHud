@@ -178,6 +178,12 @@ internal static class PvpTests
         check(imported is { RingLimit: 12, CenterLines: 1, RangeCue: PvpRangeCue.Off, EdgeHold: 0 } &&
             imported.AlertSound.FilePath == "", "range settings bounded and WAV path cleared");
         Catalog(check);
+        check(imported.EnterRangeAlert && imported.DefenseOpacity == 1 && imported.HighlightStyle == PvpHighlightStyle.Glow,
+            "legacy range settings default to text and glow");
+        var bad = parse(encode("""{"Settings":{"Pvp":{"Defense":null,"DefenseOpacity":99,"HighlightStyle":99,"EnterRangeAlert":false}}}""")).Settings!.Pvp!;
+        check(!bad.EnterRangeAlert && bad.Defense != null && bad.DefenseOpacity == 1 && bad.HighlightStyle == PvpHighlightStyle.Glow,
+            "safe layout fallback and explicit text opt-out");
+        DefenseAndHighlights(check);
         Alerts(check);
         Ranges(check, single);
     }
@@ -247,7 +253,7 @@ internal static class PvpTests
             dance.Source is { Range: 0, EffectRange: 15, Recast100ms: 100 } && dance.CooldownSeconds == 90 &&
             dance.StatusIds.Length == 0 && dance.AlertSeverity == null && settings.RangeCue == PvpRangeCue.Off &&
             spec is { BaseRadiusYalms: 15, DashDistanceYalms: 10, IncludeDash: true, ShowWhenLbUnknown: true,
-                RequireLbAvailable: true, RingStyle: PvpRingStyle.Ground }, "DNC tooltip charge and silent range");
+                RequireLbAvailable: true } && settings.EnterRangeAlert, "DNC tooltip charge and text-only default");
         check(dash.Source is { ActionId: 29430, Range: 0, EffectRange: 0, MaxCharges: 4, Recast100ms: 100 } &&
             dash.StatusIds is [2048] && dash.Charges == 4 && dash.CooldownSeconds == 10, "dash distance comes from text");
         var edge = PvpWorld.From(Vector3.Zero, 0, Vector3.UnitZ * 25, 0);
@@ -268,26 +274,26 @@ internal static class PvpTests
             tracker.EndFrame(0, settings);
         }
         Frame(0, 1);
-        check(tracker.Rings.Single().Lb == PvpLbState.Unknown && tracker.Alerts.Count == 0, "DNC silent baseline");
+        check(tracker.Highlights.Single().Lb == PvpLbState.Unknown && tracker.Alerts.Count == 1, "DNC unknown entry text");
         settings.ShowWhenLbUnknown = false;
         Frame(1);
-        check(tracker.Rings.Count == 0, "DNC hide unknown");
+        check(tracker.Highlights.Count == 0 && tracker.Alerts.Count == 0, "DNC hide unknown");
         settings.ShowWhenLbUnknown = true;
         Frame(2, 2);
-        check(tracker.Rings.Count == 0 && tracker.Target is { Lb: PvpLbState.ConfirmedUnavailable, Seconds: 90 },
+        check(tracker.Highlights.Count == 0 && tracker.Alerts.Count == 0 && tracker.Target is { Lb: PvpLbState.ConfirmedUnavailable, Seconds: 90 },
             "LB both paths consume once");
         Frame(12, 2);
-        check(tracker.Rings.Count == 0 && tracker.Target?.Seconds == 80, "recast expiry does not reset gauge");
+        check(tracker.Highlights.Count == 0 && tracker.Target?.Seconds == 80, "recast expiry does not reset gauge");
         Frame(92);
-        check(tracker.Rings.Single().Lb == PvpLbState.Unknown, "tooltip expiry never confirms readiness");
+        check(tracker.Highlights.Single().Lb == PvpLbState.Unknown, "tooltip expiry never confirms readiness");
         settings.LbEstimatePercent = 50;
         Frame(93, 3);
-        check(tracker.Rings.Count == 0 && tracker.Target?.Seconds == 45, "earlier estimated expiry");
+        check(tracker.Highlights.Count == 0 && tracker.Target?.Seconds == 45, "earlier estimated expiry");
         Frame(138);
-        check(tracker.Rings.Single().Lb == PvpLbState.Unknown, "short window expiry");
+        check(tracker.Highlights.Single().Lb == PvpLbState.Unknown, "short window expiry");
         settings.LbEstimatePercent = 0;
         Frame(139, 4);
-        check(tracker.Rings.Single().Lb == PvpLbState.Unknown &&
+        check(tracker.Highlights.Single().Lb == PvpLbState.Unknown &&
             tracker.Target is { Recent: true, State: PvpState.Unknown, Recharging: 0 },
             "disabled gauge timer retains actual use without claiming a cooldown");
         for (uint n = 0; n <= dash.Charges; n++)
@@ -330,6 +336,108 @@ internal static class PvpTests
         arbiter.Submit(new(dance.RuleId, actor, PvpSeverity.Warning, true, 0, dance.Notes, true, settings.AlertSound));
         arbiter.Resolve(settings);
         check(arbiter.Sound == null, "range cue cannot override lethal cooldown");
+    }
+
+    private static void DefenseAndHighlights(Action<bool, string> check)
+    {
+        var skills = PvpSkillData.BuiltIn;
+        foreach (var job in JobData.Roster)
+        {
+            var zh = PvpJobNames.Short(job.Id, true);
+            check(zh.Length == 2 && zh.All(x => x is >= '一' and <= '鿿') &&
+                PvpJobNames.Short(job.Id, false) == job.Abbr, "bilingual PvP job " + job.Abbr);
+            foreach (var rule in skills.ForJob(job.Id))
+            {
+                var text = PvpJobNames.Alert(rule, rule.Notes, true);
+                check(text.StartsWith(zh + " ") && !JobData.Roster.Any(j => text.Contains(j.Abbr)),
+                    "Chinese alert and highlight " + rule.RuleId);
+            }
+        }
+
+        var dance = skills.Rules.Single(x => x.RuleId == "dnc.lb");
+        uint jobId = dance.JobId;
+        var rules = skills.ForJob(jobId).ToArray();
+        var guard = rules.Single(r => r.RuleId == "adv.guard");
+        var purify = rules.Single(r => r.RuleId == "adv.purify");
+        check(guard is { ActionIds: [29054], StatusIds.Length: 0, CooldownSeconds: 30 } &&
+            purify is { ActionIds: [29056], StatusIds: [3248], CooldownSeconds: 4 } &&
+            new[] { guard, purify }.All(r => r.DefenseSlot && r.ObserveType.HasFlag(PvpObserve.IncomingEffect)),
+            "verified self action coverage without inferred Guard status");
+        const uint actor = 100;
+        var t = new PvpTracker(skills);
+        var c = new PvpConfig { Enabled = true, NearbyLimit = 0, CenterLines = 1 };
+        c.FlPreset = false;
+        check(c.Allows(guard, PvpMode.Frontline, false) && c.Allows(purify, PvpMode.Frontline, true) &&
+            !c.Allows(dance, PvpMode.Frontline, false) && !c.Allows(guard, PvpMode.None, false),
+            "defense bar independent of alert presets within PvP only");
+        c.FlPreset = true;
+        void Begin(float now)
+        {
+            t.BeginFrame(now, actor);
+            t.Track(actor, actor, "enemy", guard);
+            t.Track(actor, actor, "enemy", purify);
+        }
+        Begin(0);
+        t.Observe(actor, jobId, PvpObserve.ActionResponse, guard.ActionIds[0], sequence: 1);
+        t.EndFrame(0, c);
+        check(t.Defense is { Guard.State: PvpState.Unknown, Purify.State: PvpState.Unknown } &&
+            t.Defense.Value.Guard.Format("生效中", "未知") == "未知", "first sight is not readiness");
+        Begin(1);
+        t.Observe(actor, jobId, PvpObserve.IncomingEffect, guard.ActionIds[0], sequence: 2, recipient: actor + 1);
+        t.EndFrame(0, c);
+        check(t.Defense?.Guard.State == PvpState.Unknown, "ignore foreign recipients for self skills");
+        Begin(2);
+        t.Observe(actor, jobId, PvpObserve.IncomingEffect, guard.ActionIds[0], sequence: 2, recipient: actor);
+        t.Observe(actor, jobId, PvpObserve.Status, purify.StatusIds[0], 1);
+        var world = PvpWorld.From(Vector3.Zero, 0, Vector3.UnitZ, 0);
+        for (uint i = 0; i < 9; i++)
+            t.Track(actor - i, actor - i, "enemy", dance, world, i == 0 ? PvpLbState.ConfirmedReady : PvpLbState.Unknown);
+        t.EndFrame(0, c);
+        var arb = new PvpAlertArbiter();
+        arb.Begin(2);
+        foreach (var (v, severity) in t.Alerts)
+            arb.Submit(new(v.Rule.RuleId, v.Entity, severity, v.IsTarget, v.World.Distance,
+                PvpJobNames.Alert(v.Rule, v.Rule.Notes, true), false, null));
+        arb.Submit(new("extra", actor, PvpSeverity.Info, false, 0, "其他", false, null));
+        arb.Resolve(c);
+        check(t.Highlights.Count == 6 && t.Highlights[0].IsTarget && t.Highlights[0].World.Head.Y > world.Position.Y &&
+            t.Alerts.Count == 9 && arb.Lines.Single().Label == "舞者 LB范围内 ×9" && arb.Sound == null &&
+            t.Nearby.Count == 0, "group all entries independently of visible character cap");
+        check(t.Defense is { Guard.State: PvpState.Estimated, Purify.State: PvpState.Active } bar &&
+            bar.Guard.Format("生效中", "未知") == "≈CD 30s" && bar.Purify.Format("生效中", "未知") == "生效中 1s",
+            "fixed slots with full center and hidden nearby rows");
+        Begin(3);
+        t.Observe(actor, jobId, PvpObserve.ActionResponse, guard.ActionIds[0], sequence: 2);
+        t.EndFrame(0, c);
+        check(t.Defense is { Guard.Seconds: 29, Purify.State: PvpState.Estimated, Purify.Seconds: 3 } && t.Target == null,
+            "self effect deduplication and status-only fallback");
+        Begin(6);
+        t.Observe(actor, jobId, PvpObserve.ActionResponse, purify.ActionIds[0], sequence: 3);
+        t.EndFrame(0, c);
+        check(t.Defense is { Purify.State: PvpState.Estimated, Purify.Seconds: 4 }, "Purify response without buff");
+        Begin(10);
+        t.EndFrame(0, c);
+        check(t.Defense?.Purify.State == PvpState.Unknown, "expired cooldown never implies ready");
+        t.BeginFrame(11, actor);
+        foreach (var r in skills.ForJob(SamuraiTracker.Job))
+            if (r.DefenseSlot) t.Track(actor, actor, "enemy", r);
+        t.EndFrame(0, c);
+        check(t.Defense is { Job: SamuraiTracker.Job, Guard.State: PvpState.Unknown }, "job change clears defense history");
+        t.BeginFrame(12, actor);
+        t.EndFrame(0, c);
+        check(t.Defense == null, "dead or invalid selection removes bar");
+        Begin(12.1f);
+        t.Observe(actor, jobId, PvpObserve.Status, purify.StatusIds[0], 1);
+        t.EndFrame(0, c);
+        check(t.Defense?.Purify.State == PvpState.Active, "verified status already active on first sight");
+        Begin(12.2f);
+        t.EndFrame(0, c);
+        check(t.Defense?.Purify.State == PvpState.Unknown, "no invented CD from a pre-existing status");
+        c.EnterRangeAlert = false;
+        t.BeginFrame(13, actor);
+        t.Track(actor, actor, "enemy", dance, world, PvpLbState.ConfirmedReady);
+        t.EndFrame(0, c);
+        check(t.Highlights.Count == 1 && t.Alerts.Count == 0, "optional silent highlight without entry text");
     }
 
     private static void Alerts(Action<bool, string> check)
@@ -443,19 +551,19 @@ internal static class PvpTests
             t.EndFrame(0, c);
         }
         Frame(0, 1);
-        check(t.Rings.Count == 1 && t.Alerts.Count == 0 && t.Rings[0].Lb == unknown, "baseline and default silent ring");
+        check(t.Highlights.Count == 1 && t.Alerts.Count == 1 && t.Highlights[0].Lb == unknown, "baseline and default entry text");
         Frame(1, 2);
-        check(t.Rings.Count == 0 && t.Target?.Lb == unavailable, "observed LB immediately suppresses ring");
+        check(t.Highlights.Count == 0 && t.Alerts.Count == 0 && t.Target?.Lb == unavailable, "observed LB suppresses text and highlight");
         Frame(2, 2);
-        check(t.Rings.Count == 0, "deduplicated response does not release suppression");
+        check(t.Highlights.Count == 0, "deduplicated response does not release suppression");
         c.RangeCue = PvpRangeCue.High;
         Frame(1 + lb.CooldownSeconds!.Value);
-        check(t.Rings.Count == 1 && t.Rings[0].Lb == unknown && t.Alerts.Single().Severity == PvpSeverity.Critical,
+        check(t.Highlights.Count == 1 && t.Highlights[0].Lb == unknown && t.Alerts.Single().Severity == PvpSeverity.Critical,
             "estimate expiry returns to unknown and re-entry emits configured cue");
         Frame(4 + lb.CooldownSeconds.Value);
-        check(t.Rings.Count == 1 && t.Alerts.Count == 0, "continuous range does not repeat the cue");
+        check(t.Highlights.Count == 1 && t.Alerts.Count == 0, "continuous range does not repeat the cue");
         Frame(5 + lb.CooldownSeconds.Value, gauge: unavailable);
-        check(t.Rings.Count == 0, "future real gauge can suppress");
+        check(t.Highlights.Count == 0 && t.Alerts.Count == 0, "future real gauge can suppress");
         c.RingLimit = 1;
         var urgent = lb with { Priority = lb.Priority + 1, RuleId = "urgent" };
         t.BeginFrame(6 + lb.CooldownSeconds.Value, actor);
@@ -463,18 +571,17 @@ internal static class PvpTests
         t.Track(actor + 1, actor + 1, "far", urgent, edge);
         t.Track(actor + 2, actor + 2, "middle", urgent, edge with { Distance = unit });
         t.EndFrame(0, c);
-        check(t.Rings.Single().Entity == actor + 2, "ring limit by priority then distance independent of nearby rows");
+        check(t.Highlights.Single().Entity == actor + 2, "highlight limit by priority then distance independent of nearby rows");
 
         var size = new Vector2(100, 100);
         var origin = new Vector2(10, 10);
-        Vector2?[] points = [new(20, 20), new(30, 20), null, new(40, 20), new(50, 20), null];
-        int segments = 0;
-        for (int i = 0; i < points.Length; i++)
-            if (PvpRingSegments.Connect(points[i], points[(i + 1) % points.Length], size)) segments++;
-        check(segments == 2 && !PvpRingSegments.Connect(origin, origin + size, size), "broken arcs including seam cannot bridge screen");
-        check(PvpRingSegments.Visible(true, origin, origin, size) &&
-            !PvpRingSegments.Visible(false, origin, origin, size) &&
-            !PvpRingSegments.Visible(true, Vector2.Zero, origin, size) &&
-            !PvpRingSegments.Visible(true, new(float.NaN, 0), origin, size), "behind camera, outside viewport and bad projections rejected");
+        check(PvpProjection.ValidBody(new(30, 20), new(30, 70), size) &&
+            !PvpProjection.ValidBody(new(30, 70), new(30, 20), size) &&
+            !PvpProjection.ValidBody(origin, origin + size, size) &&
+            !PvpProjection.ValidBody(origin, new(float.NaN, 70), size), "reject inverted and implausible bodies");
+        check(PvpProjection.Visible(true, origin, origin, size) &&
+            !PvpProjection.Visible(false, origin, origin, size) &&
+            !PvpProjection.Visible(true, Vector2.Zero, origin, size) &&
+            !PvpProjection.Visible(true, new(float.NaN, 0), origin, size), "behind camera, outside viewport and bad projections rejected");
     }
 }

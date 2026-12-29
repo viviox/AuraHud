@@ -10,7 +10,33 @@ internal enum PvpObserve { Status = 1, Cast = 2, ActionResponse = 4, IncomingEff
 internal enum PvpCategory { LB, Defense, Purify, Control, Burst, Utility }
 internal enum PvpScope { TargetOnly, Nearby }
 
-public enum PvpRingStyle { Ground, GroundAndWaist }
+public enum PvpHighlightStyle { Glow, Outline }
+
+internal static class PvpJobNames
+{
+    internal static string Short(uint job, bool chinese)
+    {
+        string abbr = JobData.Find(job)?.Abbr ?? "";
+        if (!chinese) return abbr;
+        return abbr switch
+        {
+            "PLD" => "骑士", "WAR" => "战士", "DRK" => "暗骑", "GNB" => "枪刃",
+            "WHM" => "白魔", "SCH" => "学者", "AST" => "占星", "SGE" => "贤者",
+            "MNK" => "武僧", "DRG" => "龙骑", "NIN" => "忍者", "SAM" => "武士",
+            "RPR" => "钐镰", "VPR" => "蝰蛇", "BRD" => "诗人", "MCH" => "机工",
+            "DNC" => "舞者", "BLM" => "黑魔", "SMN" => "召唤", "RDM" => "赤魔",
+            "PCT" => "绘灵", "BLU" => "青魔", _ => "",
+        };
+    }
+
+    internal static string Alert(PvpSkillRule rule, string skill, bool chinese)
+    {
+        string job = Short(rule.JobId, chinese);
+        if (rule.ThreatRange != null) return job + (chinese ? " LB范围内" : " LB in range");
+        return job.Length == 0 ? skill : $"{job} {skill}";
+    }
+}
+
 public enum PvpRangeCue { Off, Low, High }
 
 internal sealed record ThreatRangeSpec
@@ -20,9 +46,6 @@ internal sealed record ThreatRangeSpec
     public float? MaxVerticalDeltaYalms { get; init; }
     public bool IncludeDash { get; init; } = true;
     public bool IncludeHitboxRadius { get; init; }
-    public Vector4 RingColor { get; init; } = new(1, .87f, .05f, .95f);
-    public PvpRingStyle RingStyle { get; init; }
-    public bool ShowLabel { get; init; }
     public bool RequireLbAvailable { get; init; } = true;
     public bool ShowWhenLbUnknown { get; init; } = true;
     public PvpRangeCue? EntryCue { get; init; }
@@ -39,6 +62,7 @@ internal sealed record PvpSkillRule(string RuleId, uint JobId, uint[] ActionIds,
     PvpScope Scope, bool DefaultInCc, bool DefaultInFl, string Notes,
     ThreatRangeSpec? ThreatRange = null, PvpSeverity? AlertSeverity = null, PvpActionData? Source = null)
 {
+    internal bool DefenseSlot => RuleId is "adv.guard" or "adv.purify";
     internal bool SamuraiHandled => JobId == SamuraiTracker.Job &&
         (ActionIds.Contains(SamuraiTracker.ChitenAction) || ActionIds.Contains(SamuraiTracker.Zantetsuken) ||
          StatusIds.Contains(SamuraiTracker.Chiten) || StatusIds.Contains(SamuraiTracker.Kuzushi));
@@ -79,8 +103,8 @@ internal sealed class PvpSkillData
 
         // Raw tuples: ActionId, Cast100ms, Recast100ms, MaxCharges, CooldownGroup, Range, EffectRange, CastType.
         // ADV
-        Add("ADV", "guard", "防御", new(29054, 0, 300, 0, 27, 0, 0, 1), PvpCategory.Defense, 96, TargetOnly, true);
-        Add("ADV", "purify", "净化", new(29056, 0, 40, 0, 28, 0, 0, 1), PvpCategory.Purify, 90, TargetOnly, true, status: 3248);
+        Add("ADV", "guard", "防御", new(29054, 0, 300, 0, 27, 0, 0, 1), PvpCategory.Defense, 96, TargetOnly, true, incoming: true);
+        Add("ADV", "purify", "净化", new(29056, 0, 40, 0, 28, 0, 0, 1), PvpCategory.Purify, 90, TargetOnly, true, incoming: true, status: 3248);
         Add("ADV", "elixir", "军用圣灵药", new(29055, 45, 50, 0, 58, 0, 0, 1), PvpCategory.Utility, 88, TargetOnly, true);
         Add("ADV", "heal", "自愈", new(29711, 0, 10, 0, 29, 0, 0, 1), PvpCategory.Defense, 55, TargetOnly, true);
         Add("ADV", "sprint", "冲刺", new(29057, 0, 15, 0, 58, 0, 0, 1), PvpCategory.Utility, 25, TargetOnly, false, status: 1342, statusOnly: true);
@@ -237,7 +261,11 @@ public sealed class PvpConfig
     public PvpPreviewMode ModeOverride;
     public bool CcPreset = true, FlPreset = true;
     public Dictionary<string, bool> Overrides = new();
-    public int CenterLines = 3, RingLimit = 6;
+    public int CenterLines = 3, RingLimit = 6; // Keep the serialized key for the character highlight cap.
+    public PvpHighlightStyle HighlightStyle;
+    public bool EnterRangeAlert = true;
+    public PvpLayout Defense = new() { Offset = new(0, 82) };
+    public float DefenseOpacity = 1;
     public int LbEstimatePercent = 100;
     public bool StackUp, ShowWhenLbUnknown = true, IncludeDash = true;
     public float EdgeHold = .3f, GlobalSoundGap = .75f, RuleSoundGap = 2;
@@ -256,6 +284,8 @@ public sealed class PvpConfig
         Overrides = (Overrides ?? new()).Where(x => x.Key.Length is > 0 and <= 80 &&
             x.Key.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.'))
             .Take(1024).ToDictionary(x => x.Key, x => x.Value);
+        (Defense ??= new() { Offset = new(0, 82) }).Normalize();
+        DefenseOpacity = float.IsFinite(DefenseOpacity) ? Math.Clamp(DefenseOpacity, .1f, 1) : 1;
         (Cc ??= new()).Normalize();
         (Fl ??= new()).Normalize();
         (Wings ??= new()).Normalize();
@@ -270,6 +300,7 @@ public sealed class PvpConfig
         EdgeHold = float.IsFinite(EdgeHold) ? Math.Clamp(EdgeHold, 0, 2) : .3f;
         GlobalSoundGap = float.IsFinite(GlobalSoundGap) ? Math.Clamp(GlobalSoundGap, 0, 10) : .75f;
         RuleSoundGap = float.IsFinite(RuleSoundGap) ? Math.Clamp(RuleSoundGap, 0, 30) : 2;
+        if (!Enum.IsDefined(HighlightStyle)) HighlightStyle = PvpHighlightStyle.Glow;
         if (!Enum.IsDefined(RangeCue)) RangeCue = PvpRangeCue.Off;
         AlertSound ??= new();
         AlertSound.MinInterval = float.IsFinite(AlertSound.MinInterval) ? Math.Clamp(AlertSound.MinInterval, 0, 10) : .5f;
@@ -293,6 +324,7 @@ public sealed class PvpConfig
     internal bool Allows(PvpSkillRule r, PvpMode mode, bool samurai)
     {
         if (mode == PvpMode.None || samurai && r.SamuraiHandled) return false;
+        if (r.DefenseSlot) return true; // Fixed slots are independent of alert presets.
         bool large = mode is PvpMode.Frontline or PvpMode.RivalWings;
         if (!(large ? FlPreset : CcPreset)) return false;
         return Overrides.GetValueOrDefault(r.RuleId, large ? r.DefaultInFl : r.DefaultInCc);

@@ -46,7 +46,8 @@ public sealed unsafe partial class TriggerEngine
     private bool pvpError, pvpNeedsPlayers;
     internal PvpMode CurrentPvpMode { get; private set; }
     internal float SamuraiDistance { get; private set; }
-    internal IReadOnlyList<PvpView> PvpRings => pvpTracker.Rings;
+    internal PvpDefenseBar? PvpDefense => pvpTracker.Defense;
+    internal IReadOnlyList<PvpView> PvpHighlights => pvpTracker.Highlights;
     internal IReadOnlyList<(PvpView View, PvpSeverity Severity)> PvpAlerts => pvpTracker.Alerts;
     internal bool PlayPvpCue(SoundConfig cue, bool preempt) => sound.TryAlert(cue, Now, preempt);
 #if AURAHUD_ADMIN
@@ -81,8 +82,8 @@ public sealed unsafe partial class TriggerEngine
             SamuraiDistance = float.PositiveInfinity;
 #if AURAHUD_ADMIN
             DenPreviewWorld = null;
-            if (LocalAccess.Active && !loading && pvp && den && self != null)
-                DenPreviewWorld = PvpWorld.From(self.Position, self.HitboxRadius, self.Position, self.HitboxRadius);
+            if (LocalAccess.Active && !loading && pvp && den && self != null && self.Address != 0)
+                DenPreviewWorld = PvpWorld.From(self.Position, self.HitboxRadius, self.Position, self.HitboxRadius, ((NativeActor*)self.Address)->Height);
 #endif
             if (pvpContext != (area, pvp, den))
             {
@@ -106,7 +107,7 @@ public sealed unsafe partial class TriggerEngine
                 any = true;
                 if ((r.Scope == PvpScope.Nearby && (cfg.Pvp.NearbyLimit > 0 || r.AlertSeverity.HasValue ||
                     r.ThreatRange != null && cfg.Pvp.RingLimit > 0)) ||
-                    (r.ObserveType & PvpObserve.IncomingEffect) != 0)
+                    !r.DefenseSlot && (r.ObserveType & PvpObserve.IncomingEffect) != 0)
                 {
                     pvpNeedsPlayers = true;
                     break;
@@ -158,7 +159,7 @@ public sealed unsafe partial class TriggerEngine
                 bool target = selected == id;
                 var position = actor.Position;
                 float distance = Vector3.DistanceSquared(origin, position);
-                var world = PvpWorld.From(origin, self.HitboxRadius, position, actor.HitboxRadius);
+                var world = PvpWorld.From(origin, self.HitboxRadius, position, actor.HitboxRadius, ((NativeActor*)actor.Address)->Height);
                 PvpObserve observe = 0;
                 foreach (var r in rules)
                 {
@@ -196,6 +197,7 @@ public sealed unsafe partial class TriggerEngine
                 }
             }
 
+            // The selected enemy is a recipient too, including for self-only Guard and Purify.
             // Resolve sources only after every actor has been classified, regardless of iteration order.
             if (incoming)
                 foreach (var actor in recipients)
@@ -206,7 +208,7 @@ public sealed unsafe partial class TriggerEngine
                         if (hit.GlobalSequence == 0 || hit.Target.ObjectId != recipient ||
                             !pvpSources.TryGetValue(hit.Source.ObjectId, out uint job)) continue;
                         ObservePvpAction(hit.Source.ObjectId, job, PvpObserve.IncomingEffect, (ActionType)hit.ActionType,
-                            hit.ActionId, hit.SpellId, hit.GlobalSequence, lastPvpRecipients.Contains(recipient));
+                            hit.ActionId, hit.SpellId, hit.GlobalSequence, lastPvpRecipients.Contains(recipient), recipient);
                     }
                 }
             (lastPvpRecipients, pvpRecipients) = (pvpRecipients, lastPvpRecipients);
@@ -220,11 +222,11 @@ public sealed unsafe partial class TriggerEngine
     }
 
     private void ObservePvpAction(uint source, uint job, PvpObserve type, ActionType actionType,
-        uint action, uint spell, uint sequence, bool continuous)
+        uint action, uint spell, uint sequence, bool continuous, uint recipient = 0)
     {
         if (sequence == 0) return;
-        if (spell != 0) pvpTracker.Observe(source, job, type, spell, 0, sequence, continuous);
+        if (spell != 0) pvpTracker.Observe(source, job, type, spell, 0, sequence, continuous, recipient);
         if (action != spell && actionType is ActionType.Action or ActionType.PvPAction)
-            pvpTracker.Observe(source, job, type, action, 0, sequence, continuous);
+            pvpTracker.Observe(source, job, type, action, 0, sequence, continuous, recipient);
     }
 }

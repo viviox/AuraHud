@@ -5,12 +5,14 @@ namespace AuraHud;
 internal enum PvpLbState { Unknown, ConfirmedUnavailable, ConfirmedReady }
 
 internal readonly record struct PvpWorld(Vector3 Position, float HitboxRadius, float Distance,
-    float HeightDelta, float SelfHitbox)
+    float HeightDelta, float SelfHitbox, Vector3 Head = default)
 {
-    internal static PvpWorld From(Vector3 self, float selfRadius, Vector3 enemy, float enemyRadius)
+    internal static PvpWorld From(Vector3 self, float selfRadius, Vector3 enemy, float enemyRadius, float height = 0)
     {
         var d = enemy - self;
-        return new(enemy, enemyRadius, MathF.Sqrt(d.X * d.X + d.Z * d.Z), Math.Abs(d.Y), selfRadius);
+        // Visual fallback only. Body height never enters the skill distance check.
+        var head = enemy + Vector3.UnitY * (float.IsFinite(height) && height > 0 ? height : 1.8f);
+        return new(enemy, enemyRadius, MathF.Sqrt(d.X * d.X + d.Z * d.Z), Math.Abs(d.Y), selfRadius, head);
     }
 
     internal bool InRange(ThreatRangeSpec spec, PvpLbState lb, PvpConfig settings, out float radius)
@@ -37,22 +39,36 @@ internal readonly record struct PvpWorld(Vector3 Position, float HitboxRadius, f
     }
 }
 
-// A missing vertex breaks BOTH adjacent edges, including the seam at vertex zero.
-internal static class PvpRingSegments
+internal static class PvpProjection
 {
     internal static bool Visible(bool projected, Vector2 point, Vector2 origin, Vector2 size) =>
         projected && float.IsFinite(point.X) && float.IsFinite(point.Y) &&
         point.X >= origin.X && point.Y >= origin.Y && point.X <= origin.X + size.X && point.Y <= origin.Y + size.Y;
 
-    internal static bool Connect(Vector2? a, Vector2? b, Vector2 size) =>
-        a.HasValue && b.HasValue && Math.Abs(a.Value.X - b.Value.X) < size.X / 2 &&
-        Math.Abs(a.Value.Y - b.Value.Y) < size.Y / 2;
+    internal static bool ValidBody(Vector2 head, Vector2 feet, Vector2 size)
+    {
+        float height = feet.Y - head.Y;
+        return height >= 3 && height < size.Y * .95f && Math.Abs(feet.X - head.X) <= height * .5f;
+    }
 }
+
+internal readonly record struct PvpDefenseSlot(PvpState State, int Seconds)
+{
+    internal string Format(string active, string unknown) => State switch
+    {
+        PvpState.Active when Seconds > 0 => $"{active} {Seconds}s",
+        PvpState.Estimated when Seconds > 0 => $"≈CD {Seconds}s",
+        _ => unknown,
+    };
+}
+
+internal readonly record struct PvpDefenseBar(uint Entity, uint Job, string Name,
+    PvpDefenseSlot Guard = default, PvpDefenseSlot Purify = default);
 
 internal enum PvpState { Unknown, Estimated, Casting, Active }
 internal readonly record struct PvpView(uint Entity, string Name, PvpSkillRule Rule, PvpState State,
     int Seconds, int Recharging, PvpWorld World = default, PvpLbState Lb = PvpLbState.Unknown,
-    float Radius = 0, bool IsTarget = false, bool Recent = false);
+    bool IsTarget = false, bool Recent = false);
 
 // Only value identifiers are retained. Refresh even an unchanged relationship for duels.
 internal readonly record struct PvpIdentity(uint Job, ulong ObjectId, uint Flags);
@@ -112,12 +128,13 @@ internal sealed class PvpTracker(PvpSkillData skills)
     private readonly Dictionary<(uint Entity, string RuleId), Entry> entries = new();
     private readonly List<PvpView> nearby = new();
     public IReadOnlyList<PvpView> Nearby => nearby;
-    private readonly List<PvpView> rings = new();
+    private readonly List<PvpView> highlights = new();
     private readonly List<(PvpView View, PvpSeverity Severity)> alerts = new();
     private readonly HashSet<uint> observedLbCooldown = new();
-    public IReadOnlyList<PvpView> Rings => rings;
+    public IReadOnlyList<PvpView> Highlights => highlights;
     public IReadOnlyList<(PvpView View, PvpSeverity Severity)> Alerts => alerts;
     private const float AlertSeconds = 1.5f; // on-screen pulse duration, unrelated to action timing
+    public PvpDefenseBar? Defense { get; private set; }
     public PvpView? Target { get; private set; }
     private long frame;
     private float now;
@@ -125,10 +142,11 @@ internal sealed class PvpTracker(PvpSkillData skills)
 
     public void Clear()
     {
+        Defense = null;
         Target = null;
         nearby.Clear();
         alerts.Clear();
-        rings.Clear();
+        highlights.Clear();
         observedLbCooldown.Clear();
         entries.Clear();
     }
@@ -138,10 +156,11 @@ internal sealed class PvpTracker(PvpSkillData skills)
         frame++;
         now = time;
         selected = target;
+        Defense = null;
         Target = null;
         nearby.Clear();
         alerts.Clear();
-        rings.Clear();
+        highlights.Clear();
         observedLbCooldown.Clear();
     }
 
@@ -168,19 +187,22 @@ internal sealed class PvpTracker(PvpSkillData skills)
     }
 
     public void Observe(uint entity, uint job, PvpObserve type, uint id, float remaining = 0,
-        uint sequence = 0, bool continuousRecipient = true)
+        uint sequence = 0, bool continuousRecipient = true, uint recipient = 0)
     {
         if (id == 0) return;
         foreach (var r in skills.Match(job, type, id))
         {
+            if (r.DefenseSlot && type == PvpObserve.IncomingEffect && recipient != entity) continue;
             if (!entries.TryGetValue((entity, r.RuleId), out var e) || e.Frame != frame) continue;
             if (type == PvpObserve.Status)
             {
                 e.Active = true;
                 e.StatusLeft = Math.Max(e.StatusLeft, remaining);
-                // Mixed rules use the confirmed action only, never both the hit and its buff.
+                // A rising verified Purify status can recover a missed self response.
+                // Never restart a running estimate for the same buff or infer use on first sight.
                 if (e.Continuous && !e.WasActive &&
-                    (r.ObserveType & (PvpObserve.ActionResponse | PvpObserve.IncomingEffect)) == 0)
+                    ((r.ObserveType & (PvpObserve.ActionResponse | PvpObserve.IncomingEffect)) == 0 ||
+                     r.DefenseSlot && e.Recharging == 0))
                     e.Spend(now);
             }
             else if (type == PvpObserve.Cast)
@@ -230,9 +252,10 @@ internal sealed class PvpTracker(PvpSkillData skills)
         gauge != PvpLbState.Unknown ? gauge :
         observedCooldown ? PvpLbState.ConfirmedUnavailable : PvpLbState.Unknown;
 
-    private static int CompareRing(PvpView a, PvpView b)
+    private static int CompareHighlight(PvpView a, PvpView b)
     {
         int c = b.Rule.Priority.CompareTo(a.Rule.Priority);
+        if (c == 0) c = b.IsTarget.CompareTo(a.IsTarget);
         if (c == 0) c = a.World.Distance.CompareTo(b.World.Distance);
         if (c == 0) c = a.Entity.CompareTo(b.Entity);
         return c != 0 ? c : string.CompareOrdinal(a.Rule.RuleId, b.Rule.RuleId);
@@ -240,22 +263,20 @@ internal sealed class PvpTracker(PvpSkillData skills)
 
     private void CollectThreat(Entry e, PvpView view, PvpConfig c)
     {
-        // An actual cast/use is a separate observation from the optional range entry cue.
-        if (view.Rule.AlertSeverity is { } severity &&
+        if (view.Rule.ThreatRange == null && view.Rule.AlertSeverity is { } severity &&
             (e.Active || e.Casting || e.LastUse is float used && now - used < AlertSeconds))
             alerts.Add((view, severity));
         if (view.Rule.ThreatRange is { } spec)
         {
-            if (c.RingLimit <= 0 || e.World is not { } world || !world.InRange(spec, view.Lb, c, out float radius))
+            if (c.RingLimit <= 0 || e.World is not { } world || !world.InRange(spec, view.Lb, c, out _))
             {
                 e.EnteredRange = null;
                 return;
             }
             e.EnteredRange ??= now;
-            view = view with { Radius = radius };
-            InsertBest(rings, view, c.RingLimit, CompareRing);
+            InsertBest(highlights, view, c.RingLimit, CompareHighlight);
             var cue = spec.EntryCue ?? c.RangeCue;
-            if (cue != PvpRangeCue.Off && now - e.EnteredRange.Value < AlertSeconds)
+            if (c.EnterRangeAlert && now - e.EnteredRange.Value < AlertSeconds)
                 alerts.Add((view, cue == PvpRangeCue.High ? PvpSeverity.Critical : PvpSeverity.Warning));
         }
     }
@@ -301,6 +322,16 @@ internal sealed class PvpTracker(PvpSkillData skills)
                 float.IsFinite(seconds) ? (int)MathF.Ceiling(seconds) : 0, e.Recharging,
                 e.World.GetValueOrDefault(), lb, IsTarget: key.Entity == selected,
                 Recent: e.LastUse is float at && now - at < AlertSeconds);
+            if (e.Rule.DefenseSlot)
+            {
+                if (view.IsTarget)
+                {
+                    var bar = Defense ?? new PvpDefenseBar(key.Entity, e.Rule.JobId, e.Name);
+                    var slot = new PvpDefenseSlot(state, view.Seconds);
+                    Defense = e.Rule.RuleId == "adv.guard" ? bar with { Guard = slot } : bar with { Purify = slot };
+                }
+                continue;
+            }
             if (settings != null) CollectThreat(e, view, settings);
             if (!e.Listed) continue;
             if (key.Entity == selected)

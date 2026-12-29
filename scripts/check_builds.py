@@ -22,10 +22,11 @@ for method in ('RaidReplay','DrawVersion','CancelPlannerExport','get_PvpExportPa
     marker = method.encode() + b'\0'
     assert marker in tools and marker not in player, method
 for label in ('主城模拟','模拟压掉','实时诊断','自检职业量谱成员','导出排轴技能字典','模拟时忽略职业过滤','local-access.hash',
-              'pvp-skills.json','导出 PvP 技能与状态','规则预览与客户端数据','测试黄圈','测试半径（星码）'):
+              'pvp-skills.json','导出 PvP 技能与状态','规则预览与客户端数据','预览 HUD 6 秒','在狼狱停船场可预览自身人物高亮'):
     marker = label.encode('utf-16-le')
     assert marker in tools and marker not in player, label
-for name in ('PlannerAction','DrawCalloutImport','DrawRaidLog','DrawPvpSettings','SamplePvp','DrawPvp','DrawCoordinatedAlerts','DrawRing'):
+for name in ('PlannerAction','DrawCalloutImport','DrawRaidLog','DrawPvpSettings','SamplePvp','DrawPvp','DrawCoordinatedAlerts','DrawHighlight','DrawDefenseBar'):
     assert all(name.encode()+b'\0' in x for x in (player,tools)), name
+assert all(b'DrawRing\0' not in x for x in (player,tools))
 assert 'HelpMessage = LocalAccess.Help' in source
 print('PASS player/maintenance binary separation, runtime guards and everyday features')

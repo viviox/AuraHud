@@ -16,7 +16,10 @@ internal readonly record struct PvpAlert(string RuleId, uint EntityId, PvpSeveri
     }
 }
 
-internal readonly record struct PvpAlertLine(PvpAlert Alert, int Count);
+internal readonly record struct PvpAlertLine(PvpAlert Alert, int Count)
+{
+    internal string Label => Count == 1 ? Alert.Text! : $"{Alert.Text} ×{Count}";
+}
 
 // Resolve once per draw. Keep entry times separate from the current distances and label text.
 // A rejected sound is never queued for later playback.

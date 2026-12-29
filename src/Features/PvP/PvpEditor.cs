@@ -164,10 +164,15 @@ public sealed partial class ConfigWindow
             ImGui.TextWrapped(Loc.T("pvp.defaultsHint"));
             foreach (var group in pvpGroups)
             {
-                string job = JobData.Find(group.Key)?.Name ?? Loc.T("pvp.common");
+                string job = group.Key == 0 ? Loc.T("pvp.common") : PvpJobNames.Short(group.Key, Loc.Current == UiLanguage.ZhCN);
                 if (!ImGui.TreeNode(job + "##pvpJob" + group.Key)) continue;
                 foreach (var r in group)
                 {
+                    if (r.DefenseSlot)
+                    {
+                        ImGui.TextDisabled($"{RuleLabel(r)} · {Loc.T("pvp.defense")}");
+                        continue;
+                    }
                     ImGui.PushID(r.RuleId);
                     bool manual = c.Overrides.TryGetValue(r.RuleId, out bool value);
                     string choice = Loc.T(!manual ? "pvp.default" : value ? "pvp.on" : "pvp.off");
@@ -201,15 +206,26 @@ public sealed partial class ConfigWindow
             DrawSoundTab(c.AlertSound, samurai: true);
             c.NormalizeAlerts();
         }
-        if (ImGui.CollapsingHeader(Loc.T("pvp.rings") + "##rings"))
+        if (ImGui.CollapsingHeader(Loc.T("pvp.defense") + "##defense"))
         {
-            dirty |= ImGui.SliderInt(Loc.T("pvp.ringLimit") + "##ringLimit", ref c.RingLimit, 0, 12);
+            ImGui.TextWrapped(Loc.T("pvp.defenseHint"));
+            Drag2(Loc.T("pvp.offset") + "##defenseOffset", ref c.Defense.Offset);
+            Slider(Loc.T("pvp.size") + "##defenseFont", ref c.Defense.FontSize, 12, 36, "%.0f px");
+            Slider(Loc.T("pvp.opacity") + "##defenseOpacity", ref c.DefenseOpacity, .1f, 1, "%.2f");
+            c.Defense.Normalize();
+            c.DefenseOpacity = Math.Clamp(c.DefenseOpacity, .1f, 1);
+        }
+        if (ImGui.CollapsingHeader(Loc.T("pvp.range") + "##range"))
+        {
+            EnumCombo(Loc.T("pvp.highlight") + "##highlight", ref c.HighlightStyle);
+            dirty |= ImGui.SliderInt(Loc.T("pvp.highlightLimit") + "##ringLimit", ref c.RingLimit, 0, 12);
             Check(Loc.T("pvp.dash") + "##includeDash", ref c.IncludeDash);
             Check(Loc.T("pvp.unknown") + "##lbUnknown", ref c.ShowWhenLbUnknown);
             ImGui.TextWrapped(Loc.T("pvp.gauge"));
             dirty |= ImGui.SliderInt(Loc.T("pvp.lbPercent") + "##lbPercent", ref c.LbEstimatePercent, 0, 100);
             ImGui.TextWrapped(Loc.T("pvp.dancerRange"));
-            EnumCombo(Loc.T("pvp.cue") + "##entryCue", ref c.RangeCue);
+            Check(Loc.T("pvp.enter") + "##entryText", ref c.EnterRangeAlert);
+            if (c.EnterRangeAlert) EnumCombo(Loc.T("pvp.cue") + "##entryCue", ref c.RangeCue);
             c.NormalizeAlerts();
         }
         if (ImGui.CollapsingHeader(Loc.T("pvp.layout") + "##layout"))
@@ -228,8 +244,6 @@ public sealed partial class ConfigWindow
     }
 
 #if AURAHUD_ADMIN
-    private float testRadius;
-    private PvpRingStyle testStyle;
     private string statusKeyword = "";
     private Task<(int Actions, int Statuses)>? pvpExport;
 
@@ -238,9 +252,7 @@ public sealed partial class ConfigWindow
         if (!LocalAccess.Active) return;
         EnumCombo(Loc.T("pvp.previewMode") + "##mode", ref c.ModeOverride);
         ImGui.TextWrapped(Loc.T("pvp.testHint"));
-        ImGui.InputFloat(Loc.T("pvp.testRadius") + "##radius", ref testRadius);
-        EnumCombo(Loc.T("pvp.testRing") + "##style", ref testStyle);
-        if (ImGui.Button(Loc.T("pvp.preview") + "##preview")) overlay.PreviewPvp(true, testRadius, testStyle);
+        if (ImGui.Button(Loc.T("pvp.preview") + "##preview")) overlay.PreviewPvp(true);
         ImGui.SameLine();
         if (ImGui.Button(Loc.T("sam.stop") + "##stop")) overlay.PreviewPvp(false);
         ImGui.TextWrapped(Loc.T("pvp.tableHint"));
@@ -255,8 +267,9 @@ public sealed partial class ConfigWindow
             {
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGui.TextUnformatted($"{JobData.Find(r.JobId)?.Abbr ?? Loc.T("pvp.common")} · {RuleLabel(r)}");
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip($"{r.RuleId} · {r.Scope} · {r.Priority}\nActionId {r.ActionIds[0]}");
+                string job = r.JobId == 0 ? Loc.T("pvp.common") : PvpJobNames.Short(r.JobId, Loc.Current == UiLanguage.ZhCN);
+                ImGui.TextUnformatted($"{job} · {RuleLabel(r)}");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip($"{(Loc.Current == UiLanguage.ZhCN ? job : r.RuleId)} · {r.Scope} · {r.Priority}\nActionId {r.ActionIds[0]}");
                 ImGui.TableNextColumn();
                 ImGui.TextUnformatted(r.ObserveType.ToString());
                 ImGui.TableNextColumn();

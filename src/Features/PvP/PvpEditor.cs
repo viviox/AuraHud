@@ -12,6 +12,11 @@ public sealed partial class ConfigWindow
             DrawSamuraiEditor(cfg.Samurai);
             ImGui.EndTabItem();
         }
+        if (ImGui.BeginTabItem(Loc.T("pvp.jobs") + "##allJobs"))
+        {
+            DrawPvpSettings(cfg.Pvp);
+            ImGui.EndTabItem();
+        }
         ImGui.EndTabBar();
     }
 
@@ -125,6 +130,130 @@ public sealed partial class ConfigWindow
         else ImGui.TextUnformatted(Loc.T("sam.noTag"));
         ImGui.TextUnformatted(Loc.T("sam.sheets"));
         ImGui.TextUnformatted(data.SamuraiSheetRows());
+    }
+#endif
+
+    private PvpMode editLayout = PvpMode.CrystallineConflict;
+
+    private void DrawPvpSettings(PvpConfig c)
+    {
+        ImGui.PushID("pvpJobs");
+        Check(Loc.T("pvp.enable") + "##enable", ref c.Enabled);
+        ImGui.TextDisabled(Loc.TF("pvp.detected", Loc.Enum(engine.CurrentPvpMode)));
+        if (PvpSkillData.BuiltIn.Rules.Length == 0) ImGui.TextWrapped(Loc.T("pvp.empty"));
+        if (ImGui.CollapsingHeader(Loc.T("pvp.presets") + "##presets", ImGuiTreeNodeFlags.DefaultOpen))
+        {
+            Check(Loc.T("pvp.cc") + "##cc", ref c.CcPreset);
+            Check(Loc.T("pvp.fl") + "##fl", ref c.FlPreset);
+            if (ImGui.SliderInt(Loc.T("pvp.limit") + "##rows", ref c.NearbyLimit, 0, PvpConfig.MaxRows))
+            {
+                c.NearbyLimit = Math.Clamp(c.NearbyLimit, 0, PvpConfig.MaxRows);
+                dirty = true;
+            }
+            if (Slider(Loc.T("pvp.distance") + "##distance", ref c.NearbyDistance, 1, 100, "%.0f"))
+                c.NearbyDistance = Math.Clamp(c.NearbyDistance, 1, 100);
+            foreach (var r in PvpSkillData.BuiltIn.Rules)
+            {
+                ImGui.PushID(r.RuleId);
+                bool manual = c.Overrides.TryGetValue(r.RuleId, out bool value);
+                string choice = Loc.T(!manual ? "pvp.default" : value ? "pvp.on" : "pvp.off");
+                if (ImGui.BeginCombo(r.RuleId + "##override", choice))
+                {
+                    if (ImGui.Selectable(Loc.T("pvp.default") + "##auto", !manual)) dirty |= c.Overrides.Remove(r.RuleId);
+                    if (ImGui.Selectable(Loc.T("pvp.on") + "##on", manual && value)) { c.Overrides[r.RuleId] = true; dirty = true; }
+                    if (ImGui.Selectable(Loc.T("pvp.off") + "##off", manual && !value)) { c.Overrides[r.RuleId] = false; dirty = true; }
+                    ImGui.EndCombo();
+                }
+                ImGui.PopID();
+            }
+        }
+        if (ImGui.CollapsingHeader(Loc.T("pvp.alerts") + "##alerts"))
+        {
+            ImGui.TextWrapped(Loc.T("pvp.style"));
+            dirty |= ImGui.SliderInt(Loc.T("pvp.lines") + "##lines", ref c.CenterLines, 1, 5);
+            Check(Loc.T("pvp.up") + "##stackUp", ref c.StackUp);
+            Slider(Loc.T("pvp.hold") + "##hold", ref c.EdgeHold, 0, 2, "%.2f s");
+            Slider(Loc.T("pvp.globalGap") + "##globalGap", ref c.GlobalSoundGap, 0, 10, "%.2f s");
+            Slider(Loc.T("pvp.ruleGap") + "##ruleGap", ref c.RuleSoundGap, 0, 30, "%.1f s");
+            ImGui.TextUnformatted(Loc.T("pvp.sound"));
+            DrawSoundTab(c.AlertSound, samurai: true);
+            c.NormalizeAlerts();
+        }
+        if (ImGui.CollapsingHeader(Loc.T("pvp.rings") + "##rings"))
+        {
+            dirty |= ImGui.SliderInt(Loc.T("pvp.ringLimit") + "##ringLimit", ref c.RingLimit, 0, 12);
+            Check(Loc.T("pvp.dash") + "##includeDash", ref c.IncludeDash);
+            Check(Loc.T("pvp.unknown") + "##lbUnknown", ref c.ShowWhenLbUnknown);
+            ImGui.TextWrapped(Loc.T("pvp.gauge"));
+            EnumCombo(Loc.T("pvp.cue") + "##entryCue", ref c.RangeCue);
+            c.NormalizeAlerts();
+        }
+        if (ImGui.CollapsingHeader(Loc.T("pvp.layout") + "##layout"))
+        {
+            EnumCombo(Loc.T("pvp.mode") + "##layoutMode", ref editLayout, m => m != PvpMode.None);
+            var hud = c.Layout(editLayout);
+            Drag2(Loc.T("pvp.offset") + "##offset", ref hud.Offset);
+            Slider(Loc.T("pvp.size") + "##font", ref hud.FontSize, 12, 36, "%.0f px");
+            hud.Normalize();
+        }
+#if AURAHUD_ADMIN
+        if (LocalAccess.Active && ImGui.CollapsingHeader(Loc.T("pvp.tools") + "##tools"))
+            DrawPvpTools(c);
+#endif
+        ImGui.PopID();
+    }
+
+#if AURAHUD_ADMIN
+    private float testRadius;
+    private PvpRingStyle testStyle;
+    private string statusKeyword = "";
+    private Task<(int Actions, int Statuses)>? pvpExport;
+
+    private void DrawPvpTools(PvpConfig c)
+    {
+        if (!LocalAccess.Active) return;
+        EnumCombo(Loc.T("pvp.previewMode") + "##mode", ref c.ModeOverride);
+        var abbr = PvpSkillData.DancerTemplate.JobAbbr;
+        ImGui.TextWrapped(Loc.TF("pvp.template", JobData.FindAbbr(abbr)?.Name ?? abbr));
+        ImGui.TextWrapped(Loc.T("pvp.testHint"));
+        ImGui.InputFloat(Loc.T("pvp.testRadius") + "##radius", ref testRadius);
+        EnumCombo(Loc.T("pvp.testRing") + "##style", ref testStyle);
+        if (ImGui.Button(Loc.T("pvp.preview") + "##preview")) overlay.PreviewPvp(true, testRadius, testStyle);
+        ImGui.SameLine();
+        if (ImGui.Button(Loc.T("sam.stop") + "##stop")) overlay.PreviewPvp(false);
+        ImGui.TextWrapped(Loc.T("pvp.tableHint"));
+        if (ImGui.BeginTable("##rules", 4, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg))
+        {
+            ImGui.TableSetupColumn(Loc.T("pvp.rule"));
+            ImGui.TableSetupColumn(Loc.T("pvp.observe"));
+            ImGui.TableSetupColumn("CC");
+            ImGui.TableSetupColumn("FL");
+            ImGui.TableHeadersRow();
+            foreach (var r in PvpSkillData.BuiltIn.Rules)
+            {
+                ImGui.TableNextRow();
+                ImGui.TableNextColumn();
+                ImGui.TextUnformatted($"{JobData.Find(r.JobId)?.Abbr} · {r.RuleId}");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip($"{r.Category} · {r.Scope} · {r.Priority}\n{r.Notes}");
+                ImGui.TableNextColumn();
+                ImGui.TextUnformatted(r.ObserveType.ToString());
+                ImGui.TableNextColumn();
+                ImGui.TextUnformatted(Loc.T(c.Allows(r, PvpMode.CrystallineConflict, cfg.Samurai.Enabled) ? "pvp.on" : "pvp.off"));
+                ImGui.TableNextColumn();
+                ImGui.TextUnformatted(Loc.T(c.Allows(r, PvpMode.Frontline, cfg.Samurai.Enabled) ? "pvp.on" : "pvp.off"));
+            }
+            ImGui.EndTable();
+        }
+        ImGui.Separator();
+        ImGui.TextWrapped(Loc.T("pvp.exportHint"));
+        ImGui.InputTextWithHint("##keyword", Loc.T("pvp.keyword"), ref statusKeyword, 100);
+        if (pvpExport is { IsCompleted: false }) ImGui.TextUnformatted(Loc.T("raid.building"));
+        else if (ImGui.Button(Loc.T("pvp.export") + "##export"))
+            pvpExport = data.ExportPvpSkills(statusKeyword, clientLanguage().ToString());
+        ImGui.TextWrapped(data.PvpExportPath);
+        if (pvpExport is { IsCompletedSuccessfully: true })
+            ImGui.TextWrapped(Loc.TF("pvp.exportDone", pvpExport.Result.Actions, pvpExport.Result.Statuses));
+        if (pvpExport?.Exception is { } error) ImGui.TextWrapped(error.GetBaseException().Message);
     }
 #endif
 }

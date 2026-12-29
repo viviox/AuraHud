@@ -1,0 +1,241 @@
+using System.Numerics;
+using Dalamud.Bindings.ImGui;
+
+namespace AuraHud;
+
+public sealed partial class OverlayRenderer
+{
+    // One target plus at most ten nearby rows. No game objects and no per-frame timer formatting.
+    private readonly (PvpView View, UiLanguage Language, string Text)[] pvpLabels = new (PvpView, UiLanguage, string)[PvpConfig.MaxRows + 1];
+
+    private readonly PvpAlertArbiter arbiter = new();
+    private readonly (string Text, int Count, string Label)[] centerLabels = new (string, int, string)[5];
+    private readonly Dictionary<string, (UiLanguage Language, string Text)> skillNames = new();
+    private Vector2 stackMin, stackMax;
+    private PvpMode? coordinatedMode;
+
+    private void ResetPvpAlerts()
+    {
+        if (coordinatedMode == null) return;
+        arbiter.Reset();
+        coordinatedMode = null;
+        stackMin = stackMax = default;
+    }
+
+    private string SkillLabel(PvpSkillRule rule)
+    {
+        if (skillNames.TryGetValue(rule.RuleId, out var cached) && cached.Language == Loc.Current)
+            return cached.Text;
+        string skill = rule.ActionIds.Length > 0 ? data.Action(rule.ActionIds[0]).Name :
+            rule.StatusIds.Length > 0 ? data.Status(rule.StatusIds[0]).Name : "";
+        if (skill.Length == 0) skill = rule.RuleId;
+        skillNames[rule.RuleId] = (Loc.Current, skill);
+        return skill;
+    }
+
+    private void DrawCoordinatedAlerts(ImDrawListPtr dl, float t, SamuraiView sam, SoundConfig? cue)
+    {
+        if (coordinatedMode != engine.CurrentPvpMode) ResetPvpAlerts();
+        coordinatedMode = engine.CurrentPvpMode;
+        arbiter.Begin(engine.Now);
+        arbiter.SubmitSamurai(sam, cfg.Samurai, engine.SamuraiDistance,
+            Loc.T(sam.Level == SamuraiLevel.Kuzushi ? "sam.markedText" : sam.Safe ? "sam.overrideText" : "sam.dangerText"), cue);
+        var alerts = engine.PvpAlerts;
+        for (int i = 0; i < alerts.Count; i++)
+        {
+            var (v, severity) = alerts[i];
+            arbiter.Submit(new(v.Rule.RuleId, v.Entity, severity, v.IsTarget, v.World.Distance,
+                SkillLabel(v.Rule), true, cfg.Pvp.AlertSound));
+        }
+        arbiter.Resolve(cfg.Pvp);
+        if (arbiter.Sound?.Sound is { } sound && engine.PlayPvpCue(sound, arbiter.Preempt)) arbiter.Played(cfg.Pvp);
+        if (arbiter.Edge is { } edge)
+            DrawEdges(dl, ImGui.GetMainViewport(), cfg.Samurai, edge.Severity == PvpSeverity.Lethal, t);
+        DrawCenterStack(dl, arbiter.Lines);
+    }
+
+    private void DrawCenterStack(ImDrawListPtr dl, IReadOnlyList<PvpAlertLine> lines)
+    {
+        stackMin = stackMax = default;
+        if (lines.Count == 0) return;
+        var vp = ImGui.GetMainViewport();
+        var s = cfg.Samurai;
+        var anchor = vp.Pos + vp.Size / 2;
+        if (float.IsFinite(s.WarningOffset.X) && float.IsFinite(s.WarningOffset.Y)) anchor += s.WarningOffset;
+        float main = Math.Min(Math.Clamp(s.WarningSize, 16, 80), vp.Size.Y / (lines.Count * 1.15f));
+        float secondary = main * .78f, step = secondary + main * .13f;
+        float extra = (lines.Count - 1) * step;
+        float top = vp.Pos.Y + main / 2 + (cfg.Pvp.StackUp ? extra : 0);
+        anchor.Y = Math.Clamp(anchor.Y, top, Math.Max(top, vp.Pos.Y + vp.Size.Y - main / 2 - (cfg.Pvp.StackUp ? 0 : extra)));
+        float alpha = Math.Clamp(s.Opacity, .1f, 1);
+        for (int i = 0; i < lines.Count; i++)
+        {
+            var (a, count) = lines[i];
+            ref var cached = ref centerLabels[i];
+            if (cached.Text != a.Text || cached.Count != count)
+                cached = (a.Text!, count, count == 1 ? a.Text! : $"{a.Text} ×{count}");
+            var label = cached.Label;
+            float font = i == 0 ? main : secondary;
+            font = Math.Min(font, font * vp.Size.X * .93f / Math.Max(1, Measure(label, font).X));
+            var size = Measure(label, font);
+            var pos = anchor - size / 2;
+            pos.X = Math.Clamp(pos.X, vp.Pos.X, vp.Pos.X + Math.Max(0, vp.Size.X - size.X));
+            pos.Y += (cfg.Pvp.StackUp ? -1 : 1) * i * step;
+            stackMin = i == 0 ? pos : Vector2.Min(stackMin, pos);
+            stackMax = i == 0 ? pos + size : Vector2.Max(stackMax, pos + size);
+            var color = a.Severity >= PvpSeverity.Critical ? new Vector4(1, .23f, .22f, 1) : new Vector4(1, .85f, .28f, 1);
+            dl.AddText(ImGui.GetFont(), font, pos + new Vector2(2), U32(new(0, 0, 0, .95f), alpha), label);
+            dl.AddText(ImGui.GetFont(), font, pos, U32(color, alpha), label);
+        }
+    }
+
+    private Vector2 AvoidCenterStack(Vector2 min, Vector2 size, ImGuiViewportPtr vp)
+    {
+        if (stackMax == stackMin || min.X >= stackMax.X || min.X + size.X <= stackMin.X ||
+            min.Y >= stackMax.Y || min.Y + size.Y <= stackMin.Y) return min;
+        float below = stackMax.Y + 5, above = stackMin.Y - size.Y - 5;
+        min.Y = below + size.Y <= vp.Pos.Y + vp.Size.Y ? below : Math.Max(vp.Pos.Y, above);
+        return min;
+    }
+
+    private const int RingSides = 48;
+    private static readonly Vector2[] circle = Enumerable.Range(0, RingSides)
+        .Select(i =>
+        {
+            var (sin, cos) = MathF.SinCos(i * MathF.Tau / RingSides);
+            return new Vector2(cos, sin);
+        }).ToArray();
+    private readonly Vector2?[] projected = new Vector2?[RingSides];
+
+    private bool Project(Vector3 pos, ImGuiViewportPtr vp, out Vector2 point)
+    {
+        point = default;
+        if (!float.IsFinite(pos.X) || !float.IsFinite(pos.Y) || !float.IsFinite(pos.Z)) return false;
+        bool front = gameGui.WorldToScreen(pos, out point, out bool inView);
+        return PvpRingSegments.Visible(front && inView, point, vp.Pos, vp.Size);
+    }
+
+    private void DrawRing(ImDrawListPtr dl, PvpWorld world, float radius, ThreatRangeSpec spec, string? label)
+    {
+        var vp = ImGui.GetMainViewport();
+        uint color = U32(spec.RingColor);
+        var waist = world.Position + Vector3.UnitY * world.HitboxRadius * 2;
+        void Loop(Vector3 center, float ringRadius, float thickness)
+        {
+            for (int i = 0; i < RingSides; i++)
+            {
+                var offset = circle[i] * ringRadius;
+                projected[i] = Project(center + new Vector3(offset.X, 0, offset.Y), vp, out var pt) ? pt : null;
+            }
+            for (int i = 0; i < RingSides; i++)
+            {
+                var a = projected[i];
+                var b = projected[(i + 1) % RingSides];
+                if (PvpRingSegments.Connect(a, b, vp.Size))
+                    dl.AddLine(a.GetValueOrDefault(), b.GetValueOrDefault(), color, thickness);
+            }
+        }
+        Loop(world.Position, radius, 2.5f);
+        if (spec.RingStyle == PvpRingStyle.GroundAndWaist && world.HitboxRadius > 0) Loop(waist, world.HitboxRadius, 1);
+        if (spec.ShowLabel && label != null && Project(waist, vp, out var pos))
+            dl.AddText(pos - ImGui.CalcTextSize(label) / 2, color, label);
+    }
+
+#if AURAHUD_ADMIN
+    private float pvpPreviewUntil;
+    private readonly PvpAlertArbiter demoAlerts = new();
+    private float demoRadius;
+    private ThreatRangeSpec demoRing = new();
+    private (UiLanguage Language, PvpMode Mode, string? Label) demoLabel;
+    internal void PreviewPvp(bool start, float radius = 0, PvpRingStyle style = PvpRingStyle.Ground)
+    {
+        if (!LocalAccess.Active) return;
+        demoRadius = float.IsFinite(radius) && radius > 0 ? radius : 0;
+        demoRing = new() { RingStyle = style, ShowLabel = true };
+        pvpPreviewUntil = start ? engine.Now + 6 : 0;
+    }
+    internal void StopPvpPreview() => pvpPreviewUntil = 0;
+#endif
+
+    private void DrawPvp()
+    {
+        var mode = engine.CurrentPvpMode;
+        var settings = cfg.Pvp;
+#if AURAHUD_ADMIN
+        if (LocalAccess.Active && engine.Now < pvpPreviewUntil)
+        {
+            mode = settings.Preview(mode);
+            var layout = settings.Layout(mode);
+            var preview = ImGui.GetForegroundDrawList();
+            if (demoRadius > 0 && engine.DenPreviewWorld is { } world)
+                DrawRing(preview, world, demoRadius, demoRing, Loc.T("pvp.testRing"));
+            if (!SamuraiPreviewing && arbiter.Edge == null && arbiter.Lines.Count == 0)
+            {
+                demoAlerts.Begin(engine.Now);
+                demoAlerts.Submit(new("demo.target", 1, PvpSeverity.Critical, true, 0, Loc.T("pvp.testMain"), false, null));
+                for (uint id = 2; id <= 3; id++)
+                    demoAlerts.Submit(new("demo.other", id, PvpSeverity.Warning, false, 0, Loc.T("pvp.testSub"), false, null));
+                demoAlerts.Resolve(settings);
+                DrawCenterStack(preview, demoAlerts.Lines);
+            }
+            if (demoLabel.Label == null || demoLabel.Language != Loc.Current || demoLabel.Mode != mode)
+                demoLabel = (Loc.Current, mode, Loc.TF("pvp.sample", Loc.Enum(mode)));
+            int previewRows = settings.NearbyLimit > 0 ? 1 : 0;
+            PvpLine(preview, layout, 0, previewRows, demoLabel.Label, PvpState.Active);
+            if (settings.NearbyLimit > 0) PvpLine(preview, layout, 1, previewRows, Loc.T("pvp.sampleNearby"), PvpState.Casting);
+            return;
+        }
+#endif
+        if (!cfg.Enabled || !settings.Enabled || mode == PvpMode.None || cfg.Unlocked) return;
+        var dl = ImGui.GetBackgroundDrawList();
+        var rings = engine.PvpRings;
+        for (int i = 0; i < Math.Min(settings.RingLimit, rings.Count); i++)
+        {
+            var v = rings[i];
+            if (v.Rule.ThreatRange is { } spec)
+                DrawRing(dl, v.World, v.Radius, spec, spec.ShowLabel ? SkillLabel(v.Rule) : null);
+        }
+        var hud = settings.Layout(mode);
+        var nearby = engine.PvpNearby;
+        int rows = Math.Min(settings.NearbyLimit, nearby.Count);
+        if (engine.PvpTarget is { } target) PvpLine(dl, hud, 0, rows, PvpText(target, 0), target.State);
+        for (int i = 0; i < rows; i++)
+            PvpLine(dl, hud, i + 1, rows, PvpText(nearby[i], i + 1), nearby[i].State);
+    }
+
+    private string PvpText(PvpView v, int slot)
+    {
+        v = v with { World = default, Lb = default, Radius = 0 };
+        ref var cached = ref pvpLabels[slot];
+        if (cached.View == v && cached.Language == Loc.Current) return cached.Text;
+        var rule = v.Rule;
+        string skill = SkillLabel(rule);
+        string who = slot == 0 ? Loc.T("pvp.target") : v.Name;
+        string time = v.Seconds > 0 ? $" {v.Seconds}s" : "";
+        string charges = rule.Charges > 1 && v.Recharging > 0
+            ? Loc.TF("pvp.recharging", v.Recharging, rule.Charges) : "";
+        cached = (v, Loc.Current, $"{who} · {JobData.Find(rule.JobId)?.Abbr}  {skill}  {Loc.Enum(v.State)}{time}{charges}");
+        return cached.Text;
+    }
+
+    private static void PvpLine(ImDrawListPtr dl, PvpLayout hud, int row, int rows, string label, PvpState state)
+    {
+        var vp = ImGui.GetMainViewport();
+        float font = row == 0 ? hud.FontSize : hud.FontSize * .88f;
+        font = Math.Min(font, font * vp.Size.X * .92f / Math.Max(1, Measure(label, font).X));
+        var size = Measure(label, font) + new Vector2(18, 8);
+        // Clamp the stack together so rows do not pile up at the bottom of the viewport.
+        float step = hud.FontSize + 12;
+        var center = vp.Pos + vp.Size / 2 + hud.Offset;
+        float top = vp.Pos.Y + step / 2;
+        center.Y = Math.Clamp(center.Y, top, Math.Max(top, vp.Pos.Y + vp.Size.Y - (rows + .5f) * step)) + row * step;
+        var min = Vector2.Clamp(center - size / 2, vp.Pos, vp.Pos + Vector2.Max(Vector2.Zero, vp.Size - size));
+        uint color = state switch
+        {
+            PvpState.Active => 0xFF8888FF, PvpState.Casting => 0xFF74DEFF,
+            PvpState.Estimated => 0xFFFFDD99, _ => 0xFFCCCCCC,
+        };
+        dl.AddRectFilled(min, min + size, 0xDE201915, 4);
+        dl.AddText(ImGui.GetFont(), font, min + new Vector2(9, 4), color, label);
+    }
+}

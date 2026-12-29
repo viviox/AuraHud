@@ -348,6 +348,7 @@ try { AuraIO.Export(large); throw new Exception("missing export cap"); }
 catch (InvalidDataException) { checks++; }
 PartyTests.Run(Check, Compare, Parse, Encode);
 SamuraiTests.Run(Check, Compare, Parse, Encode);
+PvpTests.Run(Check, Parse, Encode);
 RaidTests.Run(Check, Parse);
 AccessTests.Run(Check);
 CalloutTests.Run(Check);

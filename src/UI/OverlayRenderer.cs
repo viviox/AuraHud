@@ -63,13 +63,17 @@ public sealed partial class OverlayRenderer
     /// <summary>Hover state recorded during the interaction pass, consumed by the draw pass.</summary>
     private readonly Dictionary<Guid, (bool Body, bool Grip)> hot = new();
 
-    public OverlayRenderer(Configuration cfg, TriggerEngine engine, GameData data, FontManager fonts)
+    private readonly Dalamud.Plugin.Services.IGameGui gameGui;
+    public OverlayRenderer(Configuration cfg, TriggerEngine engine, GameData data, FontManager fonts,
+        Dalamud.Plugin.Services.IGameGui gameGui)
     {
-        this.cfg = cfg; this.engine = engine; this.data = data; this.fonts = fonts;
+        this.cfg = cfg; this.engine = engine; this.data = data; this.fonts = fonts; this.gameGui = gameGui;
     }
 
     public void Draw()
     {
+        if (!cfg.Enabled || !PvpAlertArbiter.Coordinates(cfg.Pvp, cfg.Unlocked, engine.Now < previewUntil))
+            ResetPvpAlerts();
         if (cfg.Unlocked || !cfg.Enabled) { motion.Clear(); partyMotion.Clear(); hoverTimer.Reset(); }
         if (!cfg.Enabled && !cfg.Unlocked && engine.Now >= previewUntil) { samuraiCues.Reset(); return; }
         using var _ = fonts.Push();                       // CJK-capable font for names / labels
@@ -85,6 +89,8 @@ public sealed partial class OverlayRenderer
             DrawSamurai(engine.Now < previewUntil ? ImGui.GetForegroundDrawList() : ImGui.GetBackgroundDrawList(), t, false);
             ShowDetails(t);
         }
+
+        DrawPvp();
 
         // Persist once the mouse is released (not every frame while dragging).
         if (dirty && !ImGui.IsMouseDown(ImGuiMouseButton.Left)) { cfg.Save(); dirty = false; }

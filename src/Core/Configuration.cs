@@ -266,6 +266,7 @@ public sealed class Configuration : IPluginConfiguration
     public List<StatusBarConfig> StatusBars = new();
     public List<PartyAlertConfig> PartyAlerts = new();
     public SamuraiConfig Samurai = new();
+    public PvpConfig Pvp = new();
     public CardSettings Cards = new();
     public List<RaidTimeline> Timelines = new();
     public Guid SelectedTimelineId;
@@ -283,7 +284,11 @@ public sealed class Configuration : IPluginConfiguration
 
     [NonSerialized] private IDalamudPluginInterface? pluginInterface;
 
-    public void Initialize(IDalamudPluginInterface pi) => pluginInterface = pi;
+    public void Initialize(IDalamudPluginInterface pi)
+    {
+        pluginInterface = pi;
+        (Pvp ??= new()).Normalize();
+    }
     public void Save() => pluginInterface?.SavePluginConfig(this);
 
     public void ApplyCooldownDefaults(TriggerConfig trigger)
@@ -335,6 +340,7 @@ public static class AuraIO
     public sealed class Preferences
     {
         public SamuraiConfig? Samurai;
+        public PvpConfig? Pvp;
         public bool Enabled = true;
         public LanguageSetting Language;
         public bool SnapToGrid;
@@ -370,6 +376,7 @@ public static class AuraIO
                 target.DefaultHoldSeconds = s.DefaultHoldSeconds;
                 target.DefaultEveryCharge = s.DefaultEveryCharge;
                 if (s.Samurai != null) target.Samurai = s.Samurai;
+                if (s.Pvp != null) target.Pvp = s.Pvp;
             }
             target.Groups.AddRange(Groups);
             target.Auras.AddRange(Auras);
@@ -402,6 +409,7 @@ public static class AuraIO
             bundle.Settings = new Preferences
             {
                 Samurai = cfg.Samurai,
+                Pvp = cfg.Pvp,
                 Enabled = cfg.Enabled, Language = cfg.Language,
                 SnapToGrid = cfg.SnapToGrid, GridSize = cfg.GridSize,
                 DefaultLeadSeconds = cfg.DefaultLeadSeconds, DefaultHoldSeconds = cfg.DefaultHoldSeconds,
@@ -458,6 +466,11 @@ public static class AuraIO
             var selected = bundle.Timelines.Find(t => t.Id == selectedId);
             foreach (var chart in bundle.Timelines) chart.PrepareImport();
             bundle.SelectedTimelineId = selected?.Id ?? Guid.Empty;
+            if (bundle.Settings?.Pvp is { } pvp)
+            {
+                pvp.Normalize();
+                pvp.AlertSound = ImportedSound(pvp.AlertSound);
+            }
             if (bundle.Settings?.Samurai is { } samurai)
             {
                 samurai.LethalSound = ImportedSound(samurai.LethalSound);

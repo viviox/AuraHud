@@ -13,6 +13,9 @@ public sealed partial class ConfigWindow
     {
         engine.StopTools();
         overlay.StopTools();
+        overlay.StopPvpPreview();
+        pvpExport = null;
+        statusKeyword = "";
         data.CancelPlannerExport();
         passphrase = raidMessage = "";
         taps = 0;

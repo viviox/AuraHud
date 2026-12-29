@@ -26,15 +26,15 @@ public sealed unsafe class SoundService
 
     // Automatic cues share a short gate per output. Manual tests bypass it.
     private float nextGame, nextFile;
-    public bool TryAlert(SoundConfig c, float now)
+    public bool TryAlert(SoundConfig c, float now, bool preempt = false)
     {
         if (c.Source == SoundSource.File)
         {
-            if (now < nextFile || !PlayFile(c.FilePath)) return false;
+            if ((!preempt && now < nextFile) || !PlayFile(c.FilePath)) return false;
             nextFile = now + 0.25f;
             return true;
         }
-        if (c.Source != SoundSource.Game || c.GameSoundId == 0 || gameFailed || now < nextGame) return false;
+        if (c.Source != SoundSource.Game || c.GameSoundId == 0 || gameFailed || (!preempt && now < nextGame)) return false;
         PlayGame(c.GameSoundId);
         nextGame = now + 0.10f;
         return !gameFailed;

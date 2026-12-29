@@ -30,22 +30,24 @@ public sealed partial class OverlayRenderer
         bool testing = LocalAccess.Active && engine.Now < previewUntil;
         var view = testing ? preview : engine.Samurai;
         if (editing && !testing && s.Enabled) view = SamuraiView.Preview(SamuraiLevel.Lethal, false);
+        bool coordinated = cfg.Enabled && PvpAlertArbiter.Coordinates(cfg.Pvp, editing, testing);
+        SoundConfig? cue = null;
         if (!editing && !testing && cfg.Enabled && s.Enabled)
-        {
-            if (samuraiCues.Enter(view, s, engine.Now) is { } sound) engine.SamuraiCue(sound);
-        }
+            cue = samuraiCues.Enter(view, s, engine.Now);
         else samuraiCues.Reset();
+        if (coordinated) DrawCoordinatedAlerts(dl, t, view, cue);
+        else if (cue != null) engine.SamuraiCue(cue);
         if (view.Level == SamuraiLevel.Hidden || !testing && !s.Enabled) return;
 
         var vp = ImGui.GetMainViewport();
         var center = vp.Pos + vp.Size / 2;
         bool lethal = view.Level == SamuraiLevel.Lethal;
         bool marked = view.Level == SamuraiLevel.Kuzushi;
-        if ((lethal || marked) && (!editing || testing))
+        if (!coordinated && (lethal || marked) && (!editing || testing))
             DrawEdges(dl, vp, s, lethal, t);
 
         float alpha = Math.Clamp(s.Opacity, .1f, 1);
-        if (lethal || marked && s.ShowKuzushiText)
+        if (!coordinated && (lethal || marked && s.ShowKuzushiText))
         {
             var text = Loc.T(marked ? "sam.markedText" : view.Safe ? "sam.overrideText" : "sam.dangerText");
             var fs = Math.Clamp(s.WarningSize, 16, 80) * (marked ? .65f : 1);
@@ -74,6 +76,7 @@ public sealed partial class OverlayRenderer
         var right = Measure(chitenLabel, font);
         var box = new Vector2(left.X + right.X + font * 2.4f, Math.Max(left.Y, right.Y) + font * .65f);
         var min = SamuraiPosition(dl, center, box, ref s.TagOffset, samTagId, "samTag", Loc.T("sam.tagHandle"), editing);
+        if (coordinated) min = AvoidCenterStack(min, box, vp);
         var lbColor = view.Lb switch
         {
             LbEstimate.Unknown => new Vector4(1, .36f, .32f, 1),

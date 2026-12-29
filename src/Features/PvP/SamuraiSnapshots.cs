@@ -80,6 +80,7 @@ public sealed unsafe partial class TriggerEngine
         bool pvp = client.IsPvP, den = !client.IsPvPExcludingDen;
         bool enabled = cfg.Enabled && c.Loaded(pvp, !den);
         uint area = client.TerritoryType;
+        bool collectPvp = PreparePvp(self, loading, area, pvp, den);
         var debug = LocalAccess.Active && Now <= diagnosticsUntil ? new SamuraiDiagnostics
         {
             Area = area, Pvp = pvp, ExcludingDen = !den,
@@ -91,7 +92,7 @@ public sealed unsafe partial class TriggerEngine
         if (!enabled)
         {
             if (trackingSamurai || opening.HasValue) ClearSamurai();
-            if (debug == null) return;
+            if (debug == null && !collectPvp) return;
         }
         else
         {
@@ -113,11 +114,15 @@ public sealed unsafe partial class TriggerEngine
         kuzushiSources.Clear();
         try
         {
-            var statuses = self.StatusList;
-            for (int i = 0; i < statuses.Length; i++)
-                if (statuses[i] is { StatusId: SamuraiTracker.Kuzushi } mark)
-                    kuzushiSources.Add(mark.SourceId);
-            debug?.Sources.AddRange(kuzushiSources);
+            bool sampleSamurai = enabled || debug != null;
+            if (sampleSamurai)
+            {
+                var statuses = self.StatusList;
+                for (int i = 0; i < statuses.Length; i++)
+                    if (statuses[i] is { StatusId: SamuraiTracker.Kuzushi } mark)
+                        kuzushiSources.Add(mark.SourceId);
+                debug?.Sources.AddRange(kuzushiSources);
+            }
 
             var target = targets.Target;
             bool haveEnemy = false;
@@ -134,7 +139,7 @@ public sealed unsafe partial class TriggerEngine
                 // Read current selection first, even if it isn't enumerable or targetable.
                 if (target is IBattleChara direct)
                 {
-                    haveEnemy = SampleSamurai(direct, self.EntityId, true, pvp, den, enabled, debug);
+                    haveEnemy = sampleSamurai && SampleSamurai(direct, self.EntityId, true, pvp, den, enabled, debug);
                     if (IsPlayer(direct) && selected is not (0 or 0xE0000000))
                     {
                         visibleNow.Add(selected);
@@ -143,26 +148,34 @@ public sealed unsafe partial class TriggerEngine
                 }
             }
 
-            foreach (var obj in objects.PlayerObjects)
+            if (sampleSamurai || pvpNeedsPlayers || selected != 0 && recipients.Count == 0)
             {
-                if (obj is not IBattleChara player || player.Address == 0 || !IsPlayer(player)) continue;
-                uint id = player.EntityId;
-                if (id is 0 or 0xE0000000) continue;
-                bool current = id == selected;
-                if (current && debug != null) debug.InTable = true;
-                if (!visibleNow.Add(id)) continue; // Never overwrite the direct sample on the same tick.
-                recipients.Add(player);
-                if (current && debug != null) debug.ResolvedFromTable = true;
-                if (!current && (!enabled || id == self.EntityId || player.ClassJob.RowId != SamuraiTracker.Job)) continue;
-                haveEnemy |= SampleSamurai(player, self.EntityId, current, pvp, den, enabled, current ? debug : null);
+                foreach (var obj in objects.PlayerObjects)
+                {
+                    if (obj is not IBattleChara player || player.Address == 0 || !IsPlayer(player)) continue;
+                    uint id = player.EntityId;
+                    if (id is 0 or 0xE0000000) continue;
+                    bool current = id == selected;
+                    if (current && debug != null) debug.InTable = true;
+                    if (!visibleNow.Add(id)) continue; // Never overwrite the direct sample on the same tick.
+                    recipients.Add(player);
+                    if (current && debug != null) debug.ResolvedFromTable = true;
+                    if (!sampleSamurai) continue;
+                    if (!current && (!enabled || id == self.EntityId || player.ClassJob.RowId != SamuraiTracker.Job)) continue;
+                    haveEnemy |= SampleSamurai(player, self.EntityId, current, pvp, den, enabled, current ? debug : null);
+                }
             }
 
+            if (cfg.Pvp.Enabled && enabled && haveEnemy && target is { Address: not 0 })
+                SamuraiDistance = PvpWorld.From(self.Position, self.HitboxRadius, target.Position, target.HitboxRadius).Distance;
+            if (collectPvp) SamplePvp(self, selected);
             if (enabled && haveEnemy) ReadSamuraiEffects();
             if (enabled) (previouslyVisible, visibleNow) = (visibleNow, previouslyVisible);
         }
         catch (Exception ex)
         {
             previouslyVisible.Clear();
+            if (collectPvp) ResetPvp();
             SamuraiReadError(ex, debug);
         }
         finally { recipients.Clear(); }

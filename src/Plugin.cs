@@ -25,6 +25,7 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] private static ICondition Condition { get; set; } = null!;
     [PluginService] private static IPartyList PartyList { get; set; } = null!;
     [PluginService] private static IDutyState DutyState { get; set; } = null!;
+    [PluginService] private static IGameGui GameGui { get; set; } = null!;
     [PluginService] private static IChatGui Chat { get; set; } = null!;
     [PluginService] private static IFramework Framework { get; set; } = null!;
     [PluginService] private static IJobGauges JobGauges { get; set; } = null!;
@@ -59,7 +60,7 @@ public sealed class Plugin : IDalamudPlugin
 #endif
         sound = new SoundService(Log);
         engine = new TriggerEngine(config, gameData, sound, Framework, ObjectTable, TargetManager, Condition, JobGauges, ClientState, Log, PartyList, DutyState, Chat);
-        overlay = new OverlayRenderer(config, engine, gameData, fonts);
+        overlay = new OverlayRenderer(config, engine, gameData, fonts, GameGui);
 
         configWindow = new ConfigWindow(config, gameData, fonts, engine, sound, overlay,
             () => ClientState.ClientLanguage,

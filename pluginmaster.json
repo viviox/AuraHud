@@ -17,10 +17,10 @@
     ],
     "RepoUrl": "https://github.com/viviox/AuraHud",
     "IconUrl": "https://raw.githubusercontent.com/viviox/AuraHud/main/images/icon.png",
-    "DownloadLinkInstall": "https://github.com/viviox/AuraHud/releases/download/admin-test-1.0.3.2/AuraHud.zip",
-    "DownloadLinkUpdate": "https://github.com/viviox/AuraHud/releases/download/admin-test-1.0.3.2/AuraHud.zip",
+    "DownloadLinkInstall": "https://github.com/viviox/AuraHud/releases/latest/download/AuraHud.zip",
+    "DownloadLinkUpdate": "https://github.com/viviox/AuraHud/releases/latest/download/AuraHud.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "LastUpdate": 1798557591
+    "LastUpdate": 1798596272
   }
 ]
